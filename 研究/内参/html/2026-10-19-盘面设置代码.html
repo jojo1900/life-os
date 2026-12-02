@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>盘面设置代码 - 知行合一交易逻辑专栏</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4f6f9;
+      color: #1f2329;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+      padding: 28px 40px 44px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eef0f4;
+      font-size: 14px;
+    }
+    .topbar a, .footer-nav a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .topbar a:hover, .footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #111827;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-body {
+      overflow-x: auto;
+      word-wrap: break-word;
+    }
+    .article-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 6px;
+      margin: 8px auto;
+    }
+    .article-body table {
+      max-width: 100%;
+      border-collapse: collapse;
+    }
+    .footer-nav {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .nav-disabled {
+      color: #94a3b8;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 18px 32px; }
+      .doc-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html">← 返回内参总目录</a>
+      <a href="https://tougu.zx093.cn/touguapp/webChatRoom/index.html#/articleDetail?articleId=10760&amp;teacherId=328" target="_blank" rel="noopener noreferrer">打开源站页面 ↗</a>
+    </div>
+    <header class="doc-header">
+      <h1 class="doc-title">盘面设置代码<span class="badge">置顶指南</span></h1>
+      <div class="meta">
+        <span>所属日期：2026-10-19</span>
+        <span>发布时间：2026-10-19 08:16:21</span>
+        <span>文章 ID：10760</span>
+        <span>摘要：盘面设置代码及详细步骤图</span>
+      </div>
+    </header>
+    <main class="article-body">
+<p class="MsoListParagraph" style="margin-left: 18.0pt; mso-add-space: auto; text-indent: -18.0pt; mso-list: l0 level1 lfo1;"><!-- [if !supportLists]--><span lang="EN-US" style="mso-fareast-font-family: 等线; mso-fareast-theme-font: minor-latin; mso-bidi-font-family: 等线; mso-bidi-theme-font: minor-latin;"><span style="mso-list: Ignore;">1、<span style="font: 7.0pt 'Times New Roman';"> </span></span></span><!--[endif]-->分时图概念<span lang="EN-US">/</span>行业<span lang="EN-US">/</span>涨跌家数设置：</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">第一步：右击分时均价线<span lang="EN-US">&rarr;</span>修改分时走势<span lang="EN-US">&rarr;</span>更多设置</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US" style="mso-no-proof: yes;"><!-- [if gte vml 1]><v:shapetype id="_x0000_t75"
+ coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+ filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1031" type="#_x0000_t75" style='width:314.25pt;
+ height:224.25pt;visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="file:///C:/Users/Zyzhang/AppData/Local/Temp/msohtmlclip1/01/clip_image001.png"
+  o:title="" croptop="3053f"/>
+</v:shape><![endif]--><!-- [if !vml]--><img src="https://fileoss.zx093.com/tougu/imgarticle/20261019/821a1133d1b24085a6359b996244097f.png" width="419" height="299" /><!--[endif]--></span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">第二步：添加代码</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US" style="mso-no-proof: yes;"><!-- [if gte vml 1]><v:shape id="_x0000_i1030" type="#_x0000_t75"
+ style='width:331.5pt;height:243pt;visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="file:///C:/Users/Zyzhang/AppData/Local/Temp/msohtmlclip1/01/clip_image003.png"
+  o:title=""/>
+</v:shape><![endif]--><!-- [if !vml]--><img src="https://fileoss.zx093.com/tougu/imgarticle/20261019/56986081165b4b8dbda344fed66eb2b4.png" width="442" height="324" /><!--[endif]--></span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">在源代码前添加：</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">上涨家数<span lang="EN-US">:=INDEXDATA("1A0002",&amp;RISECOUNT) + INDEXDATA("399002",&amp;RISECOUNT);</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">下跌家数<span lang="EN-US">:=INDEXDATA("1A0002",&amp;FALLCOUNT) + INDEXDATA("399002",&amp;FALLCOUNT);</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">DRAWTEXT_FIX(ISLASTBAR,0.6,0.84,1,"</span>上涨家数：<span lang="EN-US">"+TOSTRING(</span>上涨家数<span lang="EN-US">,0)),colorred;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">DRAWTEXT_FIX(ISLASTBAR,0.8,0.84,1,"</span>下跌家数：<span lang="EN-US">"+TOSTRING(</span>下跌家数<span lang="EN-US">,0)),colorgreen;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">涨停<span lang="EN-US">:=INDEXDATA("1A0002",&amp;RISELIMITCOUNT)+INDEXDATA("399002",&amp;RISELIMITCOUNT);</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">跌停<span lang="EN-US">:=INDEXDATA("1A0002",&amp;FALLLIMITCOUNT)+INDEXDATA("399002",&amp;FALLLIMITCOUNT);</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">DRAWTEXT_FIX(ISLASTBAR,0.58,0.9,1,"</span>涨停：<span lang="EN-US">"+TOSTRING(</span>涨停<span lang="EN-US">,0)),colorlired;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">DRAWTEXT_FIX(ISLASTBAR,0.78,0.9,1,"</span>跌停：<span lang="EN-US">"+TOSTRING(</span>跌停<span lang="EN-US">,0)),colorliblue;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">DRAWTEXT_FIX(1,0.01,0.68,0,'</span>概念：<span lang="EN-US">'+BLOCK(3,15)),colorcyan;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">DRAWTEXT_FIX(1,0.01,0.92,0,'</span>行业：<span lang="EN-US">'+BLOCK(0,00)+'__'+BLOCK(1,0)+'__'+BLOCK(2,0)),colormagenta;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">报错提示：去掉行<span lang="EN-US">49</span>，<span lang="EN-US">242</span>数字后面的<span lang="EN-US">)</span>，在<span lang="EN-US">128)</span>后面再加一个英文的<span lang="EN-US">)</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US" style="mso-no-proof: yes;"><!-- [if gte vml 1]><v:shape id="_x0000_i1029" type="#_x0000_t75"
+ style='width:415.5pt;height:150.75pt;visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="file:///C:/Users/Zyzhang/AppData/Local/Temp/msohtmlclip1/01/clip_image005.png"
+  o:title=""/>
+</v:shape><![endif]--><!-- [if !vml]--><img src="https://fileoss.zx093.com/tougu/imgarticle/20261019/983d538dedf94036ab9258d1b925720f.png" width="554" height="201" /><!--[endif]--></span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">添加完后分时界面如上图所示</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoListParagraph" style="margin-left: 18.0pt; mso-add-space: auto; text-indent: -18.0pt; mso-list: l0 level1 lfo1;"><!-- [if !supportLists]--><span lang="EN-US" style="mso-fareast-font-family: 等线; mso-fareast-theme-font: minor-latin; mso-bidi-font-family: 等线; mso-bidi-theme-font: minor-latin;"><span style="mso-list: Ignore;">2、<span style="font: 7.0pt 'Times New Roman';"> </span></span></span><!--[endif]-->日<span lang="EN-US">K</span>图概念<span lang="EN-US">/</span>行业设置：</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">第一步：点击<span lang="EN-US">5</span>日均线<span lang="EN-US">&rarr;</span>右击打开修改指标参数&rarr;公式修改</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US" style="mso-no-proof: yes;"><!-- [if gte vml 1]><v:shape id="图片_x0020_2" o:spid="_x0000_i1028"
+ type="#_x0000_t75" style='width:276pt;height:211.5pt;visibility:visible;
+ mso-wrap-style:square'>
+ <v:imagedata src="file:///C:/Users/Zyzhang/AppData/Local/Temp/msohtmlclip1/01/clip_image007.png"
+  o:title=""/>
+</v:shape><![endif]--><!-- [if !vml]--><img src="https://fileoss.zx093.com/tougu/imgarticle/20261019/dab78c25d9ac4ab9875d914c36c97478.png" width="368" height="282" /><!--[endif]--></span></p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US" style="mso-no-proof: yes;"><!-- [if gte vml 1]><v:shape id="图片_x0020_4" o:spid="_x0000_i1027"
+ type="#_x0000_t75" style='width:322.5pt;height:258.75pt;visibility:visible;
+ mso-wrap-style:square'>
+ <v:imagedata src="file:///C:/Users/Zyzhang/AppData/Local/Temp/msohtmlclip1/01/clip_image008.png"
+  o:title=""/>
+</v:shape><![endif]--><!-- [if !vml]--><img src="https://fileoss.zx093.com/tougu/imgarticle/20261019/d84d1ec46da5445baf3ad6f7b5ffd3a7.png" width="430" height="345" /><!--[endif]--></span></p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">第二步：添加代码</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US" style="mso-no-proof: yes;"><!-- [if gte vml 1]><v:shape id="图片_x0020_6" o:spid="_x0000_i1026"
+ type="#_x0000_t75" style='width:330.75pt;height:244.5pt;visibility:visible;
+ mso-wrap-style:square'>
+ <v:imagedata src="file:///C:/Users/Zyzhang/AppData/Local/Temp/msohtmlclip1/01/clip_image009.png"
+  o:title=""/>
+</v:shape><![endif]--><!-- [if !vml]--><img src="https://fileoss.zx093.com/tougu/imgarticle/20261019/5ea72f9d42a6442abcdacabf0b2fc19b.png" width="441" height="326" /><!--[endif]--></span></p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">在源代码前添加：</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal"><span lang="EN-US">DRAWTEXT_FIX(1,0.06,0.15,0,'</span>行业<span lang="EN-US">:'+BLOCK(0,0)+'*/*'+BLOCK(10)),colorred;</span></p>
+<p class="MsoNormal"><span lang="EN-US">DRAWTEXT_FIX(1,0.06,0.05,0,'</span>概念<span lang="EN-US">:'+BLOCK(3,25)),colorred;</span></p>
+<p class="MsoNormal"><span lang="EN-US">DRAWTEXT_FIX(1,0.06,0.1,0,'</span>地域<span lang="EN-US">:'+BLOCK(2,0)),colorred;</span></p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span lang="EN-US" style="mso-no-proof: yes;"><!-- [if gte vml 1]><v:shape id="图片_x0020_8" o:spid="_x0000_i1025"
+ type="#_x0000_t75" style='width:411.75pt;height:231.75pt;visibility:visible;
+ mso-wrap-style:square'>
+ <v:imagedata src="file:///C:/Users/Zyzhang/AppData/Local/Temp/msohtmlclip1/01/clip_image011.png"
+  o:title=""/>
+</v:shape><![endif]--><!-- [if !vml]--><img src="https://fileoss.zx093.com/tougu/imgarticle/20261019/f1a4f57d32d14e16ad2f379b70800f92.png" width="549" height="309" /><!--[endif]--></span></p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">添加完后分时界面如上图所示</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+    </main>
+    <nav class="footer-nav">
+      <div><a class="nav-link" href="2026-10-16-知识点小结.html">← 上一篇：20261016知识点小结</a></div>
+      <div><a class="nav-link" href="2026-10-19-早盘预案.html">下一篇：20261019早盘预案 →</a></div>
+    </nav>
+  </div>
+</body>
+</html>

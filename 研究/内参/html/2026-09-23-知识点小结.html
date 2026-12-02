@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20260923知识点小结 - 知行合一交易逻辑专栏</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4f6f9;
+      color: #1f2329;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+      padding: 28px 40px 44px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eef0f4;
+      font-size: 14px;
+    }
+    .topbar a, .footer-nav a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .topbar a:hover, .footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #111827;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-body {
+      overflow-x: auto;
+      word-wrap: break-word;
+    }
+    .article-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 6px;
+      margin: 8px auto;
+    }
+    .article-body table {
+      max-width: 100%;
+      border-collapse: collapse;
+    }
+    .footer-nav {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .nav-disabled {
+      color: #94a3b8;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 18px 32px; }
+      .doc-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html">← 返回内参总目录</a>
+      <a href="https://tougu.zx093.cn/touguapp/webChatRoom/index.html#/articleDetail?articleId=10229&amp;teacherId=328" target="_blank" rel="noopener noreferrer">打开源站页面 ↗</a>
+    </div>
+    <header class="doc-header">
+      <h1 class="doc-title">20260923知识点小结</h1>
+      <div class="meta">
+        <span>所属日期：2026-09-23</span>
+        <span>发布时间：2026-09-23 15:52:32</span>
+        <span>文章 ID：10229</span>
+        <span>摘要：知识点小结</span>
+      </div>
+    </header>
+    <main class="article-body">
+<h3><strong><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 16.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Calibri;">9</span><span style="font-family: 宋体;">月</span><span style="font-family: Calibri;">23</span><span style="font-family: 宋体;">日知识点小结</span></span></strong></h3>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">知识点</span><span style="font-family: Arial;">1</span><span style="font-family: 黑体;">：量能不足防回落</span></span></strong></h4>
+<p class="MsoNormal"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260923/1adaf910972b4aa7a9d5bc6b3882acd1.png" alt="" /><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">隔夜美股纳指创新高，</span><span style="font-family: Calibri;">A</span><span style="font-family: 宋体;">股今天又有被带动预期</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">这里的核心还是量能，若量能能跟上，盘面就有望带量走强</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">若量能不能斜率向上，则又容易冲高回落</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260923/9051ca6e005049af878f79824b731615.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">盘前韩国高开低走，对</span><span style="font-family: Calibri;">A</span><span style="font-family: 宋体;">股仍会有压制作用</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260923/4914e5ec630b4624a89cea37df1a21d1.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/aa5c1f77b54e4f5da25634f9a72a6089.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">竞价科技弱势开盘，量能不足，容易冲高回落，需要适当减仓</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260923/bffa51d395364097b7aa74a4d4944527.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/0a944911e97e45ccb38205abfb59dd58.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">开盘科技冲高修复，但未能持续放量，冲高都是减仓点</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">知识点</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">2</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">：</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">短线情绪退潮</span></strong></h4>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/d803d657cdc6482d93660d3320a5262c.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/fc777b4ab59940c58d74b47aa4f420fb.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">闽东电力，昨日未控住</span><span style="font-family: Calibri;">10</span><span style="font-family: 宋体;">天</span><span style="font-family: Calibri;">100%</span><span style="font-family: 宋体;">的异动，今天跌停，对短线情绪造成负反馈</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/8d7dead1579b4428a2c01a1c214b72de.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">华瓷股份，今日</span><span style="font-family: Calibri;">6</span><span style="font-family: 宋体;">进</span><span style="font-family: Calibri;">7</span><span style="font-family: 宋体;">，但上方闽东电力高度是</span><span style="font-family: Calibri;">6</span><span style="font-family: 宋体;">板</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">受到闽东的影响今天就有断板的预期</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/05e61966f1b349f1a67c0d0d474c3160.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">今日爆量，实际换手达到</span><span style="font-family: Calibri;">75%</span><span style="font-family: 宋体;">，</span><span style="font-family: Calibri;">4</span><span style="font-family: 宋体;">板以上的内蒙新华、南华生物都断板</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">龙头断板风险在次日，回避中高位股</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/8c1d290e0fe642c48caf98862ce95f19.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">叠加华瓷股份、闽东电力的分时</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">可以明显看出，华瓷股份冲板的时候，带动情绪略回暖，闽东电力就有资金翘板</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">但华瓷封单力度不够，且已经爆量，今日断板预期</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">因此对于闽东电力来说，盘中开板都是最后的逃命机会，更不是买点</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">短线选手只有在必要的时候才会在跌停板出局</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">并且退潮期不要翘这种板</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">翘板一般是主流题材上升期的强分歧，或者二冰、三冰、四冰博弈冰点转暖的地方</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify">&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">知识点</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">3</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">：</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">不及预期的票拉升是出局点</span></strong></h4>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/06b58e97ba064aa2a6e38ef66b57dcdb.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center">&nbsp;</p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">中国长城，昨日炸板放量，今天需要修复才能格局</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">题材前排看综艺股份、禾盛新材，若能继续封板走强，题材才会继续走一走</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/0ab1ee8109cf45acbe3fc478eed7ec08.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/bfe953648a8a41d19d3364dabeef2abb.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">开盘，综艺股份高开低走，禾盛新材没有急拉修复，题材不及预期</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/c28453ba51874e23a2210eca0471f3b3.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">中国长城，今天也是低开不及预期，无法站稳关键点位</span><span style="font-family: Calibri;">15.6</span><span style="font-family: 宋体;">，盘中拉升都是出局点</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify">&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">知识点</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">4</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">：</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">分时大震荡</span></strong></h4>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260923/87e1a28bf1164c7ebcc1b9f9994c7fcb.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260923/f0197cc3cb8748158d44a9e277e94103.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">会稽山</span></span><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">，今天</span><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">属于分时大振荡，收盘爆量</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">有部分主力这里兑现出局了，信号上属于见顶信号</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">后续若不能反包，就要离场，若能反包，就要重新审视今天进去资金的实力</span></span></p>
+    </main>
+    <nav class="footer-nav">
+      <div><a class="nav-link" href="2026-09-23-早盘策略.html">← 上一篇：20260923早盘策略</a></div>
+      <div><a class="nav-link" href="2026-09-24-早盘预案.html">下一篇：20260924早盘预案 →</a></div>
+    </nav>
+  </div>
+</body>
+</html>

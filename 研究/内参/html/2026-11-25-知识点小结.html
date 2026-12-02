@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20261125知识点小结 - 知行合一交易逻辑专栏</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4f6f9;
+      color: #1f2329;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+      padding: 28px 40px 44px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eef0f4;
+      font-size: 14px;
+    }
+    .topbar a, .footer-nav a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .topbar a:hover, .footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #111827;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-body {
+      overflow-x: auto;
+      word-wrap: break-word;
+    }
+    .article-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 6px;
+      margin: 8px auto;
+    }
+    .article-body table {
+      max-width: 100%;
+      border-collapse: collapse;
+    }
+    .footer-nav {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .nav-disabled {
+      color: #94a3b8;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 18px 32px; }
+      .doc-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html">← 返回内参总目录</a>
+      <a href="https://tougu.zx093.cn/touguapp/webChatRoom/index.html#/articleDetail?articleId=12243&amp;teacherId=328" target="_blank" rel="noopener noreferrer">打开源站页面 ↗</a>
+    </div>
+    <header class="doc-header">
+      <h1 class="doc-title">20261125知识点小结</h1>
+      <div class="meta">
+        <span>所属日期：2026-11-25</span>
+        <span>发布时间：2026-11-25 18:20:36</span>
+        <span>文章 ID：12243</span>
+        <span>摘要：知识点小结</span>
+      </div>
+    </header>
+    <main class="article-body">
+<h3><strong><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 16.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Calibri;">11</span>月<span style="font-family: Calibri;">25</span>日知识点小结</span></strong></h3>
+<h4>&nbsp;</h4>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">知识点<span style="font-family: Arial;">1</span>：资金对流</span></strong></h4>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/2b10c6bf1eac46d791657401ee14ac77.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/43de2def5c654b09bf68b693b7be7018.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/9787641e77bd4464991a715506cdff49.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal">隔夜美股超跌反弹后回踩，近期波动会比较大</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">费城半导体指数跌<span lang="EN-US">7.88%</span>，英伟达跌近<span lang="EN-US">6%</span>，美光跌逾<span lang="EN-US">10%</span></p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p><span style="font-size: 16px; font-family: 等线;">今天<span lang="EN-US">A</span>股硬件有低开预期</span></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/367e093a35754b328d285b4ff7ee80c1.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/9839b3e2072d43938c19e159ebb00649.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" align="left">国产链受利空有影响，港股壁仞科技大幅低开，对<span lang="EN-US">A</span>股国产链有负反馈</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" align="left">开盘后北方华创、寒武纪等国产链大票相继走弱&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/d7ec3078827b4782ab9bee4573f40c1e.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/b020bc41c32a4b50a09965617d497adc.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">中际旭创、新易盛水下消化分歧后拉升出水 ，海外链修复</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">盘中天孚通信大单金额大幅流入，进一步走强，引导资金回流板块</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/46ca41544398447db0afa301aa163ec6.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/ee8fb3721d764db483a6f2d9860e5401.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">国产链大票走弱，海外链抵抗就强一点</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">海外链、国产链是明显的对流，国产弱，海外线就被动拉起</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">但大盘量能很少，海外链大概率冲高回落，盘中冲高要做出利润垫</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/d8e5053d39e84ae1a132204ad0a499d8.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/ac1a6a2e332948b2a247939f80630a64.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/0cd9851f717740b9bbd1999cabd95737.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">中京电子作为科技板块中的身位股，容易被抱团</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">科技回流或市场抱团，它就容易走强，可盘中<span lang="EN-US">0</span>轴附近控仓低吸</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">知识点</span><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">2</span><span style="font-family: 黑体;">：真视通减仓逻辑</span></span></strong></h4>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/156ffce26ba24ec6b0c34fae20136975.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" align="left">真视通前高压力是<span lang="EN-US">18.6</span>，理论是在<span lang="EN-US">18.6</span>附近才会有比较强的压力</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" align="left">但<span lang="EN-US">18.50</span>是半整数关口，一般来说压力比较大，所以这个位置<span lang="EN-US">&ldquo;</span>取整<span lang="EN-US">&rdquo;</span>，差不多就可以减</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/d3ded09cc23043d7a444a0fe307ad283.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/27c897dabbce47b38d57cda841c0be42.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">华胜天成拉升，真视通是被带动拉升的，不是自己逆势真强，所以跟风是卖点</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">而后量价背离，又叠加上面两个逻辑，<span lang="EN-US">18.5</span>有大单子压单出来，就可以减仓</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal">小拉小减，大拉大减，留着底仓就不容易卖飞</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">知识点</span><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">3</span><span style="font-family: 黑体;">：高位抱团</span></span></strong></h4>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/83964f6d4ff84741a458ea8ed6e8dc3f.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/c3730472292345d0b0d7e9c3810e9742.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" align="left">盘中指数跌破<span lang="EN-US">3501</span>关键点位后持续走弱，两市近<span lang="EN-US">5000</span>家下跌</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">科技板块中国产链有利空，今天大票承压走弱；市场量能不足海外链也冲高回落</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">虽然当前市场情绪弱势，也没有主流题材和趋势行情，但短线资金还在</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" align="left">资金就会选择辨识度票地方扎堆</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/bb196055075d4160896119fb97168820.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">九阳股份作为最有辨识度的抱团龙头，今天在大盘走弱时被带开</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">但资金发现没有更好的去处，最后又选择回封</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">真视通、中京电子、华东重机这些都是抱团</p>
+<p class="MsoNormal" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">这种风格最近一直在延续，高位断板之后不跌，直接转趋势上涨</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">知识点</span><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">4</span><span style="font-family: 黑体;">：九阳股份疯狗浪</span></span></strong></h4>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/1fa847516a7f46f5a5b35738479a38e5.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">九阳现在所处的阶段是疯狗浪，这里持筹的人基本不想买</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">只要不卖股价就能稳住，稍微承接一下，股价就往上涨</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">这是短线接力里面，极少数缩量上涨反而安全的阶段</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261125/eeb71a9c13f1486d83f05a51250ca90c.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">可以参考<span lang="EN-US">2023</span>年<span lang="EN-US">9</span>月捷荣技术的走势</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">盘中指数走弱，九阳炸板分歧，但量没出来</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">是良性分歧，反而释放了风险，继续缩量才是风险</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">它的辨识度出来了，不会直接跳水没有承接</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">目前是走妖阶段，要死也是放量后死掉，不会缩量跌停死</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">但当前已经是持筹者盛宴了，没第一时间入场，就等下一只</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+    </main>
+    <nav class="footer-nav">
+      <div><a class="nav-link" href="2026-11-25-早盘预案.html">← 上一篇：20261125早盘预案</a></div>
+      <div><a class="nav-link" href="2026-11-26-早盘预案.html">下一篇：20261126早盘预案 →</a></div>
+    </nav>
+  </div>
+</body>
+</html>
