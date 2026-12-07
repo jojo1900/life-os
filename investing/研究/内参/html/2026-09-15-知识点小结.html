@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20260915知识点小结 - 知行合一交易逻辑专栏</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4f6f9;
+      color: #1f2329;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+      padding: 28px 40px 44px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eef0f4;
+      font-size: 14px;
+    }
+    .topbar a, .footer-nav a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .topbar a:hover, .footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #111827;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-body {
+      overflow-x: auto;
+      word-wrap: break-word;
+    }
+    .article-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 6px;
+      margin: 8px auto;
+    }
+    .article-body table {
+      max-width: 100%;
+      border-collapse: collapse;
+    }
+    .footer-nav {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .nav-disabled {
+      color: #94a3b8;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 18px 32px; }
+      .doc-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html">← 返回内参总目录</a>
+      <a href="https://tougu.zx093.cn/touguapp/webChatRoom/index.html#/articleDetail?articleId=9971&amp;teacherId=328" target="_blank" rel="noopener noreferrer">打开源站页面 ↗</a>
+    </div>
+    <header class="doc-header">
+      <h1 class="doc-title">20260915知识点小结</h1>
+      <div class="meta">
+        <span>所属日期：2026-09-15</span>
+        <span>发布时间：2026-09-15 20:44:56</span>
+        <span>文章 ID：9971</span>
+        <span>摘要：知识点小结</span>
+      </div>
+    </header>
+    <main class="article-body">
+<h3><strong><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 16.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Calibri;">9</span><span style="font-family: 宋体;">月</span><span style="font-family: Calibri;">15</span><span style="font-family: 宋体;">日知识点小结</span></span></strong></h3>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">知识点</span><span style="font-family: Arial;">1</span><span style="font-family: 黑体;">：极端兑现</span></span></strong></h4>
+<p class="MsoNormal"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260915/1540acd36f3e49bf940ea3b405ed1517.png" alt="" /><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">盘前预案：</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">短线情绪</span><span style="font-family: Calibri;">3</span><span style="font-family: 宋体;">天退潮后，昨日有冰点转暖的迹象，今天继续回暖预期</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">桂林旅游，</span><span style="font-family: Calibri;">4+1</span><span style="font-family: 宋体;">板，旅游。昨日分歧板，今日加速封板预期</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">若不能加速封板则不及预期，需减仓做厚利润垫</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/4559fbdaf31b480582e59fa599f43f77.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/788a10e8931c454791a3ac3ea7b12e69.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">桂林旅游竞价结束抢筹，</span><span style="font-family: Calibri;">+6.45%</span><span style="font-family: 宋体;">开</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">但竞价金额仅</span><span style="font-family: Calibri;">6900</span><span style="font-family: 宋体;">万，不足昨日竞价金额</span><span style="font-family: Calibri;">1.99</span><span style="font-family: 宋体;">亿的一半</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">抢的太高，就要防兑现，找高点减仓做出利润垫</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/ce899b6fe9444df38bfa1ddc75e1be2b.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">同时在竞价尾声，国芳集团几笔单子往下杀，就是消费板块内部分歧信号</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">开盘就需要盯紧题材是被国芳带弱，还是被桂林旅游带强</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/863bee8b5afc4924ba7e2330391fd1bc.png" alt="" />&nbsp; &nbsp;</span><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/8a40ca1955c14b4fa99efbc3e6ffe61d.png" alt="" /></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">竞价结束，桂林旅游总卖</span><span style="font-family: Calibri;">3822</span><span style="font-family: 宋体;">万，总买</span><span style="font-family: Calibri;">6932</span><span style="font-family: 宋体;">万</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/5596c007c2ed41289c1c5ae6890d5382.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">开盘第一个盘口砸出了</span><span style="font-family: Calibri;">4095</span><span style="font-family: 宋体;">万，总卖来到</span><span style="font-family: Calibri;">1.25</span><span style="font-family: 宋体;">亿</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">说明从竞价结束到开盘</span><span style="font-family: Calibri;">3</span><span style="font-family: 宋体;">秒的盘口内，卖盘由</span><span style="font-family: Calibri;">3822</span><span style="font-family: 宋体;">万增加至</span><span style="font-family: Calibri;">1.65</span><span style="font-family: 宋体;">亿</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">但买盘由</span><span style="font-family: Calibri;">6932</span><span style="font-family: 宋体;">万增加至</span><span style="font-family: Calibri;">7534</span><span style="font-family: 宋体;">万（</span><span style="font-family: Calibri;">4095+3439</span><span style="font-family: 宋体;">），仅增加了</span><span style="font-family: Calibri;">600</span><span style="font-family: 宋体;">万</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">说明资金兑现意愿很强烈，且承接力度弱</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">这个就是极端兑现的信号，看到这个信号后，在下一个盘口，就要跟着出来</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/546f7604e26643a7ab38804083b9c781.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">如果开盘没有跟着出来，在看到几笔单子拉升后，持续性不足</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">这个就是相对的高点，也需要出来</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">今天桂林旅游超预期兑现，带着中百走弱，让不少老铁措手不及，如果仓位重一点回撤还比较大</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">开盘桂林盘口大单卖出，要跟着砸，贴边杀破</span><span style="font-family: Calibri;">0</span><span style="font-family: 宋体;">轴后有反弹，要无条件出局</span></span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">但大部分老铁是反应不过来的，桂林、中百的走势也是近半年以来极少见的退潮方式，基本上是黑天鹅</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">面对这种黑天鹅，只能用良好的习惯去规避</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph; mso-list: l0 level1 lfo1;" align="justify"><!-- [if !supportLists]--><span style="font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-weight: bold; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">1、</span><!--[endif]--><strong><span style="font-family: 宋体; font-size: 10.5pt;">良好的仓位管理，个股不重仓</span></strong></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><strong><span style="font-family: 宋体; font-size: 10.5pt;">&nbsp;</span></strong></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><strong><span style="font-family: 宋体; font-size: 10.5pt;"><span style="font-family: Calibri;">2</span><span style="font-family: 宋体;">、良好的买点纪律，非第一买点不重仓</span></span></strong></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><strong><span style="font-family: 宋体; font-size: 10.5pt;">&nbsp;</span></strong></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><strong><span style="font-family: 宋体; font-size: 10.5pt;"><span style="font-family: Calibri;">3</span><span style="font-family: 宋体;">、严格的止损纪律，短线弱了就是弱了，不幻想</span></span></strong></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">这些都是很宝贵的认知，今天是亏钱了，但不要盯着亏损的部分看，还需要看到得到的部分</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">这些宝贵的认知，能让你在未来规避很多大坑</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">亏钱了心乱很正常，但越是在这种难受之下，越要找到问题的关键，不能让这些钱白亏了</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify">&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">知识点</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">2</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">：</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">不及预期的票拉升是出局点</span></strong></h4>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260915/b1d2201e7a7d4d478520ea9d3efaf64a.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">中百集团，昨天</span><span style="font-family: Calibri;">-8%</span><span style="font-family: 宋体;">抄底，但最后尾盘收在最低点附近，就是不及预期</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/ead1f2881178402c94b07f43966b2620.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">今日竞价低开，仍然不及预期，看到高标兑现力度强，也是以出局为主</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">盘中翘板拉升都是卖点</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">每个题材持有一只个股就行，不把鸡蛋放进一个篮子，同时做好仓位管理</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">走弱的应对处理，这些都是能从这笔亏损中学到的东西</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">看到事情的两面，也就逐渐能客观理性的看待交易，不为情绪所扰动</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">交易做到最后，一定是宠辱不惊，坦然淡定的</span></span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 宋体;">这笔钱亏了，但我收获了，有底气在未来挣回来</span></span></p>
+<p class="MsoNormal">&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">知识点</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Arial;">3</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: Arial; mso-fareast-font-family: 黑体; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: 黑体;">：</span></span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">大金重工的参与逻辑</span></strong></h4>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/2052bb7558854bfb9201f42ebace6d5c.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: center;" align="center"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;"><img src="https://fileoss.zx093.com/tougu/imgarticle/20260915/5c624c328d434713899bb7e391ea9737.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: Calibri; mso-fareast-font-family: 宋体; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">大金重工底部爆量，比左侧所有量能都要多</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">且连续几日主力净额流入，就是主力建仓信号</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">今天高开分歧，但净额未流出，消化分歧后涨停，带动题材走强</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: justify; text-justify: inter-ideograph;" align="justify"><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; font-size: 10.5000pt; mso-font-kerning: 1.0000pt;">这几日都是一些不错的建仓机会，买入之后找高点减仓把利润垫做出来，还能拿一拿</span></p>
+    </main>
+    <nav class="footer-nav">
+      <div><a class="nav-link" href="2026-09-15-早盘预案.html">← 上一篇：20260915早盘预案</a></div>
+      <div><a class="nav-link" href="2026-09-16-早盘预案.html">下一篇：20260916早盘预案 →</a></div>
+    </nav>
+  </div>
+</body>
+</html>

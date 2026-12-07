@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新铁入圈指南2.0 - 知行合一交易逻辑专栏</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4f6f9;
+      color: #1f2329;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+      padding: 28px 40px 44px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eef0f4;
+      font-size: 14px;
+    }
+    .topbar a, .footer-nav a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .topbar a:hover, .footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #111827;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-body {
+      overflow-x: auto;
+      word-wrap: break-word;
+    }
+    .article-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 6px;
+      margin: 8px auto;
+    }
+    .article-body table {
+      max-width: 100%;
+      border-collapse: collapse;
+    }
+    .footer-nav {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .nav-disabled {
+      color: #94a3b8;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 18px 32px; }
+      .doc-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html">← 返回内参总目录</a>
+      <a href="https://tougu.zx093.cn/touguapp/webChatRoom/index.html#/articleDetail?articleId=9741&amp;teacherId=328" target="_blank" rel="noopener noreferrer">打开源站页面 ↗</a>
+    </div>
+    <header class="doc-header">
+      <h1 class="doc-title">新铁入圈指南2.0<span class="badge">置顶指南</span></h1>
+      <div class="meta">
+        <span>所属日期：2026-09-09</span>
+        <span>发布时间：2026-09-09 08:52:11</span>
+        <span>文章 ID：9741</span>
+        <span>摘要：入圈指南</span>
+      </div>
+    </header>
+    <main class="article-body">
+<p class="MsoNormal" style="text-align: center; line-height: 140%;" align="center"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 22.0000pt;">新铁</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 22.0000pt;">入圈指南</span></strong></p>
+<p class="MsoNormal" style="margin-bottom: 6.0000pt; text-align: center; line-height: 140%;" align="center"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 14.0000pt;">知行合一</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 14.0000pt;">交易逻辑专栏</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 14.0000pt;"> <span style="font-family: 微软雅黑;">&middot; 约牛股票 APP 使用指南</span></span></strong></p>
+<p class="MsoNormal" style="margin-bottom: 16.0000pt; text-align: center; line-height: 140%;" align="center"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #666666; font-size: 10.5000pt;">换了新地方，很多老铁不太习惯。这份手册按你会遇到的顺序写，遇到哪一步翻哪一段就行</span></p>
+<p class="MsoNormal" style="margin-bottom: 16.0000pt; text-align: center; line-height: 140%;" align="center"><strong><span style="font-family: 微软雅黑; line-height: 140%; color: #666666; font-size: 10.5pt;">在软件使用过程中有任何问题，可以在微信后台留言</span></strong></p>
+<p class="MsoNormal" style="margin-top: 16.0000pt; margin-bottom: 8.0000pt; line-height: 140%;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">一</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、进圈以后，先做</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">三</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">件事</span></strong></p>
+<div align="center">
+<table class="MsoTableGrid" style="border-collapse: collapse; width: 439.0500pt; border: none; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; mso-border-insideh: 0.7500pt solid #a6b4cc; mso-border-insidev: 0.7500pt solid #a6b4cc; mso-padding-alt: 0.0000pt 5.4000pt 0.0000pt 5.4000pt;" border="1" cellspacing="0">
+<tbody>
+<tr>
+<td style="width: 24.7000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="32">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">1</span></strong></p>
+</td>
+<td style="width: 102.5000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="136">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">点「关注」</span></strong></p>
+</td>
+<td style="width: 311.8500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="415">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">关注之后，老师回复、发新内容都会推送到手机通知栏</span></strong><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">，</span></strong><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">这是不漏消息的关键</span></strong></p>
+</td>
+</tr>
+<tr>
+<td style="width: 24.7000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #f2f5fa;" valign="top" width="32">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">2</span></p>
+</td>
+<td style="width: 102.5000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="136">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">把名字改得好认一点</span></p>
+</td>
+<td style="width: 311.8500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="415">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">在【我的】页面里设置昵称。大家互相记得住，交流起来舒服很多</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 24.7000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #f2f5fa;" valign="top" width="32">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">3</span></p>
+</td>
+<td style="width: 102.5000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="136">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">阅读置顶信息</span></p>
+</td>
+<td style="width: 311.8500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="415">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">置顶信息中有大家最关心的问题及对应的答案</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">1.1 点关注</span></strong></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260910/c163df12ddc543b8a735da1a01ef72c9.png" alt="" /></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">1.2 改昵称</span></strong></p>
+<p class="MsoNormal" style="margin-top: 16.0000pt; margin-bottom: 8.0000pt; line-height: 140%;"><span style="position: absolute; z-index: 1; margin-left: 4.0000px; margin-top: 7.2667px; width: 90.0000px; height: 36.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 325.4000px; margin-top: 82.2667px; width: 36.0000px; height: 64.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 360.8000px; margin-top: 65.8000px; width: 19.0000px; height: 36.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: -15.9333px; margin-top: 45.6000px; width: 36.0000px; height: 64.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 19.8667px; margin-top: 33.3333px; width: 24.0000px; height: 43.0000px;"><br /></span><img src="https://fileoss.zx093.com/tougu/imgarticle/20261115/1d651a6c3e4f474ab407baa4a4e505cd.png" alt="" /><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">&nbsp; &nbsp; </span></strong><img src="https://fileoss.zx093.com/tougu/imgarticle/20261115/cf9d0b53223047b1b5d9e23bda817fbb.png" alt="" /></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">二</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、圈子里的五个页面</span></strong></p>
+<div align="center">
+<table class="MsoTableGrid" style="border-collapse: collapse; border: none; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; mso-border-insideh: 0.7500pt solid #a6b4cc; mso-border-insidev: 0.7500pt solid #a6b4cc; mso-padding-alt: 0.0000pt 5.4000pt 0.0000pt 5.4000pt;" border="1" cellspacing="0">
+<tbody>
+<tr>
+<td style="width: 62.3500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="83">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">页面</span></strong></p>
+</td>
+<td style="width: 141.7500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="189">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">里面是什么</span></strong></p>
+</td>
+<td style="width: 260.8000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="347">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">怎么用</span></strong></p>
+</td>
+</tr>
+<tr>
+<td style="width: 62.3500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #f2f5fa;" valign="top" width="83">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">聊天室</span></p>
+</td>
+<td style="width: 141.7500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="189">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">盘前预案、盘中提示、盘后复盘，以及大家的互动</span></p>
+</td>
+<td style="width: 260.8000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="347">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;"><span style="font-family: 微软雅黑;">主战场，每天看这里。带</span> VIP 标的内容需要买了服务才能看</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 62.3500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #f2f5fa;" valign="top" width="83">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">回复</span></p>
+</td>
+<td style="width: 141.7500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="189">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">老师专门回复的内容</span></p>
+</td>
+<td style="width: 260.8000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="347">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">在圈里提问，老师回复后会出现在这里。老师的「私密回复」只有自己</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">能</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">看得到，别人看不到</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">，</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">所以在聊天室里</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">没</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">看到回复，先来这里</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">查看</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">一下</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 62.3500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #f2f5fa;" valign="top" width="83">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">课程</span></p>
+</td>
+<td style="width: 141.7500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="189">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">系统课程</span></p>
+</td>
+<td style="width: 260.8000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="347">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">点进去看课程内容</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">简介，选择适合自己的课程</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 62.3500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #f2f5fa;" valign="top" width="83">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">直播</span></p>
+</td>
+<td style="width: 141.7500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="189">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">直播预告</span></p>
+</td>
+<td style="width: 260.8000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="347">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;"><span style="font-family: 微软雅黑;">点进对应页面进入视频列表，</span> VIP 视频要有权限才能看</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 62.3500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #f2f5fa;" valign="top" width="83">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">内参</span></p>
+</td>
+<td style="width: 141.7500pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="189">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">相关</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">的文章、研报、资料</span></p>
+</td>
+<td style="width: 260.8000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="347">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">置顶的在最上面，其余按发布日期从新到旧排。《新铁入圈指南》就发在这里</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">三</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、怎么提问（这一节最重要）</span></strong></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">3</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">.1　</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">圈内</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">发</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">言，</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">老师</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">精选</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">后别人才</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">能</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">看</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">见</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><span style="font-size: 16px;"><strong><span style="font-family: 微软雅黑; line-height: 140%; color: #b03a2b;">这是平台的规则，不是屏蔽</span></strong><strong><span style="font-family: 微软雅黑; line-height: 140%; color: #b03a2b;">发言</span></strong><strong><span style="font-family: 微软雅黑; line-height: 140%; color: #b03a2b;">。</span></strong><span style="font-family: 微软雅黑; line-height: 140%;">消息</span><span style="font-family: 微软雅黑; line-height: 140%;">发出去后，在没</span><span style="font-family: 微软雅黑; line-height: 140%;">被精选</span><span style="font-family: 微软雅黑; line-height: 140%;">之前只有自己和老师看得到，</span><span style="font-family: 微软雅黑; line-height: 140%;">精选后</span><span style="font-family: 微软雅黑; line-height: 140%;">才会出现在聊天室里。竞价和开盘那十几分钟消息最密集，</span><span style="font-family: 微软雅黑; line-height: 140%;">精选</span><span style="font-family: 微软雅黑; line-height: 140%;">会慢一些，</span><span style="font-family: 微软雅黑; line-height: 140%;">不用</span><span style="font-family: 微软雅黑; line-height: 140%;">着急重复刷</span></span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">3</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">.2　</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">聊天室</span></strong></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; font-size: 9.5000pt;"><strong style="font-family: 'Noto Sans SC'; font-size: medium;"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">3</span></strong><strong style="font-family: 'Noto Sans SC'; font-size: medium;"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">.2.1&nbsp; 聊天室助手下载</span></strong></span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑;"><span style="font-size: 12.6667px;">在电脑浏览器中打开网页：https://101.42.223.102/download</span></span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; font-size: 9.5000pt;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261115/c98d4b4868ea4c92a1e61b293b515731.png" alt="" /></span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">具体安装细节：</span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="font-family: arial, helvetica, sans-serif; line-height: 140%; font-size: 16px;"><span style="color: #586b86; background-color: #ffffff;">Edge：&nbsp;</span></span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261115/c2b6d67728284a7babf090ad65f765d9.png" alt="" width="1000" height="500" /></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="font-family: arial, helvetica, sans-serif;">chrome:</span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261115/0e458f0a0757453f83beee5baa0191df.png" alt="" width="1000" height="500" /></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; font-size: 9.5000pt;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">3</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">.2.2&nbsp; 互动发言</span></strong></span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><span style="font-size: 16px;"><span style="font-family: 微软雅黑; line-height: 140%;">聊天室</span><span style="font-family: 微软雅黑; line-height: 140%;">内</span><span style="font-family: 微软雅黑; line-height: 140%;">互动</span><span style="font-family: 微软雅黑; line-height: 140%;">，这是大家交流的主阵地，可以分享自己的交易心得和</span><span style="font-family: 微软雅黑; line-height: 140%;">盘面理解</span></span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%;" align="center"><span style="position: absolute; z-index: 1; left: 0px; margin-left: 282.2667px; margin-top: 223.2667px; width: 44.0000px; height: 46.0000px;"><br /></span><img src="https://fileoss.zx093.com/tougu/imgarticle/20260910/9533a571f6594d6181b36825af0110cf.png" alt="" /><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</span></strong></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">3</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">.3　发不出去</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">，</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">三种可能</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;"><span style="font-family: 微软雅黑;">内容里带了手机号</span><span style="font-family: 微软雅黑;">&mdash;&mdash;平台不支持发送手机号</span></span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;"><span style="font-family: 微软雅黑;">图片太大</span><span style="font-family: 微软雅黑;">&mdash;&mdash;图片不能超过 2M，压缩一下再发</span></span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><span style="font-size: 16px;"><span style="font-family: 微软雅黑; line-height: 140%;"><span style="font-family: 微软雅黑;">触发了内容检测</span><span style="font-family: 微软雅黑;">&mdash;&mdash;平台会对文字和图片做合规检测，不合规的内容发不出去</span></span><span style="font-family: 微软雅黑; line-height: 140%;">，</span><span style="font-family: 微软雅黑; line-height: 140%;">换个说法再试</span><span style="font-family: 微软雅黑; line-height: 140%;">试</span></span></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">四</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、用户端</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><span style="font-size: 16px;"><strong><span style="font-family: 微软雅黑; line-height: 140%; color: #b03a2b;"><span style="font-family: 微软雅黑;">约牛的用户端目前有手机</span> APP、网页版聊天室、小程序</span></strong></span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">手机APP：</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">下载约牛股票后登录，具体步骤：APP 首页最上面一行的右边「牛人」，点击进入投顾栏目；再点击搜索聊天室，输入「知行合一」、「知行合一逻辑解构派」；就可以进入到对应的聊天室</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">网页端：</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">在浏览器中打开 https://tougu.zx093.cn/touguapp/webChatRoom/index.html#/?teacherId=VzPD.Y8fIGs_</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">小程序：</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261115/8a98526082a445299399a5a2c12d9f26.png" alt="" /></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">五</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、常见问题</span></strong></p>
+<div align="center">
+<table class="MsoTableGrid" style="border-collapse: collapse; border: none; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; mso-border-insideh: 0.7500pt solid #a6b4cc; mso-border-insidev: 0.7500pt solid #a6b4cc; mso-padding-alt: 0.0000pt 5.4000pt 0.0000pt 5.4000pt;" border="1" cellspacing="0">
+<tbody>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">问</span></strong></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; mso-border-left-alt: 0.7500pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; mso-border-top-alt: 0.7500pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc; background: #dce4f2; border: 1.0000pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><strong><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; mso-ansi-font-weight: bold; font-size: 9.5000pt;">答</span></strong></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">以前的录播视频还能看吗？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">没有了。老平台的录制视频没有迁过来，这边是重新开始</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">直播什么时候开始？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">等圈子稳定下来，后面会逐步给大家开始直播课程</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">盘面应该怎么设置？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">详细的资料后续会附在内参里</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">我付完款了，为什么圈里全是锁？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">还差签合同这一步。进圈会弹提示，点「去签署」，签完审核通过就全部解锁</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">为什么要传身份证、做风险测评？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">约牛是持牌机构，实名和适当性管理是监管要求。正因为正规，才有这些步骤</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">我发的话怎么不见了？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">要老师</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">精选</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">后大家才能看到，不是被屏蔽。开盘前后消息多，会慢一点</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">我提的问题老师回了吗？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">去【老师对我的回复】里看。私密回复只有自己看得到，聊天室里是不显示的</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">怎么收不到消息提醒？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">两件事：一是进圈后点「关注」，二是在手机设置里允许约牛股票发通知</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">历史消息怎么往回翻？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">目前只能往上滚动，暂时没有搜索和翻页</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">有公告栏吗？重要通知在哪看？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">暂时没有公告栏。重要通知看两个地方：聊天室的置顶消息和【内参】</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">能在电脑上看吗？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">用户端没有网页版。</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">目前技术人员已经在加班赶制，新环境请大家先克服一下</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">一个账号能几个人用吗？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">不行。签约服务是对个人的，账号不能借给别人用，圈内内容也不要外传</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">买错周期了怎么办？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">先别重复下单，联系客服</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">会尽快</span><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">处理</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">到期了怎么续？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">到期前圈里会提示，按平台流程续费即可</span></p>
+</td>
+</tr>
+<tr>
+<td style="width: 132.2000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="176">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">有人加我微信说是老师，是真的吗？</span></p>
+</td>
+<td style="width: 299.0000pt; padding: 0.0000pt 5.4000pt 0.0000pt 5.4000pt; border-left: 1.0000pt solid #a6b4cc; mso-border-left-alt: 0.7500pt solid #a6b4cc; border-right: 1.0000pt solid #a6b4cc; mso-border-right-alt: 0.7500pt solid #a6b4cc; border-top: none; mso-border-top-alt: 0.7500pt solid #a6b4cc; border-bottom: 1.0000pt solid #a6b4cc; mso-border-bottom-alt: 0.7500pt solid #a6b4cc;" valign="top" width="398">
+<p class="MsoNormal" style="margin-top: 2.0000pt; margin-bottom: 2.0000pt; line-height: 125%;"><span style="font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 125%; font-size: 9.5000pt;">老师不会单独加大家的微信，谨防上当受骗</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="MsoNormal" style="margin-top: 16.0000pt; margin-bottom: 8.0000pt; line-height: 140%;">&nbsp;</p>
+<div style="text-align: left;" align="center">&nbsp;</div>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">六</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、几条底线，请一定看完</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">！</span></strong></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #ee0000; mso-ansi-font-weight: bold; font-size: 13.0000pt;">防骗</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 老师只在圈子里和 APP 私信里说话。任何主动加你微信、QQ、拉你进群的，都不是老师</span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-size: 16px;"><span style="font-family: 微软雅黑; line-height: 140%;">&middot; </span></span><span style="font-size: 16px;"><span style="font-family: 微软雅黑; line-height: 140%;">任何让你转账、荐股收费、推荐别的软件或者别的平台的，都是骗子，直接拉黑并在</span><span style="font-family: 微软雅黑; line-height: 140%;">微信后台留言</span><span style="font-family: 微软雅黑; line-height: 140%;">说一声</span></span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 老师不会问你要银行卡号、验证码、交易账号密码</span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">圈里的规矩</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 好好说话，和气生财，理性友善地交流，不能恶意攻击别人</span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 不能私底下联系、不能提别的平台、不能发链接</span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 圈内内容不外传、不截图分享到别的地方&mdash;&mdash;这是对大家的保护，也是合规要求</span></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">七</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、字太小看不清</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">APP 里暂时没有单独的字号调节。可以用手机系统的设置放大：</span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 安卓：设置 &rarr; 显示 &rarr; 字体与显示大小，把「字体大小」和「显示大小」都往大了调</span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-size: 16px;"><span style="font-family: 微软雅黑; line-height: 140%;">&middot; 苹果：设置 &rarr; 显示与亮度 &rarr; 文字大小；</span><span style="font-family: 微软雅黑; line-height: 140%;">如果还</span><span style="font-family: 微软雅黑; line-height: 140%;">小</span><span style="font-family: 微软雅黑; line-height: 140%;">可到</span><span style="font-family: 微软雅黑; line-height: 140%;"> <span style="font-family: 微软雅黑;">设置</span> <span style="font-family: 微软雅黑;">&rarr; 辅助功能 &rarr; 显示与文字大小 &rarr; 更大字体</span></span></span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 看图片看不清，直接双指放大，内参里的图也支持放大查看</span></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">八</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">、订单、服务期和账号</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 订单在哪看：APP &rarr;「牛人」页面的订单，或者「我的订单」。已付费的能看到服务中和已到期的产品</span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 服务期怎么算：从订单激活、服务开通那天起，按自然日算2个月或6个月；赠送的时长在后面顺延</span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;">&nbsp;</p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="font-family: 微软雅黑; line-height: 140%; font-size: 16px;">&middot; 账号密码：【我的】&rarr; 系统设置 &rarr; 账号密码设置，可以自己设置和管理</span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">8.1</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">　</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">订单查看</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="position: absolute; z-index: 1; margin-left: 181.5333px; margin-top: 52.6667px; width: 35.0000px; height: 70.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 139.7333px; margin-top: 47.0667px; width: 52.0000px; height: 39.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 103.4000px; margin-top: 7.7333px; width: 55.0000px; height: 39.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 558.8667px; margin-top: 192.7333px; width: 35.0000px; height: 70.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 525.5333px; margin-top: 185.4667px; width: 46.0000px; height: 42.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 478.3333px; margin-top: 96.4000px; width: 42.0000px; height: 184.0000px;"><br /></span><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; font-size: 10.5000pt;"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260910/60640537078042ae904c0050b32f6d32.png" alt="" />&nbsp;</span></p>
+<p class="MsoNormal" style="margin-top: 12pt; margin-bottom: 5pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">8.2</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">　</span></strong><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 13.0000pt;">账号密码</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="position: absolute; z-index: 1; margin-left: 438.4000px; margin-top: 47.8667px; width: 35.0000px; height: 70.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 425.4667px; margin-top: 43.0667px; width: 24.0000px; height: 30.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 280.4667px; margin-top: 276.4667px; width: 35.0000px; height: 70.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: -12.2000px; margin-top: 41.4000px; width: 36.0000px; height: 64.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 25.2000px; margin-top: 19.4667px; width: 24.0000px; height: 43.0000px;"><br /></span><span style="position: absolute; z-index: 1; margin-left: 12.1333px; margin-top: -1.1333px; width: 79.0000px; height: 31.0000px;"><br /></span></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; margin-left: 12.75pt; line-height: 140%; text-align: left;"><span style="mso-spacerun: 'yes'; font-family: Cambria; mso-fareast-font-family: 'ＭＳ 明朝'; mso-bidi-font-family: 'Times New Roman'; font-size: 11.0000pt;">&nbsp;</span><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20260910/2121dcb92fab4ba2a83c01435426e792.png" alt="" /></p>
+<p class="MsoNormal" style="margin-top: 16pt; margin-bottom: 8pt; line-height: 140%; text-align: left;"><strong><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #1f3b73; mso-ansi-font-weight: bold; font-size: 16.0000pt;">风险提示</span></strong></p>
+<p class="MsoNormal" style="margin-top: 3pt; margin-bottom: 3pt; line-height: 140%; text-align: left;"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; font-size: 10.5000pt;">股市有风险，入市需谨慎。本服务为投资者教育及签约客户服务，不承诺本金安全、不承诺收益率、胜率或固定回撤水平。历史案例不代表未来表现，所有决策请结合自身风险承受能力独立判断</span><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; font-size: 10.5000pt;">。</span></p>
+<p class="MsoNormal" style="margin-bottom: 16pt; line-height: 140%; text-align: left;" align="center"><span style="mso-spacerun: 'yes'; font-family: 微软雅黑; mso-bidi-font-family: 'Times New Roman'; line-height: 140%; color: #666666; font-size: 10.5000pt;"><span style="font-family: 微软雅黑;">授课老师：何志坚　投资顾问　执业编号：</span>&nbsp;</span><span style="font-family: 'Microsoft YaHei', 'Helvetica Neue', 'PingFang SC', sans-serif; font-size: 10.5pt;">A0670626090043</span></p>
+</div>
+    </main>
+    <nav class="footer-nav">
+      <div><a class="nav-link" href="2026-09-09-早盘预案.html">← 上一篇：20260909早盘预案</a></div>
+      <div><a class="nav-link" href="2026-09-09-知识点小结.html">下一篇：20260909知识点小结 →</a></div>
+    </nav>
+  </div>
+</body>
+</html>

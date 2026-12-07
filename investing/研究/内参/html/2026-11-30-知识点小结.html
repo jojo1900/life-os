@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20261130知识点小结 - 知行合一交易逻辑专栏</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4f6f9;
+      color: #1f2329;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+      padding: 28px 40px 44px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eef0f4;
+      font-size: 14px;
+    }
+    .topbar a, .footer-nav a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .topbar a:hover, .footer-nav a:hover {
+      text-decoration: underline;
+    }
+    .doc-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #f0f2f5;
+    }
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #111827;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .article-body {
+      overflow-x: auto;
+      word-wrap: break-word;
+    }
+    .article-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 6px;
+      margin: 8px auto;
+    }
+    .article-body table {
+      max-width: 100%;
+      border-collapse: collapse;
+    }
+    .footer-nav {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .nav-disabled {
+      color: #94a3b8;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 18px 32px; }
+      .doc-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../index.html">← 返回内参总目录</a>
+      <a href="https://tougu.zx093.cn/touguapp/webChatRoom/index.html#/articleDetail?articleId=12391&amp;teacherId=328" target="_blank" rel="noopener noreferrer">打开源站页面 ↗</a>
+    </div>
+    <header class="doc-header">
+      <h1 class="doc-title">20261130知识点小结</h1>
+      <div class="meta">
+        <span>所属日期：2026-11-30</span>
+        <span>发布时间：2026-11-30 18:17:13</span>
+        <span>文章 ID：12391</span>
+        <span>摘要：知识点小结</span>
+      </div>
+    </header>
+    <main class="article-body">
+<h3><strong><span style="mso-spacerun: 'yes'; font-family: 宋体; mso-ascii-font-family: Calibri; mso-hansi-font-family: Calibri; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 16.0000pt; mso-font-kerning: 1.0000pt;"><span style="font-family: Calibri;">11</span>月<span style="font-family: Calibri;">30</span>日知识点小结</span></strong></h3>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">知识点<span style="font-family: Arial;">1</span>：94板块选股法</span></strong></h4>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal"><span lang="EN-US">94</span>板块选股法是一种在<strong>竞价阶段</strong>用的选股方法：打开热点板块，在板块内按竞价金额排序，取前排的核心票</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">具体做法：</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal"><span lang="EN-US">1</span>、竞价时先看涨幅靠前或涨速最快的板块，锁定当天最强的热点方向；</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal"><span lang="EN-US">2</span>、打开这个板块，按竞价金额从大到小排序；</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal"><span lang="EN-US">3</span>、取排在前面的几只票，从中优选核心票</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">排序之后还要做一层筛选，不是排第一就买：</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">盘子太大的去掉。竞价金额排第一的往往是大盘股，盘子太大拉不动，直接排除；</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">北交所的票回避。北交所波动太大，绝大多数人掌握不了，哪怕它排在前列也放弃；</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p>&nbsp;</p>
+<p class="MsoNormal">往后看弱的没意义。前四个机会就够，再往后竞价金额已经很小，参考价值不大</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/c358a13c4c6f487c82c284e19f7bea41.png" alt="" /></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">例如，国产算力周五跟大盘共振走强，周末继续发酵</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">龙头常山北明<span lang="EN-US">52.7</span>亿封单，前排基本也是大单一字，买不到</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">像这样强势的题材就还有向前走两天的预期</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">主板核心封死资金就会溢出，去同题材的<span lang="EN-US">20cm</span>弹性标的，去博弈日内的浮盈和次日溢价</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/8593d03490c14825b0e1d32489b84b99.png" alt="" /></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">可通过<span lang="EN-US">94</span>选股法去看弹性有没有上车的机会</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/28734b402e304d9ca8c0c4e26b5bcaaf.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/21b4590d70aa447da6551d539b3c8d80.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal">今天对题材是高潮转分化的预期，要么做前排炸板低接，要么找日内赔率低吸</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">题材中弹性标的除了有一字的天源迪科，还有润和软件、宏景科技和软通动力等</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">润和软件竞价金额和涨幅靠前，相较其他两只辨识度更高</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">一字的天源迪科没给机会，盘中分歧时低吸润和软件就是最优解</p>
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+<p>&nbsp;</p>
+<p class="MsoNormal">在回踩大单金额流入，换手量能跟上，日内赔率够时，可以在<span lang="EN-US">10%</span>左右控仓低吸</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">&nbsp;</p>
+<p class="MsoNormal">&nbsp;</p>
+<h4><strong><span style="mso-spacerun: 'yes'; font-family: 黑体; mso-ascii-font-family: Arial; mso-hansi-font-family: Arial; mso-bidi-font-family: 'Times New Roman'; mso-ansi-font-weight: bold; font-size: 14.0000pt; mso-font-kerning: 1.0000pt;">知识点<span style="font-family: Arial;">2</span>：日内高点减仓的位置</span></strong></h4>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">一、量价背离</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/4b3290ecac5947ae8e0f97b071d197fa.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">同一价位或更高价位，第二次冲击时用的量比第一次明显小，就是背离。第一次拉升带量、资金真金白银流入，冲到某个价位</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">第二次冲得更高，但成交量反而萎缩，说明推动力在衰减，后面大概率回落</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">背离越走越严重时，卖点级别也越高：第一次背离可以只减一点，第二次背离、第三次背离就必须减，封不了板就继续是卖点。这是能卖到相对最高附近最实用的一招</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">例如，图中华胜天成第一波带量拉起，围绕均线震荡后二次点火，但量能已经跟不上，就是减仓点</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">二、冲高不过关键价位</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/350f898fe28c4e9d97705e0c4317e53e.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">分时拉升到前高、整数关口、昨日高点、平台压力位，反复冲不过去，就是卖点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">用五分钟<span lang="EN-US">K</span>或多日分时能看得更清楚：前期在这个区间做过支撑平台，盘中拉回该区间直接被砸，说明压力有效。冲不过去不是等它跌下来再卖，而是在冲高那一下挂单</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">例如，图中<span lang="EN-US">34.98</span>那条线是前高，反复上不去就是压力位，要适当减仓</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">三、拉升无量、脉冲衰竭</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/0d7d6881626040abba60eb27ec439f7f.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">第一波脉冲确实带量、量很大，这种调整后可能还有第二波，可以拿一拿</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">但如果拉升时量能明显跟不上，脉冲一波比一波弱，就是衰竭信号，冲高即减。判断标准是&ldquo;这波拉升有没有量&rdquo;，没量的拉升是给你出货的机会，不是加仓的理由</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">例如，图中只有单量柱点火、没引来跟风盘，股价容易回落，是减仓点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">四、分时换手过大</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/13305463e7cf41e2bd9d30dea01f3b18.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">股价从低位快速拉到高位，中间积累了大量浮筹和获利盘，平均成本被远远甩在下面，这种分时换手本身就是卖点&mdash;&mdash;因为上方全是随时可以砸出来的获利盘</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">特殊情况是题材极强、有资金硬封，那属于小概率，不能当常态去赌</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">五、一致转分歧</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">封板封不住、反复开板，或者竞价、开盘一致向上后盘中转弱，都是卖点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">买在分歧转一致，卖在一致转分歧，这条在分时上就是看它从&ldquo;一致向上&rdquo;变成&ldquo;上不去、开始往下掉&rdquo;的那个转折</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">六、破位反抽</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/11141038d0b9451b8177d9959c84466b.png" alt="" /></p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">跌破分时支撑平台（比如五分钟<span lang="EN-US">K</span>上做出来的支撑区间）后，反抽回不去，反抽就是卖点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">跌破关键点位本身就该无条件出局，反抽只是给你一个更好的离场价，不是让你等它回来</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">七、水下缩量、题材不回流</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/1682244f58d7499aae37d15e0d48f56f.png" alt="" /></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">早盘水下缩量，说明没有资金愿意接</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">如果它所属的题材当天也没有回流迹象，那它作为题材容量核心，题材不回流它就没有拉升的理由。这种票盘中的任何拉升都是减仓机会，而不是买点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">例如，图中分时没有资金接，大单金额净流出；拉升是离场点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">八、退潮期的拉升</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/ab150dd9f40f4cf8bb3e80746f600234.png" alt="" /></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">退潮期或题材整体出局日，所有拉升都是卖点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">资金借利好敲板、翘板，目的是掩护大票出货，盘中高点就是出局点。这种环境下不要幻想反包，拉升给你的是离场窗口</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">例如，传媒板块整体走弱，欢瑞世纪盘中有资金翘板，但都是出局点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">九、被卡位、晋级失败</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/a9887b1e408d447eb21cbe7cade7193c.png" alt="" /></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://fileoss.zx093.com/tougu/imgarticle/20261130/81d2968b396140edb39a2c5fb5006eaf.png" alt="" /></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">同身位被别的票卡掉，或者晋级失败，除非环境特别好，否则只有卖点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">分时上表现为别人封板它不封、别人拉它不跟，这种弱势本身就是卖出信号</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+<p class="MsoNormal" style="text-align: left;" align="left">&nbsp;</p>
+<p class="MsoNormal" style="text-align: left;" align="left">例如，<span lang="EN-US">2025</span>年<span lang="EN-US">2</span>月<span lang="EN-US">11</span>日德才股份盘中被欢瑞世纪卡位，地位靠后，走弱就是卖点</p>
+<p class="MsoNormal" style="text-align: left;" align="left"><span lang="EN-US">&nbsp;</span></p>
+    </main>
+    <nav class="footer-nav">
+      <div><a class="nav-link" href="2026-11-30-早盘预案.html">← 上一篇：20261130早盘预案</a></div>
+      <div><a class="nav-link" href="2026-12-01-早盘预案.html">下一篇：20261201早盘预案 →</a></div>
+    </nav>
+  </div>
+</body>
+</html>
