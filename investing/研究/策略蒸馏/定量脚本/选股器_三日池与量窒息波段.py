@@ -142,6 +142,82 @@ def _sma(vals: List[float], window: int, idx: int) -> Optional[float]:
     return sum(seg) / window
 
 
+def scan_b3_series(bars: List[dict]) -> Optional[dict]:
+    """对单只股票的日K序列（按日期升序，字段同 CSV）做量窒息 B3 扫描。
+
+    返回 None 表示无信号；否则返回 dict，`status` 取值：
+    - "禁令六"：近波段累计爆量 >= 3 次
+    - "禁令一"：回调途中跌破启动大阳底颈线
+    - "T日观察"：最后一根为量窒息日，只入观察池
+    - "B3触发"：昨日量窒息 + 今日收红确认（第一买点）
+    """
+    n = len(bars)
+    if n < 10:
+        return None
+    closes = [b["close"] for b in bars]
+    vols = [b["volume"] for b in bars]
+    amts = [b["amount_yi"] for b in bars]
+
+    # 寻找近 8 个交易日内的放量启动/爆量建仓日 t0
+    search_start = max(1, n - 9)
+    t0_candidates = []
+    huge_vol_count = 0
+    for i in range(max(1, n - 25), n):
+        prev_max_vol = max(vols[max(0, i - 20) : i])
+        chg = (closes[i] / closes[i - 1] - 1.0) * 100.0
+        if vols[i] >= 1.3 * prev_max_vol and chg >= 5.0:
+            huge_vol_count += 1
+            if search_start <= i <= n - 2:
+                t0_candidates.append(i)
+
+    if not t0_candidates:
+        return None
+    t0 = t0_candidates[-1]
+    b0 = bars[t0]
+    base = {"t0": b0, "huge_vol_count": huge_vol_count}
+
+    # 禁令六: 累计爆量次数 >= 3
+    if huge_vol_count >= 3:
+        return {**base, "status": "禁令六"}
+
+    # 缩量差额锁仓验证 (t0+1)
+    locked_ratio = (amts[t0] - amts[t0 + 1]) / amts[t0] if amts[t0] > 0 else 0.0
+    neckline = b0["low"]
+    base.update(locked_ratio=locked_ratio, neckline=neckline)
+
+    last_idx = n - 1
+    post_vols = vols[t0 + 1 : last_idx + 1]
+    if any(bars[k]["close"] < neckline for k in range(t0 + 1, last_idx + 1)):
+        return {**base, "status": "禁令一"}
+
+    # Case A: 最后一日即为 T 日局部最小量
+    if last_idx >= t0 + 2 and vols[last_idx] == min(post_vols) and vols[last_idx] <= 0.60 * vols[t0]:
+        bt = bars[last_idx]
+        return {**base, "status": "T日观察", "t_bar": bt, "stop_px": min(bt["low"], neckline)}
+
+    # Case B: 昨日 (last_idx - 1) 为局部最小量 T日，今日 (last_idx) 为 T+1 右侧收红确认日
+    if last_idx >= t0 + 3:
+        t_asphyxia = last_idx - 1
+        sub_vols = vols[t0 + 1 : t_asphyxia + 1]
+        if vols[t_asphyxia] == min(sub_vols) and vols[t_asphyxia] <= 0.60 * vols[t0]:
+            bt = bars[t_asphyxia]
+            bt1 = bars[last_idx]
+            ma5 = _sma(closes, 5, last_idx) or bt1["close"]
+            is_red_confirm = (bt1["close"] > bt1["open"] or bt1["close"] > bt["close"]) and bt1["close"] >= ma5 * 0.99
+            low_dev_pct = (bt1["close"] - bt1["low"]) / bt1["low"] * 100.0
+            if is_red_confirm and low_dev_pct <= 3.5:
+                stop_px = max(bt["low"], bt1["close"] * 0.97)
+                return {
+                    **base,
+                    "status": "B3触发",
+                    "t_bar": bt,
+                    "t1_bar": bt1,
+                    "low_dev_pct": low_dev_pct,
+                    "stop_px": stop_px,
+                }
+    return None
+
+
 def cmd_ohlcv(args: argparse.Namespace) -> int:
     csv_path = Path(args.csv)
     by_code: Dict[str, List[dict]] = {}
@@ -165,73 +241,30 @@ def cmd_ohlcv(args: argparse.Namespace) -> int:
     print("=== 量窒息止跌三部曲 (B3) 多日序列扫描报告 ===")
     for code, bars in by_code.items():
         bars.sort(key=lambda b: b["date"])
-        n = len(bars)
-        if n < 10:
+        r = scan_b3_series(bars)
+        if r is None:
             continue
-        closes = [b["close"] for b in bars]
-        vols = [b["volume"] for b in bars]
-        amts = [b["amount_yi"] for b in bars]
-
-        # 寻找近 8 个交易日内的放量启动/爆量建仓日 t0
-        search_start = max(1, n - 9)
-        t0_candidates = []
-        huge_vol_count = 0
-        for i in range(max(1, n - 25), n):
-            prev_max_vol = max(vols[max(0, i - 20) : i])
-            chg = (closes[i] / closes[i - 1] - 1.0) * 100.0
-            if vols[i] >= 1.3 * prev_max_vol and chg >= 5.0:
-                huge_vol_count += 1
-                if search_start <= i <= n - 2:
-                    t0_candidates.append(i)
-
-        if not t0_candidates:
-            continue
-        t0 = t0_candidates[-1]
-        b0 = bars[t0]
-
-        # 禁令六: 累计爆量次数 >= 3
-        if huge_vol_count >= 3:
-            print(f"  [✗ 禁令六] {code} {b0['name']}: 近波段累计爆量达 {huge_vol_count} 次 (>=3次筹码松动钝化)，剔除！")
-            continue
-
-        # 缩量差额锁仓验证 (t0+1)
-        locked_ratio = (amts[t0] - amts[t0 + 1]) / amts[t0] if amts[t0] > 0 else 0.0
-        neckline = b0["low"]
-
-        # 检查最后一根 bar 是 T日(量窒息观察) 还是 T+1日(右侧收红确认)
-        last_idx = n - 1
-        # Case A: 最后一日即为 T 日局部最小量
-        post_vols = vols[t0 + 1 : last_idx + 1]
-        if any(bars[k]["close"] < neckline for k in range(t0 + 1, last_idx + 1)):
-            print(f"  [✗ 禁令一] {code} {b0['name']}: 回调途中已有效跌破启动大阳底颈线 {neckline:.2f}元，一破颈线成空方，剔除！")
-            continue
-
-        if last_idx >= t0 + 2 and vols[last_idx] == min(post_vols) and vols[last_idx] <= 0.60 * vols[t0]:
-            bt = bars[last_idx]
+        b0 = r["t0"]
+        if r["status"] == "禁令六":
+            print(f"  [✗ 禁令六] {code} {b0['name']}: 近波段累计爆量达 {r['huge_vol_count']} 次 (>=3次筹码松动钝化)，剔除！")
+        elif r["status"] == "禁令一":
+            print(f"  [✗ 禁令一] {code} {b0['name']}: 回调途中已有效跌破启动大阳底颈线 {r['neckline']:.2f}元，一破颈线成空方，剔除！")
+        elif r["status"] == "T日观察":
+            bt = r["t_bar"]
             print(
                 f"  [🟡 T日观察锁池] {code} {bt['name']} ({bt['date']}): "
-                f"自 {b0['date']} 爆量({b0['amount_yi']:.1f}亿, 锁仓率{locked_ratio*100:.0f}%)后缩至波段最小量！\n"
+                f"自 {b0['date']} 爆量({b0['amount_yi']:.1f}亿, 锁仓率{r['locked_ratio']*100:.0f}%)后缩至波段最小量！\n"
                 f"      ▶ 严禁今日左侧盲买！明日(T+1)若分时放量均线上抬或14:45收红(距当日低点<=3%)，执行2倍首仓；"
-                f"硬止损价: min(量窒息底 {bt['low']:.2f}, 启动底 {neckline:.2f}) 元。"
+                f"硬止损价: min(量窒息底 {bt['low']:.2f}, 启动底 {r['neckline']:.2f}) 元。"
             )
-        elif last_idx >= t0 + 3:
-            # Case B: 昨日 (last_idx - 1) 为局部最小量 T日，今日 (last_idx) 为 T+1 右侧收红确认日！
-            t_asphyxia = last_idx - 1
-            sub_vols = vols[t0 + 1 : t_asphyxia + 1]
-            if vols[t_asphyxia] == min(sub_vols) and vols[t_asphyxia] <= 0.60 * vols[t0]:
-                bt = bars[t_asphyxia]
-                bt1 = bars[last_idx]
-                ma5 = _sma(closes, 5, last_idx) or bt1["close"]
-                is_red_confirm = (bt1["close"] > bt1["open"] or bt1["close"] > bt["close"]) and bt1["close"] >= ma5 * 0.99
-                low_dev_pct = (bt1["close"] - bt1["low"]) / bt1["low"] * 100.0
-                if is_red_confirm and low_dev_pct <= 3.5:
-                    stop_px = max(bt["low"], bt1["close"] * 0.97)
-                    print(
-                        f"  [🟢 T+1 B3右侧买点触发] {code} {bt1['name']} ({bt1['date']}): "
-                        f"昨({bt['date']})量窒息 + 今收红确认({bt1['close']:.2f}元, 距今低偏离 {low_dev_pct:.2f}% <=3%红线)！\n"
-                        f"      ▶ 建议仓位: 2倍首仓 30%~40% (留底 15%~20%) | 硬止损线: 跌破 {stop_px:.2f}元(量窒息底{bt['low']:.2f}/-3%取严, 终极颈线{neckline:.2f})清仓 | "
-                        f"明日(T+2)冲高 {bt1['close']*1.02:.2f}~{bt1['close']*1.04:.2f}元无条件减半造垫！"
-                    )
+        elif r["status"] == "B3触发":
+            bt, bt1 = r["t_bar"], r["t1_bar"]
+            print(
+                f"  [🟢 T+1 B3右侧买点触发] {code} {bt1['name']} ({bt1['date']}): "
+                f"昨({bt['date']})量窒息 + 今收红确认({bt1['close']:.2f}元, 距今低偏离 {r['low_dev_pct']:.2f}% <=3%红线)！\n"
+                f"      ▶ 建议仓位: 2倍首仓 30%~40% (留底 15%~20%) | 硬止损线: 跌破 {r['stop_px']:.2f}元(量窒息底{bt['low']:.2f}/-3%取严, 终极颈线{r['neckline']:.2f})清仓 | "
+                f"明日(T+2)冲高 {bt1['close']*1.02:.2f}~{bt1['close']*1.04:.2f}元无条件减半造垫！"
+            )
     return 0
 
 
