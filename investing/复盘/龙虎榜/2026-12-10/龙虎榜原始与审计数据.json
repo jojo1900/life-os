@@ -1,0 +1,4462 @@
+{
+  "trade_date": "2026-12-10",
+  "total_valid_stocks": 46,
+  "stocks": [
+    {
+      "code": "000428",
+      "name": "华天酒店",
+      "close": 3.99,
+      "change_pct": 6.4,
+      "turnover_pct": 11.1297,
+      "float_cap_yi": 40.6551474,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 9.22465455,
+      "explanations": [
+        "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 9.22,
+      "inst_seat_count": 5,
+      "inst_buy_yi": 0.628,
+      "inst_sell_yi": 1.217,
+      "inst_net_yi": -0.589,
+      "inst_net_ratio_pct": -6.38,
+      "inst_buy_ratio_pct": 6.81,
+      "inst_retention_pct": -93.7,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.315,
+      "quant_net_yi": -0.023,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.3153593,
+          "sell_yi": 0.33832879,
+          "net_yi": -0.02296949
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.2061654628,
+          "sell_yi": 0.3078662597,
+          "net_yi": -0.1017007969
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.14780478,
+          "sell_yi": 0.272785005,
+          "net_yi": -0.124980225
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.146767336,
+          "sell_yi": 0.1960453627,
+          "net_yi": -0.0492780267
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.10745659,
+          "sell_yi": 0.08195967,
+          "net_yi": 0.02549692
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.3153593,
+          "sell_yi": 0.33832879,
+          "net_yi": -0.02296949
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.2061654628,
+          "sell_yi": 0.3078662597,
+          "net_yi": -0.1017007969
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.14780478,
+          "sell_yi": 0.272785005,
+          "net_yi": -0.124980225
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0900100878,
+          "sell_yi": 0.23416408530000002,
+          "net_yi": -0.1441539975
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.03762045,
+          "sell_yi": 0.20642303010000002,
+          "net_yi": -0.16880258010000002
+        }
+      ]
+    },
+    {
+      "code": "000530",
+      "name": "冰山冷热",
+      "close": 11.72,
+      "change_pct": 10.0469,
+      "turnover_pct": 32.9307,
+      "float_cap_yi": 74.53578017,
+      "amount_1d_yi": 22.39392876,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日涨幅偏离值达到7%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日涨幅偏离值达到7%的前5只证券",
+      "primary_amt_yi": 22.39,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 1.446,
+      "inst_sell_yi": 0.245,
+      "inst_net_yi": 1.201,
+      "inst_net_ratio_pct": 5.36,
+      "inst_buy_ratio_pct": 6.46,
+      "inst_retention_pct": 83.1,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 1.4461259727000002,
+          "sell_yi": 0.244791218,
+          "net_yi": 1.2013347547
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 1.162188233,
+          "sell_yi": 0.01740204,
+          "net_yi": 1.144786193
+        },
+        {
+          "dept": "国泰海通证券股份有限公司武汉紫阳东路证券营业部",
+          "buy_yi": 0.6790121244,
+          "sell_yi": 0.00368751,
+          "net_yi": 0.6753246144
+        },
+        {
+          "dept": "中信建投证券股份有限公司福清福和路证券营业部",
+          "buy_yi": 0.6040012322,
+          "sell_yi": 0.00920052,
+          "net_yi": 0.5948007122
+        },
+        {
+          "dept": "中泰证券股份有限公司武汉欢乐大道证券营业部",
+          "buy_yi": 0.59999368,
+          "sell_yi": 0.0001172,
+          "net_yi": 0.59987648
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.16682323,
+          "sell_yi": 0.45888979840000005,
+          "net_yi": -0.2920665684
+        },
+        {
+          "dept": "东方财富证券股份有限公司山南香曲东路证券营业部",
+          "buy_yi": 0.1052533122,
+          "sell_yi": 0.291303832,
+          "net_yi": -0.1860505198
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.12602845,
+          "sell_yi": 0.2665971319,
+          "net_yi": -0.1405686819
+        },
+        {
+          "dept": "平安证券股份有限公司深圳香蜜湖证券营业部",
+          "buy_yi": 0.05821027,
+          "sell_yi": 0.2452047,
+          "net_yi": -0.18699443
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 1.4461259727000002,
+          "sell_yi": 0.244791218,
+          "net_yi": 1.2013347547
+        }
+      ]
+    },
+    {
+      "code": "000536",
+      "name": "华映科技",
+      "close": 3.7,
+      "change_pct": -8.4158,
+      "turnover_pct": 14.9642,
+      "float_cap_yi": 102.238856395,
+      "amount_1d_yi": 15.58200246,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日跌幅偏离值达到7%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日跌幅偏离值达到7%的前5只证券",
+      "primary_amt_yi": 15.58,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.24895239,
+          "sell_yi": 0.20560430640000002,
+          "net_yi": 0.043348083600000004
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.20760831,
+          "sell_yi": 0.1274958182,
+          "net_yi": 0.08011249179999999
+        },
+        {
+          "dept": "国投证券股份有限公司西安曲江池南路证券营业部",
+          "buy_yi": 0.18955051,
+          "sell_yi": 9.637e-05,
+          "net_yi": 0.18945414
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.1770992263,
+          "sell_yi": 0.18431404,
+          "net_yi": -0.0072148137
+        },
+        {
+          "dept": "东方财富证券股份有限公司山南香曲东路证券营业部",
+          "buy_yi": 0.16280126890000002,
+          "sell_yi": 0.17707295039999998,
+          "net_yi": -0.0142716815
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "中国银河证券股份有限公司庄河世纪大街证券营业部",
+          "buy_yi": 0.00060144,
+          "sell_yi": 0.2266395,
+          "net_yi": -0.22603806
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.24895239,
+          "sell_yi": 0.20560430640000002,
+          "net_yi": 0.043348083600000004
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.1770992263,
+          "sell_yi": 0.18431404,
+          "net_yi": -0.0072148137
+        },
+        {
+          "dept": "东方财富证券股份有限公司山南香曲东路证券营业部",
+          "buy_yi": 0.16280126890000002,
+          "sell_yi": 0.17707295039999998,
+          "net_yi": -0.0142716815
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东城区江苏大道证券营业部",
+          "buy_yi": 0.13724439,
+          "sell_yi": 0.1444938787,
+          "net_yi": -0.0072494887
+        }
+      ]
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "close": 15.21,
+      "change_pct": 3.0488,
+      "turnover_pct": 20.7108,
+      "float_cap_yi": 148.2848585127,
+      "amount_1d_yi": 28.7498049,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日振幅值达到15%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日振幅值达到15%的前5只证券",
+      "primary_amt_yi": 28.75,
+      "inst_seat_count": 2,
+      "inst_buy_yi": 0.4,
+      "inst_sell_yi": 0.439,
+      "inst_net_yi": -0.039,
+      "inst_net_ratio_pct": -0.13,
+      "inst_buy_ratio_pct": 1.39,
+      "inst_retention_pct": -9.7,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.0,
+      "quant_net_yi": -0.566,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "甬兴证券有限公司安徽分公司",
+          "buy_yi": 0.9920663276,
+          "sell_yi": 0.0,
+          "net_yi": 0.9920663276
+        },
+        {
+          "dept": "华泰证券股份有限公司长沙湘江中路证券营业部",
+          "buy_yi": 0.6288956216,
+          "sell_yi": 0.16808424,
+          "net_yi": 0.46081138159999996
+        },
+        {
+          "dept": "中信证券股份有限公司浙江分公司",
+          "buy_yi": 0.4574910136,
+          "sell_yi": 0.2815374452,
+          "net_yi": 0.1759535684
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.3998783302,
+          "sell_yi": 0.07609594480000001,
+          "net_yi": 0.3237823854
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.38773198600000003,
+          "sell_yi": 0.42750229,
+          "net_yi": -0.039770304
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 1.0971177425,
+          "net_yi": -1.0971177425
+        },
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.00020909,
+          "sell_yi": 0.5665654546,
+          "net_yi": -0.5663563646
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.38773198600000003,
+          "sell_yi": 0.42750229,
+          "net_yi": -0.039770304
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.3625757971,
+          "net_yi": -0.3625757971
+        },
+        {
+          "dept": "东方证券股份有限公司开封郑开大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.3209341,
+          "net_yi": -0.3209341
+        }
+      ]
+    },
+    {
+      "code": "000888",
+      "name": "峨眉山A",
+      "close": 13.11,
+      "change_pct": 9.9832,
+      "turnover_pct": 9.1184,
+      "float_cap_yi": 69.0783076722,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 13.60614318,
+      "explanations": [
+        "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 13.61,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.194,
+      "inst_sell_yi": 0.148,
+      "inst_net_yi": 0.046,
+      "inst_net_ratio_pct": 0.34,
+      "inst_buy_ratio_pct": 1.43,
+      "inst_retention_pct": 23.6,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "华鑫证券有限责任公司上海金山证券营业部",
+          "buy_yi": 0.84825625,
+          "sell_yi": 0.00034552,
+          "net_yi": 0.84791073
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海静安区新闸路证券营业部",
+          "buy_yi": 0.35272217,
+          "sell_yi": 0.0013671,
+          "net_yi": 0.35135507
+        },
+        {
+          "dept": "中信证券股份有限公司西安朱雀大街证券营业部",
+          "buy_yi": 0.330895686,
+          "sell_yi": 0.00041668,
+          "net_yi": 0.330479006
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 0.25387365,
+          "sell_yi": 0.02284609,
+          "net_yi": 0.23102756
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.1942028385,
+          "sell_yi": 0.14835222439999998,
+          "net_yi": 0.0458506141
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "天府证券有限责任公司西昌顺城街证券营业部",
+          "buy_yi": 2.448e-05,
+          "sell_yi": 0.16251617,
+          "net_yi": -0.16249169
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.165369401,
+          "sell_yi": 0.1603792105,
+          "net_yi": 0.0049901905
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.1942028385,
+          "sell_yi": 0.14835222439999998,
+          "net_yi": 0.0458506141
+        },
+        {
+          "dept": "国信证券股份有限公司深圳香蜜湖证券营业部",
+          "buy_yi": 0.0018304,
+          "sell_yi": 0.13774055,
+          "net_yi": -0.13591015
+        },
+        {
+          "dept": "中信建投证券股份有限公司北京鸿翼分公司",
+          "buy_yi": 0.0784343656,
+          "sell_yi": 0.1273040401,
+          "net_yi": -0.0488696745
+        }
+      ]
+    },
+    {
+      "code": "001255",
+      "name": "博菲电气",
+      "close": 27.62,
+      "change_pct": -10.0033,
+      "turnover_pct": 22.0615,
+      "float_cap_yi": 21.3264471408,
+      "amount_1d_yi": 4.93126538,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日振幅值达到15%的前5只证券",
+        "日跌幅偏离值达到7%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日跌幅偏离值达到7%的前5只证券",
+      "primary_amt_yi": 4.93,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "浙商证券股份有限公司乐清千帆东路证券营业部",
+          "buy_yi": 0.07755264,
+          "sell_yi": 0.00055501,
+          "net_yi": 0.07699763
+        },
+        {
+          "dept": "民生证券股份有限公司深圳分公司",
+          "buy_yi": 0.0758736,
+          "sell_yi": 2.851e-05,
+          "net_yi": 0.07584509
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.07129885679999999,
+          "sell_yi": 0.01578578,
+          "net_yi": 0.0555130768
+        },
+        {
+          "dept": "中泰证券股份有限公司北京中关村大街证券营业部",
+          "buy_yi": 0.06092357,
+          "sell_yi": 0.00908079,
+          "net_yi": 0.05184278
+        },
+        {
+          "dept": "华泰证券股份有限公司深圳益田路荣超商务中心证券营业部",
+          "buy_yi": 0.05576876,
+          "sell_yi": 0.00139157,
+          "net_yi": 0.05437719
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "开源证券股份有限公司山东分公司",
+          "buy_yi": 0.02705684,
+          "sell_yi": 0.36022439359999997,
+          "net_yi": -0.3331675536
+        },
+        {
+          "dept": "开源证券股份有限公司西安高新成章路证券营业部",
+          "buy_yi": 0.02337984,
+          "sell_yi": 0.2072610142,
+          "net_yi": -0.18388117420000002
+        },
+        {
+          "dept": "开源证券股份有限公司德清舞阳街证券营业部",
+          "buy_yi": 0.00291074,
+          "sell_yi": 0.18470498300000002,
+          "net_yi": -0.181794243
+        },
+        {
+          "dept": "开源证券股份有限公司浙江分公司",
+          "buy_yi": 0.00152726,
+          "sell_yi": 0.15761115,
+          "net_yi": -0.15608389
+        },
+        {
+          "dept": "国新证券股份有限公司北京亦庄证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.11962368,
+          "net_yi": -0.11962368
+        }
+      ]
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "close": 15.8,
+      "change_pct": 10.0279,
+      "turnover_pct": 6.9955,
+      "float_cap_yi": 91.667237462,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 14.00647206,
+      "explanations": [
+        "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 14.01,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.333,
+      "inst_sell_yi": 0.102,
+      "inst_net_yi": 0.232,
+      "inst_net_ratio_pct": 1.65,
+      "inst_buy_ratio_pct": 2.38,
+      "inst_retention_pct": 69.4,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.77,
+      "quant_net_yi": 0.768,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 1.0515269184,
+          "sell_yi": 0.2799550014,
+          "net_yi": 0.771571917
+        },
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.7699670727,
+          "sell_yi": 0.00205934,
+          "net_yi": 0.7679077327
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.33342896,
+          "sell_yi": 0.101885929,
+          "net_yi": 0.231543031
+        },
+        {
+          "dept": "国泰海通证券股份有限公司杭州文一西路证券营业部",
+          "buy_yi": 0.31284,
+          "sell_yi": 0.0,
+          "net_yi": 0.31284
+        },
+        {
+          "dept": "华鑫证券有限责任公司南京清凉门大街证券营业部",
+          "buy_yi": 0.20353509,
+          "sell_yi": 0.0438367,
+          "net_yi": 0.15969839
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 1.0515269184,
+          "sell_yi": 0.2799550014,
+          "net_yi": 0.771571917
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.144322486,
+          "sell_yi": 0.1894,
+          "net_yi": -0.045077514000000006
+        },
+        {
+          "dept": "华泰证券股份有限公司绍兴府山证券营业部",
+          "buy_yi": 0.07497992,
+          "sell_yi": 0.12696172,
+          "net_yi": -0.0519818
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.09943723,
+          "sell_yi": 0.10485734,
+          "net_yi": -0.00542011
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.33342896,
+          "sell_yi": 0.101885929,
+          "net_yi": 0.231543031
+        }
+      ]
+    },
+    {
+      "code": "002076",
+      "name": "星光股份",
+      "close": 2.47,
+      "change_pct": 0.4065,
+      "turnover_pct": 37.046,
+      "float_cap_yi": 25.7545475304,
+      "amount_1d_yi": 9.6502588,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日换手率达到20%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日换手率达到20%的前5只证券",
+      "primary_amt_yi": 9.65,
+      "inst_seat_count": 4,
+      "inst_buy_yi": 0.865,
+      "inst_sell_yi": 0.465,
+      "inst_net_yi": 0.4,
+      "inst_net_ratio_pct": 4.15,
+      "inst_buy_ratio_pct": 8.97,
+      "inst_retention_pct": 46.3,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️机构弱话语权拦截(<=7500万或占比<=5%)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.41694639,
+          "sell_yi": 0.42342002,
+          "net_yi": -0.00647363
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.17663994,
+          "sell_yi": 0.02455208,
+          "net_yi": 0.15208786
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.15071346,
+          "sell_yi": 0.01707859,
+          "net_yi": 0.13363487
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.12118875,
+          "sell_yi": 2.57e-06,
+          "net_yi": 0.12118618
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 0.11282959,
+          "sell_yi": 0.13031742,
+          "net_yi": -0.01748783
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国新证券股份有限公司北京分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.43897647,
+          "net_yi": -0.43897647
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.41694639,
+          "sell_yi": 0.42342002,
+          "net_yi": -0.00647363
+        },
+        {
+          "dept": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
+          "buy_yi": 0.00479196,
+          "sell_yi": 0.3897221363,
+          "net_yi": -0.38493017630000004
+        },
+        {
+          "dept": "国泰海通证券股份有限公司南京太平南路证券营业部",
+          "buy_yi": 0.00120695,
+          "sell_yi": 0.25419293,
+          "net_yi": -0.25298598
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区天山路证券营业部",
+          "buy_yi": 0.00096011,
+          "sell_yi": 0.15114975,
+          "net_yi": -0.15018964
+        }
+      ]
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "close": 6.64,
+      "change_pct": 7.2698,
+      "turnover_pct": 39.1323,
+      "float_cap_yi": 104.97649232799999,
+      "amount_1d_yi": 39.92072827,
+      "amount_3d_yi": 114.41909789,
+      "explanations": [
+        "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+        "日换手率达到20%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": true,
+      "primary_board": "单日榜",
+      "primary_explanation": "日换手率达到20%的前5只证券",
+      "primary_amt_yi": 39.92,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.7449051136,
+          "sell_yi": 0.7985742,
+          "net_yi": -0.053669086399999996
+        },
+        {
+          "dept": "中国银河证券股份有限公司北京学院南路证券营业部",
+          "buy_yi": 0.5677524,
+          "sell_yi": 0.0046713,
+          "net_yi": 0.5630811
+        },
+        {
+          "dept": "平安证券股份有限公司深圳香蜜湖证券营业部",
+          "buy_yi": 0.43704101,
+          "sell_yi": 0.4126854767,
+          "net_yi": 0.0243555333
+        },
+        {
+          "dept": "广发证券股份有限公司广州寺右新马路证券营业部",
+          "buy_yi": 0.36906239679999997,
+          "sell_yi": 0.325465866,
+          "net_yi": 0.0435965308
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.345490614,
+          "sell_yi": 0.35239511,
+          "net_yi": -0.0069044959999999996
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "中国银河证券股份有限公司烟台证券营业部",
+          "buy_yi": 0.00919038,
+          "sell_yi": 1.1013705851,
+          "net_yi": -1.0921802051
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.7449051136,
+          "sell_yi": 0.7985742,
+          "net_yi": -0.053669086399999996
+        },
+        {
+          "dept": "中国银河证券股份有限公司绍兴鲁迅中路证券营业部",
+          "buy_yi": 0.0049885,
+          "sell_yi": 0.44909075,
+          "net_yi": -0.44410225
+        },
+        {
+          "dept": "平安证券股份有限公司深圳香蜜湖证券营业部",
+          "buy_yi": 0.43704101,
+          "sell_yi": 0.4126854767,
+          "net_yi": 0.0243555333
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.345490614,
+          "sell_yi": 0.35239511,
+          "net_yi": -0.0069044959999999996
+        }
+      ]
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "close": 11.19,
+      "change_pct": 10.0295,
+      "turnover_pct": 21.4777,
+      "float_cap_yi": 67.9928621874,
+      "amount_1d_yi": 13.99199527,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日涨幅偏离值达到7%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日涨幅偏离值达到7%的前5只证券",
+      "primary_amt_yi": 13.99,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.322,
+      "inst_sell_yi": 0.163,
+      "inst_net_yi": 0.159,
+      "inst_net_ratio_pct": 1.14,
+      "inst_buy_ratio_pct": 2.3,
+      "inst_retention_pct": 49.5,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.419,
+      "quant_net_yi": 0.418,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.7987935838,
+          "sell_yi": 0.2895370368,
+          "net_yi": 0.509256547
+        },
+        {
+          "dept": "中信证券股份有限公司东阳吴宁西路证券营业部",
+          "buy_yi": 0.45831084,
+          "sell_yi": 0.00225343,
+          "net_yi": 0.45605741
+        },
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.4190177233,
+          "sell_yi": 0.0007418,
+          "net_yi": 0.41827592329999996
+        },
+        {
+          "dept": "国泰海通证券股份有限公司南京太平南路证券营业部",
+          "buy_yi": 0.33168692,
+          "sell_yi": 0.00516473,
+          "net_yi": 0.32652219
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.3218619329,
+          "sell_yi": 0.1625812187,
+          "net_yi": 0.1592807142
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.7987935838,
+          "sell_yi": 0.2895370368,
+          "net_yi": 0.509256547
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.1509845265,
+          "sell_yi": 0.194980632,
+          "net_yi": -0.0439961055
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.3218619329,
+          "sell_yi": 0.1625812187,
+          "net_yi": 0.1592807142
+        },
+        {
+          "dept": "中国中金财富证券有限公司上海分公司",
+          "buy_yi": 0.00018897,
+          "sell_yi": 0.13816428279999998,
+          "net_yi": -0.1379753128
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
+          "buy_yi": 0.0800295,
+          "sell_yi": 0.12877557,
+          "net_yi": -0.04874607
+        }
+      ]
+    },
+    {
+      "code": "002144",
+      "name": "宏达高科",
+      "close": 9.17,
+      "change_pct": -5.2686,
+      "turnover_pct": 16.8152,
+      "float_cap_yi": 12.6233487317,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 8.40519215,
+      "explanations": [
+        "连续三个交易日内，跌幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "连续三个交易日内，跌幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 8.41,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.1,
+      "inst_sell_yi": 0.147,
+      "inst_net_yi": -0.047,
+      "inst_net_ratio_pct": -0.56,
+      "inst_buy_ratio_pct": 1.19,
+      "inst_retention_pct": -46.6,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "开源证券股份有限公司浙江分公司",
+          "buy_yi": 0.1833635395,
+          "sell_yi": 0.3058923234,
+          "net_yi": -0.12252878390000001
+        },
+        {
+          "dept": "山西证券股份有限公司南昌凤凰中大道证券营业部",
+          "buy_yi": 0.12138531949999999,
+          "sell_yi": 0.4319498544,
+          "net_yi": -0.31056453489999997
+        },
+        {
+          "dept": "国泰海通证券股份有限公司深圳香蜜湖路证券营业部",
+          "buy_yi": 0.10154726,
+          "sell_yi": 0.14680968,
+          "net_yi": -0.04526242
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.10032738,
+          "sell_yi": 0.147096132,
+          "net_yi": -0.046768752000000004
+        },
+        {
+          "dept": "东方财富证券股份有限公司昌都两江大道证券营业部",
+          "buy_yi": 0.0771582,
+          "sell_yi": 0.11256828,
+          "net_yi": -0.03541008
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "山西证券股份有限公司南昌凤凰中大道证券营业部",
+          "buy_yi": 0.12138531949999999,
+          "sell_yi": 0.4319498544,
+          "net_yi": -0.31056453489999997
+        },
+        {
+          "dept": "开源证券股份有限公司浙江分公司",
+          "buy_yi": 0.1833635395,
+          "sell_yi": 0.3058923234,
+          "net_yi": -0.12252878390000001
+        },
+        {
+          "dept": "信达证券股份有限公司温州瓯江路证券营业部",
+          "buy_yi": 0.06002735,
+          "sell_yi": 0.1605091548,
+          "net_yi": -0.1004818048
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.10032738,
+          "sell_yi": 0.147096132,
+          "net_yi": -0.046768752000000004
+        },
+        {
+          "dept": "国泰海通证券股份有限公司深圳香蜜湖路证券营业部",
+          "buy_yi": 0.10154726,
+          "sell_yi": 0.14680968,
+          "net_yi": -0.04526242
+        }
+      ]
+    },
+    {
+      "code": "002197",
+      "name": "证通电子",
+      "close": 11.15,
+      "change_pct": 1.3636,
+      "turnover_pct": 40.8682,
+      "float_cap_yi": 59.541001338,
+      "amount_1d_yi": 24.65110723,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日换手率达到20%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日换手率达到20%的前5只证券",
+      "primary_amt_yi": 24.65,
+      "inst_seat_count": 2,
+      "inst_buy_yi": 0.855,
+      "inst_sell_yi": 0.177,
+      "inst_net_yi": 0.678,
+      "inst_net_ratio_pct": 2.75,
+      "inst_buy_ratio_pct": 3.47,
+      "inst_retention_pct": 79.3,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️机构弱话语权拦截(<=7500万或占比<=5%)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.64448129,
+          "sell_yi": 0.6452196428,
+          "net_yi": -0.0007383528
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.6277741971,
+          "sell_yi": 0.17706652,
+          "net_yi": 0.4507076771
+        },
+        {
+          "dept": "国泰海通证券股份有限公司余姚舜水南路证券营业部",
+          "buy_yi": 0.3218583,
+          "sell_yi": 0.00124206,
+          "net_yi": 0.32061624
+        },
+        {
+          "dept": "中泰证券股份有限公司深圳科苑南路证券营业部",
+          "buy_yi": 0.26018904,
+          "sell_yi": 0.00388931,
+          "net_yi": 0.25629973
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.22735622,
+          "sell_yi": 0.0,
+          "net_yi": 0.22735622
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.64448129,
+          "sell_yi": 0.6452196428,
+          "net_yi": -0.0007383528
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.19849541,
+          "sell_yi": 0.272625788,
+          "net_yi": -0.074130378
+        },
+        {
+          "dept": "中国银河证券股份有限公司北京学院南路证券营业部",
+          "buy_yi": 0.00029449,
+          "sell_yi": 0.26356394,
+          "net_yi": -0.26326945
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.19954647,
+          "sell_yi": 0.26063199,
+          "net_yi": -0.06108552
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 0.08819411,
+          "sell_yi": 0.25593583,
+          "net_yi": -0.16774172
+        }
+      ]
+    },
+    {
+      "code": "002331",
+      "name": "皖通科技",
+      "close": 7.44,
+      "change_pct": -7.6923,
+      "turnover_pct": 20.7346,
+      "float_cap_yi": 30.026247542399997,
+      "amount_1d_yi": 6.16116957,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日跌幅偏离值达到7%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日跌幅偏离值达到7%的前5只证券",
+      "primary_amt_yi": 6.16,
+      "inst_seat_count": 4,
+      "inst_buy_yi": 0.193,
+      "inst_sell_yi": 0.342,
+      "inst_net_yi": -0.149,
+      "inst_net_ratio_pct": -2.41,
+      "inst_buy_ratio_pct": 3.14,
+      "inst_retention_pct": -77.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.08629088,
+          "sell_yi": 0.0453483527,
+          "net_yi": 0.040942527299999996
+        },
+        {
+          "dept": "东莞证券股份有限公司厦门分公司",
+          "buy_yi": 0.07319115,
+          "sell_yi": 0.0097955,
+          "net_yi": 0.06339565
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.07263106,
+          "sell_yi": 0.09314386,
+          "net_yi": -0.0205128
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.07156216,
+          "sell_yi": 0.0278806921,
+          "net_yi": 0.0436814679
+        },
+        {
+          "dept": "中信证券股份有限公司武汉建设大道证券营业部",
+          "buy_yi": 0.05367069,
+          "sell_yi": 0.00015247,
+          "net_yi": 0.05351822
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 0.00344434,
+          "sell_yi": 0.50822622,
+          "net_yi": -0.50478188
+        },
+        {
+          "dept": "国泰海通证券股份有限公司镇江长江路证券营业部",
+          "buy_yi": 0.00292101,
+          "sell_yi": 0.27648048,
+          "net_yi": -0.27355947
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.10781475,
+          "net_yi": -0.10781475
+        },
+        {
+          "dept": "国盛证券股份有限公司宁波桑田路证券营业部",
+          "buy_yi": 0.00743551,
+          "sell_yi": 0.10523146,
+          "net_yi": -0.09779595
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.03431023,
+          "sell_yi": 0.095635502,
+          "net_yi": -0.061325272
+        }
+      ]
+    },
+    {
+      "code": "002354",
+      "name": "天娱数科",
+      "close": 7.14,
+      "change_pct": 10.0154,
+      "turnover_pct": 23.5406,
+      "float_cap_yi": 116.1673558206,
+      "amount_1d_yi": 26.87980491,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日涨幅偏离值达到7%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日涨幅偏离值达到7%的前5只证券",
+      "primary_amt_yi": 26.88,
+      "inst_seat_count": 2,
+      "inst_buy_yi": 0.374,
+      "inst_sell_yi": 0.423,
+      "inst_net_yi": -0.049,
+      "inst_net_ratio_pct": -0.18,
+      "inst_buy_ratio_pct": 1.39,
+      "inst_retention_pct": -13.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 1.065,
+      "quant_net_yi": 1.061,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 1.4264491665,
+          "sell_yi": 0.01073839,
+          "net_yi": 1.4157107765
+        },
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 1.06488358,
+          "sell_yi": 0.00383415,
+          "net_yi": 1.06104943
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.7209158,
+          "sell_yi": 0.4015219611,
+          "net_yi": 0.3193938389
+        },
+        {
+          "dept": "中信证券股份有限公司上海徐汇区龙耀路证券营业部",
+          "buy_yi": 0.6437500359,
+          "sell_yi": 0.00405721,
+          "net_yi": 0.6396928259
+        },
+        {
+          "dept": "中泰证券股份有限公司武汉欢乐大道证券营业部",
+          "buy_yi": 0.60999162,
+          "sell_yi": 0.0,
+          "net_yi": 0.60999162
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.7209158,
+          "sell_yi": 0.4015219611,
+          "net_yi": 0.3193938389
+        },
+        {
+          "dept": "财通证券股份有限公司湖州南浔人瑞路证券营业部",
+          "buy_yi": 0.2595857767,
+          "sell_yi": 0.24984247,
+          "net_yi": 0.0097433067
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.19197197440000002,
+          "sell_yi": 0.22104018,
+          "net_yi": -0.0290682056
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.19912019,
+          "sell_yi": 0.21492842,
+          "net_yi": -0.01580823
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.17492267,
+          "sell_yi": 0.2076924394,
+          "net_yi": -0.0327697694
+        }
+      ]
+    },
+    {
+      "code": "002467",
+      "name": "二六三",
+      "close": 5.58,
+      "change_pct": 10.0592,
+      "turnover_pct": 16.4768,
+      "float_cap_yi": 76.3230047472,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 21.04932929,
+      "explanations": [
+        "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 21.05,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "国新证券股份有限公司北京分公司",
+          "buy_yi": 0.75559816,
+          "sell_yi": 0.40158053,
+          "net_yi": 0.35401763
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.573523495,
+          "sell_yi": 0.5109613277,
+          "net_yi": 0.0625621673
+        },
+        {
+          "dept": "东莞证券股份有限公司南京分公司",
+          "buy_yi": 0.50831688,
+          "sell_yi": 0.00243685,
+          "net_yi": 0.50588003
+        },
+        {
+          "dept": "国泰海通证券股份有限公司北京安贞门证券营业部",
+          "buy_yi": 0.4996467,
+          "sell_yi": 0.41742816,
+          "net_yi": 0.08221854
+        },
+        {
+          "dept": "国泰海通证券股份有限公司深圳海岸城海德三道证券营业部",
+          "buy_yi": 0.40246683,
+          "sell_yi": 0.00149082,
+          "net_yi": 0.40097601
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "广发证券股份有限公司广州中山三路中华广场证券营业部",
+          "buy_yi": 0.01413733,
+          "sell_yi": 0.64419587,
+          "net_yi": -0.63005854
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.573523495,
+          "sell_yi": 0.5109613277,
+          "net_yi": 0.0625621673
+        },
+        {
+          "dept": "国泰海通证券股份有限公司北京安贞门证券营业部",
+          "buy_yi": 0.4996467,
+          "sell_yi": 0.41742816,
+          "net_yi": 0.08221854
+        },
+        {
+          "dept": "国新证券股份有限公司北京分公司",
+          "buy_yi": 0.75559816,
+          "sell_yi": 0.40158053,
+          "net_yi": 0.35401763
+        },
+        {
+          "dept": "东方证券股份有限公司开封郑开大道证券营业部",
+          "buy_yi": 0.2787350173,
+          "sell_yi": 0.2883130064,
+          "net_yi": -0.0095779891
+        }
+      ]
+    },
+    {
+      "code": "002579",
+      "name": "中京电子",
+      "close": 16.82,
+      "change_pct": 10.0065,
+      "turnover_pct": 33.9788,
+      "float_cap_yi": 98.1343148274,
+      "amount_1d_yi": 32.4147241,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日涨幅偏离值达到7%的前5只证券",
+        "日换手率达到20%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日换手率达到20%的前5只证券",
+      "primary_amt_yi": 32.41,
+      "inst_seat_count": 3,
+      "inst_buy_yi": 0.581,
+      "inst_sell_yi": 1.968,
+      "inst_net_yi": -1.387,
+      "inst_net_ratio_pct": -4.28,
+      "inst_buy_ratio_pct": 1.79,
+      "inst_retention_pct": -238.9,
+      "liuyi_hits": [],
+      "quant_seat_count": 2,
+      "quant_buy_yi": 0.413,
+      "quant_net_yi": -0.071,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "🔴机构大额砸盘出货",
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 1.0421896854000001,
+          "sell_yi": 1.4362550988,
+          "net_yi": -0.3940654134
+        },
+        {
+          "dept": "国泰海通证券股份有限公司成都天府大道证券营业部",
+          "buy_yi": 0.84954624,
+          "sell_yi": 0.00325964,
+          "net_yi": 0.8462866
+        },
+        {
+          "dept": "国新证券股份有限公司北京分公司",
+          "buy_yi": 0.7555817,
+          "sell_yi": 6.66e-05,
+          "net_yi": 0.7555151
+        },
+        {
+          "dept": "国泰海通证券股份有限公司湛江万豪世家证券营业部",
+          "buy_yi": 0.39229641,
+          "sell_yi": 0.00400223,
+          "net_yi": 0.38829418
+        },
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.3349282034,
+          "sell_yi": 0.00798052,
+          "net_yi": 0.3269476834
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 1.0421896854000001,
+          "sell_yi": 1.4362550988,
+          "net_yi": -0.3940654134
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.21912151629999999,
+          "sell_yi": 0.9111686975,
+          "net_yi": -0.6920471812000001
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.21758152,
+          "sell_yi": 0.5681982435,
+          "net_yi": -0.3506167235
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.1440155508,
+          "sell_yi": 0.48869198,
+          "net_yi": -0.3446764292
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0781657,
+          "sell_yi": 0.4764602997,
+          "net_yi": -0.3982945997
+        }
+      ]
+    },
+    {
+      "code": "002642",
+      "name": "荣联科技",
+      "close": 14.01,
+      "change_pct": 9.9686,
+      "turnover_pct": 48.1819,
+      "float_cap_yi": 92.6874018513,
+      "amount_1d_yi": 44.22778227,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日涨幅偏离值达到7%的前5只证券",
+        "日换手率达到20%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日换手率达到20%的前5只证券",
+      "primary_amt_yi": 44.23,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.002,
+      "quant_net_yi": -0.726,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 1.3882651302000002,
+          "sell_yi": 0.39433699,
+          "net_yi": 0.9939281402
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 1.25764155,
+          "sell_yi": 0.18793004,
+          "net_yi": 1.06971151
+        },
+        {
+          "dept": "华源证券股份有限公司江苏分公司",
+          "buy_yi": 1.04810986,
+          "sell_yi": 0.04365313,
+          "net_yi": 1.00445673
+        },
+        {
+          "dept": "国泰海通证券股份有限公司镇江长江路证券营业部",
+          "buy_yi": 0.7622737762999999,
+          "sell_yi": 0.3066421116,
+          "net_yi": 0.4556316647
+        },
+        {
+          "dept": "东方证券股份有限公司昆明北京路证券营业部",
+          "buy_yi": 0.66154172,
+          "sell_yi": 0.09504031,
+          "net_yi": 0.56650141
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司北京安贞门证券营业部",
+          "buy_yi": 0.49986042,
+          "sell_yi": 1.23994206,
+          "net_yi": -0.74008164
+        },
+        {
+          "dept": "国泰海通证券股份有限公司深圳海岸城海德三道证券营业部",
+          "buy_yi": 0.52620908,
+          "sell_yi": 0.72765366,
+          "net_yi": -0.20144458
+        },
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.00159062,
+          "sell_yi": 0.72741217,
+          "net_yi": -0.72582155
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 1.3882651302000002,
+          "sell_yi": 0.39433699,
+          "net_yi": 0.9939281402
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海自贸试验区第二分公司",
+          "buy_yi": 0.20072348,
+          "sell_yi": 0.37119495,
+          "net_yi": -0.17047147
+        }
+      ]
+    },
+    {
+      "code": "002679",
+      "name": "福建金森",
+      "close": 9.4,
+      "change_pct": 3.8674,
+      "turnover_pct": 9.4254,
+      "float_cap_yi": 22.161064,
+      "amount_1d_yi": 2.00224656,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日振幅值达到15%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日振幅值达到15%的前5只证券",
+      "primary_amt_yi": 2.0,
+      "inst_seat_count": 6,
+      "inst_buy_yi": 0.197,
+      "inst_sell_yi": 0.132,
+      "inst_net_yi": 0.065,
+      "inst_net_ratio_pct": 3.24,
+      "inst_buy_ratio_pct": 9.85,
+      "inst_retention_pct": 32.9,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.07859853,
+          "sell_yi": 0.0142432816,
+          "net_yi": 0.0643552484
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.05514535,
+          "sell_yi": 0.0157555,
+          "net_yi": 0.03938985
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.04763865,
+          "sell_yi": 0.00354616,
+          "net_yi": 0.04409249
+        },
+        {
+          "dept": "中信证券股份有限公司成都日月大道证券营业部",
+          "buy_yi": 0.03085345,
+          "sell_yi": 0.0009995,
+          "net_yi": 0.02985395
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.0276410672,
+          "sell_yi": 0.03390708,
+          "net_yi": -0.0062660128
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.05049072,
+          "net_yi": -0.05049072
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.0276410672,
+          "sell_yi": 0.03390708,
+          "net_yi": -0.0062660128
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.01577429,
+          "sell_yi": 0.02759426,
+          "net_yi": -0.01181997
+        },
+        {
+          "dept": "华泰证券股份有限公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.01284477,
+          "sell_yi": 0.02199259,
+          "net_yi": -0.00914782
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.02062023,
+          "net_yi": -0.02062023
+        }
+      ]
+    },
+    {
+      "code": "002786",
+      "name": "银宝山新",
+      "close": 7.74,
+      "change_pct": 9.9432,
+      "turnover_pct": 0.9976,
+      "float_cap_yi": 38.07006075,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 0.74958514,
+      "explanations": [
+        "连续三个交易日内，涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 0.75,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司镇江长江路证券营业部",
+          "buy_yi": 0.06952704,
+          "sell_yi": 0.0,
+          "net_yi": 0.06952704
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海长宁区江苏路证券营业部",
+          "buy_yi": 0.06897088,
+          "sell_yi": 0.00076008,
+          "net_yi": 0.0682108
+        },
+        {
+          "dept": "国泰海通证券股份有限公司常州健身路证券营业部",
+          "buy_yi": 0.06692928,
+          "sell_yi": 0.0,
+          "net_yi": 0.06692928
+        },
+        {
+          "dept": "国泰海通证券股份有限公司广州珠江新城营业部",
+          "buy_yi": 0.0500391,
+          "sell_yi": 0.0,
+          "net_yi": 0.0500391
+        },
+        {
+          "dept": "国金证券股份有限公司成都天府大道证券营业部",
+          "buy_yi": 0.0435785994,
+          "sell_yi": 0.0,
+          "net_yi": 0.0435785994
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.02035562,
+          "net_yi": -0.02035562
+        },
+        {
+          "dept": "南京证券股份有限公司溧阳罗湾路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.01760704,
+          "net_yi": -0.01760704
+        },
+        {
+          "dept": "中银国际证券股份有限公司常州西瀛里证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.01698048,
+          "net_yi": -0.01698048
+        },
+        {
+          "dept": "华泰证券股份有限公司天津白堤路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.01582592,
+          "net_yi": -0.01582592
+        },
+        {
+          "dept": "招商证券股份有限公司深圳益田路免税商务大厦证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0155926,
+          "net_yi": -0.0155926
+        }
+      ]
+    },
+    {
+      "code": "002855",
+      "name": "捷荣技术",
+      "close": 14.34,
+      "change_pct": 1.4144,
+      "turnover_pct": 19.731,
+      "float_cap_yi": 35.3089850688,
+      "amount_1d_yi": 6.46885879,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日振幅值达到15%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日振幅值达到15%的前5只证券",
+      "primary_amt_yi": 6.47,
+      "inst_seat_count": 4,
+      "inst_buy_yi": 0.209,
+      "inst_sell_yi": 0.405,
+      "inst_net_yi": -0.196,
+      "inst_net_ratio_pct": -3.03,
+      "inst_buy_ratio_pct": 3.23,
+      "inst_retention_pct": -93.8,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "广发证券股份有限公司郑州农业路证券营业部",
+          "buy_yi": 0.11118282,
+          "sell_yi": 0.00121565,
+          "net_yi": 0.10996717
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.10692418,
+          "sell_yi": 0.04846431,
+          "net_yi": 0.05845987
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.0874871924,
+          "sell_yi": 0.06916846,
+          "net_yi": 0.0183187324
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.0817475498,
+          "sell_yi": 0.0558929094,
+          "net_yi": 0.0258546404
+        },
+        {
+          "dept": "国金证券股份有限公司深圳分公司",
+          "buy_yi": 0.06734272,
+          "sell_yi": 0.04511155,
+          "net_yi": 0.02223117
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.05722066,
+          "sell_yi": 0.16878086,
+          "net_yi": -0.1115602
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.04502554,
+          "sell_yi": 0.12217361560000001,
+          "net_yi": -0.07714807559999999
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.0874871924,
+          "sell_yi": 0.06916846,
+          "net_yi": 0.0183187324
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.06592702,
+          "net_yi": -0.06592702
+        },
+        {
+          "dept": "广发证券股份有限公司广州寺右新马路证券营业部",
+          "buy_yi": 0.04671977,
+          "sell_yi": 0.06454956,
+          "net_yi": -0.01782979
+        }
+      ]
+    },
+    {
+      "code": "123270",
+      "name": "盛德转债",
+      "close": 176.64,
+      "change_pct": -20.0,
+      "turnover_pct": 0.0,
+      "float_cap_yi": 0.0,
+      "amount_1d_yi": 251.66194411540002,
+      "amount_3d_yi": 49.65090703,
+      "explanations": [
+        "严重异常期间日收盘价格跌幅偏离值累计达到50%的可转债",
+        "日跌幅达到15%的前5只可转债",
+        "连续三个交易日内，跌幅偏离值累计达到30%的可转债"
+      ],
+      "has_1d": true,
+      "has_3d": true,
+      "primary_board": "单日榜",
+      "primary_explanation": "严重异常期间日收盘价格跌幅偏离值累计达到50%的可转债",
+      "primary_amt_yi": 251.66,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "自然人",
+          "buy_yi": 157.5328883776,
+          "sell_yi": 156.8899927653,
+          "net_yi": 0.6428956122999999
+        },
+        {
+          "dept": "中小投资者",
+          "buy_yi": 135.3174125291,
+          "sell_yi": 130.2944607065,
+          "net_yi": 5.0229518226
+        },
+        {
+          "dept": "机构投资者",
+          "buy_yi": 94.1290557378,
+          "sell_yi": 94.7719513502,
+          "net_yi": -0.6428956124
+        },
+        {
+          "dept": "其他自然人",
+          "buy_yi": 22.2154758485,
+          "sell_yi": 26.5955320588,
+          "net_yi": -4.380056210299999
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "自然人",
+          "buy_yi": 157.5328883776,
+          "sell_yi": 156.8899927653,
+          "net_yi": 0.6428956122999999
+        },
+        {
+          "dept": "中小投资者",
+          "buy_yi": 135.3174125291,
+          "sell_yi": 130.2944607065,
+          "net_yi": 5.0229518226
+        },
+        {
+          "dept": "机构投资者",
+          "buy_yi": 94.1290557378,
+          "sell_yi": 94.7719513502,
+          "net_yi": -0.6428956124
+        },
+        {
+          "dept": "其他自然人",
+          "buy_yi": 22.2154758485,
+          "sell_yi": 26.5955320588,
+          "net_yi": -4.380056210299999
+        }
+      ]
+    },
+    {
+      "code": "127080",
+      "name": "声迅转债",
+      "close": 296.6,
+      "change_pct": 17.4653,
+      "turnover_pct": 0.0,
+      "float_cap_yi": 0.0,
+      "amount_1d_yi": 52.28055312,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日涨幅达到15%的前5只可转债"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日涨幅达到15%的前5只可转债",
+      "primary_amt_yi": 52.28,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "华宝证券股份有限公司上海东大名路证券营业部",
+          "buy_yi": 9.2251336022,
+          "sell_yi": 9.2969867928,
+          "net_yi": -0.07185319059999999
+        },
+        {
+          "dept": "东方证券股份有限公司上海浦东新区银城中路证券营业部",
+          "buy_yi": 1.3778894950999998,
+          "sell_yi": 1.3781524406,
+          "net_yi": -0.0002629455
+        },
+        {
+          "dept": "东方证券股份有限公司深圳金田路证券营业部",
+          "buy_yi": 1.1288987408,
+          "sell_yi": 1.1290809781,
+          "net_yi": -0.0001822373
+        },
+        {
+          "dept": "东方证券股份有限公司上海松江区沪亭北路证券营业部",
+          "buy_yi": 0.8506923781999999,
+          "sell_yi": 0.850759849,
+          "net_yi": -6.74708e-05
+        },
+        {
+          "dept": "华鑫证券有限责任公司上海陆家嘴证券营业部",
+          "buy_yi": 0.8225185853,
+          "sell_yi": 0.8230529742,
+          "net_yi": -0.0005343889
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "华宝证券股份有限公司上海东大名路证券营业部",
+          "buy_yi": 9.2251336022,
+          "sell_yi": 9.2969867928,
+          "net_yi": -0.07185319059999999
+        },
+        {
+          "dept": "东方证券股份有限公司上海浦东新区银城中路证券营业部",
+          "buy_yi": 1.3778894950999998,
+          "sell_yi": 1.3781524406,
+          "net_yi": -0.0002629455
+        },
+        {
+          "dept": "东方证券股份有限公司深圳金田路证券营业部",
+          "buy_yi": 1.1288987408,
+          "sell_yi": 1.1290809781,
+          "net_yi": -0.0001822373
+        },
+        {
+          "dept": "东方证券股份有限公司上海松江区沪亭北路证券营业部",
+          "buy_yi": 0.8506923781999999,
+          "sell_yi": 0.850759849,
+          "net_yi": -6.74708e-05
+        },
+        {
+          "dept": "华鑫证券有限责任公司上海陆家嘴证券营业部",
+          "buy_yi": 0.8225185853,
+          "sell_yi": 0.8230529742,
+          "net_yi": -0.0005343889
+        }
+      ]
+    },
+    {
+      "code": "300859",
+      "name": "西域旅游",
+      "close": 24.53,
+      "change_pct": 20.0098,
+      "turnover_pct": 14.894,
+      "float_cap_yi": 38.0215,
+      "amount_1d_yi": 5.35425222,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日涨幅达到15%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日涨幅达到15%的前5只证券",
+      "primary_amt_yi": 5.35,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
+          "buy_yi": 0.34101606,
+          "sell_yi": 0.0,
+          "net_yi": 0.34101606
+        },
+        {
+          "dept": "粤开证券股份有限公司上海浦东新区浦建路证券营业部",
+          "buy_yi": 0.2490892836,
+          "sell_yi": 0.0,
+          "net_yi": 0.2490892836
+        },
+        {
+          "dept": "华龙证券股份有限公司湖南分公司",
+          "buy_yi": 0.10455299,
+          "sell_yi": 0.0,
+          "net_yi": 0.10455299
+        },
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.088883789,
+          "sell_yi": 0.10444886,
+          "net_yi": -0.015565071000000002
+        },
+        {
+          "dept": "东吴证券股份有限公司苏州相城区珍珠湖路证券营业部",
+          "buy_yi": 0.0730327122,
+          "sell_yi": 0.0,
+          "net_yi": 0.0730327122
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.088883789,
+          "sell_yi": 0.10444886,
+          "net_yi": -0.015565071000000002
+        },
+        {
+          "dept": "国信证券股份有限公司南昌八一大道证券营业部",
+          "buy_yi": 0.00092977,
+          "sell_yi": 0.07481504,
+          "net_yi": -0.07388527
+        },
+        {
+          "dept": "国投证券股份有限公司广州花都保利金融中心证券营业部",
+          "buy_yi": 0.00076032,
+          "sell_yi": 0.05329141,
+          "net_yi": -0.05253109
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
+          "buy_yi": 0.04628144,
+          "sell_yi": 0.04983506,
+          "net_yi": -0.00355362
+        },
+        {
+          "dept": "华泰证券股份有限公司张家港金港镇长江中路证券营业部",
+          "buy_yi": 0.00039184,
+          "sell_yi": 0.04826553,
+          "net_yi": -0.04787369
+        }
+      ]
+    },
+    {
+      "code": "301583",
+      "name": "托伦斯",
+      "close": 120.0,
+      "change_pct": 14.0793,
+      "turnover_pct": 44.7812,
+      "float_cap_yi": 36.9976476,
+      "amount_1d_yi": 16.52328752,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "日换手率达到30%的前5只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "日换手率达到30%的前5只证券",
+      "primary_amt_yi": 16.52,
+      "inst_seat_count": 2,
+      "inst_buy_yi": 0.507,
+      "inst_sell_yi": 0.188,
+      "inst_net_yi": 0.319,
+      "inst_net_ratio_pct": 1.93,
+      "inst_buy_ratio_pct": 3.07,
+      "inst_retention_pct": 62.9,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.233,
+      "quant_net_yi": 0.233,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️机构弱话语权拦截(<=7500万或占比<=5%)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.7908578722,
+          "sell_yi": 0.47245540560000004,
+          "net_yi": 0.3184024666
+        },
+        {
+          "dept": "东方证券股份有限公司拉萨金珠西路证券营业部",
+          "buy_yi": 0.50075441,
+          "sell_yi": 0.0,
+          "net_yi": 0.50075441
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.3143017178,
+          "sell_yi": 0.0682945634,
+          "net_yi": 0.2460071544
+        },
+        {
+          "dept": "中国中金财富证券有限公司株洲珠江北路证券营业部",
+          "buy_yi": 0.2818349568,
+          "sell_yi": 0.28527796,
+          "net_yi": -0.0034430032
+        },
+        {
+          "dept": "开源证券股份有限公司西安西大街证券营业部",
+          "buy_yi": 0.2325055616,
+          "sell_yi": 0.0,
+          "net_yi": 0.2325055616
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "深股通专用",
+          "buy_yi": 0.7908578722,
+          "sell_yi": 0.47245540560000004,
+          "net_yi": 0.3184024666
+        },
+        {
+          "dept": "中国中金财富证券有限公司株洲珠江北路证券营业部",
+          "buy_yi": 0.2818349568,
+          "sell_yi": 0.28527796,
+          "net_yi": -0.0034430032
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.05420524,
+          "sell_yi": 0.1590051738,
+          "net_yi": -0.10479993380000001
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.19259132,
+          "sell_yi": 0.1195980968,
+          "net_yi": 0.0729932232
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
+          "buy_yi": 0.052505913200000004,
+          "sell_yi": 0.11677087,
+          "net_yi": -0.0642649568
+        }
+      ]
+    },
+    {
+      "code": "600381",
+      "name": "青海春天",
+      "close": 5.79,
+      "change_pct": 10.076,
+      "turnover_pct": 10.1538,
+      "float_cap_yi": 33.9908169039,
+      "amount_1d_yi": 3.35013255,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+        "有价格涨跌幅限制的日价格振幅达到15%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+      "primary_amt_yi": 3.35,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司连云港巨龙南路证券营业部",
+          "buy_yi": 0.22530873,
+          "sell_yi": 0.0,
+          "net_yi": 0.22530873
+        },
+        {
+          "dept": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_yi": 0.19004473489999998,
+          "sell_yi": 0.0,
+          "net_yi": 0.19004473489999998
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海普陀区大渡河路证券营业部",
+          "buy_yi": 0.161847,
+          "sell_yi": 0.0,
+          "net_yi": 0.161847
+        },
+        {
+          "dept": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
+          "buy_yi": 0.15325551,
+          "sell_yi": 0.0,
+          "net_yi": 0.15325551
+        },
+        {
+          "dept": "国新证券股份有限公司北京分公司",
+          "buy_yi": 0.1060728,
+          "sell_yi": 0.0,
+          "net_yi": 0.1060728
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "东北证券股份有限公司梅河口银河大街证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.18070635,
+          "net_yi": -0.18070635
+        },
+        {
+          "dept": "方正证券股份有限公司陕西分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.08444526,
+          "net_yi": -0.08444526
+        },
+        {
+          "dept": "长江证券股份有限公司渭南仓程路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.06923721,
+          "net_yi": -0.06923721
+        },
+        {
+          "dept": "广发证券股份有限公司广州寺右新马路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.06578998,
+          "net_yi": -0.06578998
+        },
+        {
+          "dept": "平安证券股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.05505065,
+          "net_yi": -0.05505065
+        }
+      ]
+    },
+    {
+      "code": "600410",
+      "name": "华胜天成",
+      "close": 27.83,
+      "change_pct": -2.3851,
+      "turnover_pct": 33.3661,
+      "float_cap_yi": 305.1544702789,
+      "amount_1d_yi": 102.87533856,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+      "primary_amt_yi": 102.88,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 5,
+      "quant_buy_yi": 2.896,
+      "quant_net_yi": -1.018,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 2.9586335264,
+          "sell_yi": 0.0,
+          "net_yi": 2.9586335264
+        },
+        {
+          "dept": "中信证券股份有限公司上海分公司",
+          "buy_yi": 1.4927117148,
+          "sell_yi": 0.0,
+          "net_yi": 1.4927117148
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 1.4031268665999999,
+          "sell_yi": 0.0,
+          "net_yi": 1.4031268665999999
+        },
+        {
+          "dept": "国泰海通证券股份有限公司深圳海岸城海德三道证券营业部",
+          "buy_yi": 1.40181251,
+          "sell_yi": 0.0,
+          "net_yi": 1.40181251
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 1.0868037523,
+          "sell_yi": 0.0,
+          "net_yi": 1.0868037523
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "中信证券股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 1.8477510006,
+          "net_yi": -1.8477510006
+        },
+        {
+          "dept": "国泰海通证券股份有限公司长宁区江苏路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 1.7724107625999999,
+          "net_yi": -1.7724107625999999
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 1.7442562741,
+          "net_yi": -1.7442562741
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 1.10055407,
+          "net_yi": -1.10055407
+        },
+        {
+          "dept": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.9657175746,
+          "net_yi": -0.9657175746
+        }
+      ]
+    },
+    {
+      "code": "600467",
+      "name": "好当家",
+      "close": 3.47,
+      "change_pct": -3.8781,
+      "turnover_pct": 26.1687,
+      "float_cap_yi": 50.6965023488,
+      "amount_1d_yi": 13.25276477,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+      "primary_amt_yi": 13.25,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 3,
+      "quant_buy_yi": 0.545,
+      "quant_net_yi": 0.165,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.39626972479999995,
+          "sell_yi": 0.0,
+          "net_yi": 0.39626972479999995
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.2919371722,
+          "sell_yi": 0.0,
+          "net_yi": 0.2919371722
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.18682663,
+          "sell_yi": 0.0,
+          "net_yi": 0.18682663
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.14870447,
+          "sell_yi": 0.0,
+          "net_yi": 0.14870447
+        },
+        {
+          "dept": "中信证券股份有限公司深圳深南中路中信大厦证券营业部",
+          "buy_yi": 0.1320295,
+          "sell_yi": 0.0,
+          "net_yi": 0.1320295
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司成都龙腾东路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.4666020585,
+          "net_yi": -0.4666020585
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.3803936858,
+          "net_yi": -0.3803936858
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.31811679,
+          "net_yi": -0.31811679
+        },
+        {
+          "dept": "东莞证券股份有限公司南京分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.22262125,
+          "net_yi": -0.22262125
+        },
+        {
+          "dept": "中国银河证券股份有限公司大连黄河路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.21878316920000002,
+          "net_yi": -0.21878316920000002
+        }
+      ]
+    },
+    {
+      "code": "600749",
+      "name": "西藏旅游",
+      "close": 12.91,
+      "change_pct": 9.9659,
+      "turnover_pct": 10.8484,
+      "float_cap_yi": 29.3012482447,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 5.52383862,
+      "explanations": [
+        "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 5.52,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 5,
+      "quant_buy_yi": 0.121,
+      "quant_net_yi": -0.4,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司北京中关村南大街证券营业部",
+          "buy_yi": 0.15546021,
+          "sell_yi": 0.0,
+          "net_yi": 0.15546021
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.12112645,
+          "sell_yi": 0.0,
+          "net_yi": 0.12112645
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海虹口区大连路证券营业部",
+          "buy_yi": 0.10196302,
+          "sell_yi": 0.0,
+          "net_yi": 0.10196302
+        },
+        {
+          "dept": "国泰海通证券股份有限公司长宁区江苏路证券营业部",
+          "buy_yi": 0.09235039,
+          "sell_yi": 0.0,
+          "net_yi": 0.09235039
+        },
+        {
+          "dept": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_yi": 0.07929196,
+          "sell_yi": 0.0,
+          "net_yi": 0.07929196
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1885580214,
+          "net_yi": -0.1885580214
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.184563675,
+          "net_yi": -0.184563675
+        },
+        {
+          "dept": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.12058447,
+          "net_yi": -0.12058447
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.10845424,
+          "net_yi": -0.10845424
+        },
+        {
+          "dept": "中信证券股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.10393817779999999,
+          "net_yi": -0.10393817779999999
+        }
+      ]
+    },
+    {
+      "code": "601579",
+      "name": "会稽山",
+      "close": 29.3,
+      "change_pct": 9.985,
+      "turnover_pct": 17.1865,
+      "float_cap_yi": 140.482778837,
+      "amount_1d_yi": 23.03830342,
+      "amount_3d_yi": 47.13814882,
+      "explanations": [
+        "有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
+        "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": true,
+      "has_3d": true,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
+      "primary_amt_yi": 23.04,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 6,
+      "quant_buy_yi": 1.449,
+      "quant_net_yi": 0.092,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 1.1691548576000002,
+          "sell_yi": 0.0,
+          "net_yi": 1.1691548576000002
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.6973216329999999,
+          "sell_yi": 0.0,
+          "net_yi": 0.6973216329999999
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.42111465950000004,
+          "sell_yi": 0.0,
+          "net_yi": 0.42111465950000004
+        },
+        {
+          "dept": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_yi": 0.3953346244,
+          "sell_yi": 0.0,
+          "net_yi": 0.3953346244
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.35587658,
+          "sell_yi": 0.0,
+          "net_yi": 0.35587658
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 1.0756519251,
+          "net_yi": -1.0756519251
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.74231122,
+          "net_yi": -0.74231122
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.38490281049999997,
+          "net_yi": -0.38490281049999997
+        },
+        {
+          "dept": "中信证券股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.34257398,
+          "net_yi": -0.34257398
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.2718554354,
+          "net_yi": -0.2718554354
+        }
+      ]
+    },
+    {
+      "code": "603027",
+      "name": "千禾味业",
+      "close": 7.66,
+      "change_pct": 10.0575,
+      "turnover_pct": 5.6999,
+      "float_cap_yi": 101.9345776792,
+      "amount_1d_yi": 5.67405362,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+      "primary_amt_yi": 5.67,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.47,
+      "inst_sell_yi": 0.0,
+      "inst_net_yi": 0.47,
+      "inst_net_ratio_pct": 8.28,
+      "inst_buy_ratio_pct": 8.28,
+      "inst_retention_pct": 100.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.24,
+      "quant_net_yi": 0.24,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.575438102,
+          "sell_yi": 0.0,
+          "net_yi": 0.575438102
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.47006699009999997,
+          "sell_yi": 0.0,
+          "net_yi": 0.47006699009999997
+        },
+        {
+          "dept": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
+          "buy_yi": 0.27801968,
+          "sell_yi": 0.0,
+          "net_yi": 0.27801968
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.23959837809999998,
+          "sell_yi": 0.0,
+          "net_yi": 0.23959837809999998
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.2354087593,
+          "sell_yi": 0.0,
+          "net_yi": 0.2354087593
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "华泰证券股份有限公司南通姚港路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.5046870748,
+          "net_yi": -0.5046870748
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.305731873,
+          "net_yi": -0.305731873
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.138235975,
+          "net_yi": -0.138235975
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.09072911,
+          "net_yi": -0.09072911
+        },
+        {
+          "dept": "国信证券股份有限公司佛山南海大沥证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.08804851,
+          "net_yi": -0.08804851
+        }
+      ]
+    },
+    {
+      "code": "603030",
+      "name": "全筑股份",
+      "close": 2.55,
+      "change_pct": -1.5444,
+      "turnover_pct": 22.4191,
+      "float_cap_yi": 33.58180476,
+      "amount_1d_yi": 7.25191711,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+      "primary_amt_yi": 7.25,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 0,
+      "quant_buy_yi": 0,
+      "quant_net_yi": 0,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "浙商证券股份有限公司杭州杭大路证券营业部",
+          "buy_yi": 0.1933475,
+          "sell_yi": 0.0,
+          "net_yi": 0.1933475
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.08756489,
+          "sell_yi": 0.0,
+          "net_yi": 0.08756489
+        },
+        {
+          "dept": "东方财富证券股份有限公司山南香曲东路证券营业部",
+          "buy_yi": 0.06973231,
+          "sell_yi": 0.0,
+          "net_yi": 0.06973231
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
+          "buy_yi": 0.06588969,
+          "sell_yi": 0.0,
+          "net_yi": 0.06588969
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.06244811,
+          "sell_yi": 0.0,
+          "net_yi": 0.06244811
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "东方财富证券股份有限公司拉萨东城区江苏大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.11483098,
+          "net_yi": -0.11483098
+        },
+        {
+          "dept": "华泰证券股份有限公司上海徐汇区龙启路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.10795406,
+          "net_yi": -0.10795406
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.07335787,
+          "net_yi": -0.07335787
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第一证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.06926892,
+          "net_yi": -0.06926892
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0668702,
+          "net_yi": -0.0668702
+        }
+      ]
+    },
+    {
+      "code": "603038",
+      "name": "华立股份",
+      "close": 13.72,
+      "change_pct": -9.9146,
+      "turnover_pct": 18.3127,
+      "float_cap_yi": 36.8624989432,
+      "amount_1d_yi": 6.82517358,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
+      "primary_amt_yi": 6.83,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.0,
+      "quant_net_yi": -0.09,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "光大证券股份有限公司重庆永川证券营业部",
+          "buy_yi": 0.13820726,
+          "sell_yi": 0.0,
+          "net_yi": 0.13820726
+        },
+        {
+          "dept": "五矿证券有限公司杭州民心路证券营业部",
+          "buy_yi": 0.11675473,
+          "sell_yi": 0.0,
+          "net_yi": 0.11675473
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.06329504,
+          "sell_yi": 0.0,
+          "net_yi": 0.06329504
+        },
+        {
+          "dept": "广发证券股份有限公司广州寺右新马路证券营业部",
+          "buy_yi": 0.06015744,
+          "sell_yi": 0.0,
+          "net_yi": 0.06015744
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.05856391,
+          "sell_yi": 0.0,
+          "net_yi": 0.05856391
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司广州珠江新城证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.39990125,
+          "net_yi": -0.39990125
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0898102965,
+          "net_yi": -0.0898102965
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0774256,
+          "net_yi": -0.0774256
+        },
+        {
+          "dept": "国信证券股份有限公司浙江互联网分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.07432155,
+          "net_yi": -0.07432155
+        },
+        {
+          "dept": "国泰海通证券股份有限公司连云港巨龙南路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.064403883,
+          "net_yi": -0.064403883
+        }
+      ]
+    },
+    {
+      "code": "603098",
+      "name": "森特股份",
+      "close": 11.25,
+      "change_pct": 3.3058,
+      "turnover_pct": 2.6513,
+      "float_cap_yi": 60.614997525,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 4.09836767,
+      "explanations": [
+        "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 4.1,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.389,
+      "inst_sell_yi": 0.0,
+      "inst_net_yi": 0.389,
+      "inst_net_ratio_pct": 9.49,
+      "inst_buy_ratio_pct": 9.49,
+      "inst_retention_pct": 100.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 2,
+      "quant_buy_yi": 0.186,
+      "quant_net_yi": 0.105,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.3887695008,
+          "sell_yi": 0.0,
+          "net_yi": 0.3887695008
+        },
+        {
+          "dept": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_yi": 0.27762011940000003,
+          "sell_yi": 0.0,
+          "net_yi": 0.27762011940000003
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.19267413,
+          "sell_yi": 0.0,
+          "net_yi": 0.19267413
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.18644208,
+          "sell_yi": 0.0,
+          "net_yi": 0.18644208
+        },
+        {
+          "dept": "麦高证券有限责任公司北京分公司",
+          "buy_yi": 0.1437545718,
+          "sell_yi": 0.0,
+          "net_yi": 0.1437545718
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.2923357917,
+          "net_yi": -0.2923357917
+        },
+        {
+          "dept": "麦高证券有限责任公司北京分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.28266223,
+          "net_yi": -0.28266223
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1299576568,
+          "net_yi": -0.1299576568
+        },
+        {
+          "dept": "中信证券股份有限公司天津分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.10389785,
+          "net_yi": -0.10389785
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0818476691,
+          "net_yi": -0.0818476691
+        }
+      ]
+    },
+    {
+      "code": "603203",
+      "name": "快克智能",
+      "close": 41.36,
+      "change_pct": 10.0,
+      "turnover_pct": 2.9963,
+      "float_cap_yi": 134.9308162664,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 9.70782548,
+      "explanations": [
+        "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 9.71,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 4,
+      "quant_buy_yi": 0.601,
+      "quant_net_yi": 0.043,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.628858163,
+          "sell_yi": 0.0,
+          "net_yi": 0.628858163
+        },
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.3098627543,
+          "sell_yi": 0.0,
+          "net_yi": 0.3098627543
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海静安区新闸路证券营业部",
+          "buy_yi": 0.30298892,
+          "sell_yi": 0.0,
+          "net_yi": 0.30298892
+        },
+        {
+          "dept": "平安证券股份有限公司浙江分公司",
+          "buy_yi": 0.293267,
+          "sell_yi": 0.0,
+          "net_yi": 0.293267
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.290797271,
+          "sell_yi": 0.0,
+          "net_yi": 0.290797271
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.75471161,
+          "net_yi": -0.75471161
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.362543775,
+          "net_yi": -0.362543775
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.232929517,
+          "net_yi": -0.232929517
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.19497071,
+          "net_yi": -0.19497071
+        },
+        {
+          "dept": "中信证券股份有限公司常州分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1681935,
+          "net_yi": -0.1681935
+        }
+      ]
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "close": 23.8,
+      "change_pct": 3.0303,
+      "turnover_pct": 29.8584,
+      "float_cap_yi": 55.04939881,
+      "amount_1d_yi": 15.94615849,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日换手率达到20%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+      "primary_amt_yi": 15.95,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 2,
+      "quant_buy_yi": 0.821,
+      "quant_net_yi": 0.387,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 1.3100163428,
+          "sell_yi": 0.0,
+          "net_yi": 1.3100163428
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.82126011,
+          "sell_yi": 0.0,
+          "net_yi": 0.82126011
+        },
+        {
+          "dept": "华创证券有限责任公司北京西直门证券营业部",
+          "buy_yi": 0.36335224340000005,
+          "sell_yi": 0.0,
+          "net_yi": 0.36335224340000005
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.3341530956,
+          "sell_yi": 0.0,
+          "net_yi": 0.3341530956
+        },
+        {
+          "dept": "中信证券股份有限公司深圳深南中路中信大厦证券营业部",
+          "buy_yi": 0.29471856,
+          "sell_yi": 0.0,
+          "net_yi": 0.29471856
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.4344910814,
+          "net_yi": -0.4344910814
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.36777194729999996,
+          "net_yi": -0.36777194729999996
+        },
+        {
+          "dept": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.20806006079999997,
+          "net_yi": -0.20806006079999997
+        },
+        {
+          "dept": "东方财富证券股份有限公司山南香曲东路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.16252914400000001,
+          "net_yi": -0.16252914400000001
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.160901887,
+          "net_yi": -0.160901887
+        }
+      ]
+    },
+    {
+      "code": "603357",
+      "name": "设计总院",
+      "close": 5.9,
+      "change_pct": 10.0746,
+      "turnover_pct": 7.7926,
+      "float_cap_yi": 33.072051927,
+      "amount_1d_yi": 2.47089102,
+      "amount_3d_yi": 3.39794792,
+      "explanations": [
+        "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+        "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": true,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+      "primary_amt_yi": 2.47,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.154,
+      "quant_net_yi": 0.154,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.153601102,
+          "sell_yi": 0.0,
+          "net_yi": 0.153601102
+        },
+        {
+          "dept": "中国银河证券股份有限公司大连黄河路证券营业部",
+          "buy_yi": 0.1444685369,
+          "sell_yi": 0.0,
+          "net_yi": 0.1444685369
+        },
+        {
+          "dept": "国泰海通证券股份有限公司海口国贸大道证券营业部",
+          "buy_yi": 0.108559197,
+          "sell_yi": 0.0,
+          "net_yi": 0.108559197
+        },
+        {
+          "dept": "中信证券股份有限公司深圳深南中路中信大厦证券营业部",
+          "buy_yi": 0.05209672,
+          "sell_yi": 0.0,
+          "net_yi": 0.05209672
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.04389494,
+          "sell_yi": 0.0,
+          "net_yi": 0.04389494
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "广发证券股份有限公司武汉京汉大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1107714623,
+          "net_yi": -0.1107714623
+        },
+        {
+          "dept": "申万宏源证券有限公司福建分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.06460959,
+          "net_yi": -0.06460959
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海松江区中山东路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.061727557599999996,
+          "net_yi": -0.061727557599999996
+        },
+        {
+          "dept": "国新证券股份有限公司成都青龙街证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.05580509559999999,
+          "net_yi": -0.05580509559999999
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.053944974400000005,
+          "net_yi": -0.053944974400000005
+        }
+      ]
+    },
+    {
+      "code": "603360",
+      "name": "百傲化学",
+      "close": 12.49,
+      "change_pct": 10.0441,
+      "turnover_pct": 11.8773,
+      "float_cap_yi": 88.20733438459999,
+      "amount_1d_yi": 10.1703068,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+      "primary_amt_yi": 10.17,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 4,
+      "quant_buy_yi": 0.518,
+      "quant_net_yi": -0.006,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.6295884755,
+          "sell_yi": 0.0,
+          "net_yi": 0.6295884755
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.329743818,
+          "sell_yi": 0.0,
+          "net_yi": 0.329743818
+        },
+        {
+          "dept": "广发证券股份有限公司郑州农业路证券营业部",
+          "buy_yi": 0.24336501,
+          "sell_yi": 0.0,
+          "net_yi": 0.24336501
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.18848854,
+          "sell_yi": 0.0,
+          "net_yi": 0.18848854
+        },
+        {
+          "dept": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_yi": 0.18246452,
+          "sell_yi": 0.0,
+          "net_yi": 0.18246452
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.4869067728,
+          "net_yi": -0.4869067728
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.35396317619999995,
+          "net_yi": -0.35396317619999995
+        },
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1699893,
+          "net_yi": -0.1699893
+        },
+        {
+          "dept": "兴业证券股份有限公司烟台分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.15884816,
+          "net_yi": -0.15884816
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海普陀区大渡河路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1405322,
+          "net_yi": -0.1405322
+        }
+      ]
+    },
+    {
+      "code": "603370",
+      "name": "华新精科",
+      "close": 27.48,
+      "change_pct": 10.008,
+      "turnover_pct": 3.2836,
+      "float_cap_yi": 23.207877584400002,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 2.64934315,
+      "explanations": [
+        "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 2.65,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 2,
+      "quant_buy_yi": 0.099,
+      "quant_net_yi": 0.015,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.28760974710000003,
+          "sell_yi": 0.0,
+          "net_yi": 0.28760974710000003
+        },
+        {
+          "dept": "申万宏源证券有限公司深圳彩田路证券营业部",
+          "buy_yi": 0.27400454,
+          "sell_yi": 0.0,
+          "net_yi": 0.27400454
+        },
+        {
+          "dept": "国泰海通证券股份有限公司上海分公司",
+          "buy_yi": 0.19999944,
+          "sell_yi": 0.0,
+          "net_yi": 0.19999944
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0992099435,
+          "sell_yi": 0.0,
+          "net_yi": 0.0992099435
+        },
+        {
+          "dept": "东吴证券股份有限公司宁波前河南路证券营业部",
+          "buy_yi": 0.07756614740000001,
+          "sell_yi": 0.0,
+          "net_yi": 0.07756614740000001
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1626027154,
+          "net_yi": -0.1626027154
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.08427253300000001,
+          "net_yi": -0.08427253300000001
+        },
+        {
+          "dept": "长江证券股份有限公司上海浦东新区东明路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0436863975,
+          "net_yi": -0.0436863975
+        },
+        {
+          "dept": "华福证券股份有限公司江苏分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.04353488,
+          "net_yi": -0.04353488
+        },
+        {
+          "dept": "华西证券股份有限公司江苏分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.041105,
+          "net_yi": -0.041105
+        }
+      ]
+    },
+    {
+      "code": "603402",
+      "name": "陕西旅游",
+      "close": 56.99,
+      "change_pct": 9.9344,
+      "turnover_pct": 23.6396,
+      "float_cap_yi": 14.3234870466,
+      "amount_1d_yi": 3.24862846,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+        "有价格涨跌幅限制的日价格振幅达到15%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+      "primary_amt_yi": 3.25,
+      "inst_seat_count": 2,
+      "inst_buy_yi": 0.314,
+      "inst_sell_yi": 0.0,
+      "inst_net_yi": 0.314,
+      "inst_net_ratio_pct": 9.66,
+      "inst_buy_ratio_pct": 9.66,
+      "inst_retention_pct": 100.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 3,
+      "quant_buy_yi": 0.094,
+      "quant_net_yi": 0.027,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.2330192734,
+          "sell_yi": 0.0,
+          "net_yi": 0.2330192734
+        },
+        {
+          "dept": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
+          "buy_yi": 0.10600018,
+          "sell_yi": 0.0,
+          "net_yi": 0.10600018
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0941455667,
+          "sell_yi": 0.0,
+          "net_yi": 0.0941455667
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.080805986,
+          "sell_yi": 0.0,
+          "net_yi": 0.080805986
+        },
+        {
+          "dept": "平安证券股份有限公司江苏分公司",
+          "buy_yi": 0.06636621,
+          "sell_yi": 0.0,
+          "net_yi": 0.06636621
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国信证券股份有限公司陕西分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.04426437,
+          "net_yi": -0.04426437
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0403161492,
+          "net_yi": -0.0403161492
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.03067753,
+          "net_yi": -0.03067753
+        },
+        {
+          "dept": "中信建投证券股份有限公司江阴澄江西路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.02830262,
+          "net_yi": -0.02830262
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0273195648,
+          "net_yi": -0.0273195648
+        }
+      ]
+    },
+    {
+      "code": "603890",
+      "name": "春秋电子",
+      "close": 11.83,
+      "change_pct": 10.0465,
+      "turnover_pct": 2.7646,
+      "float_cap_yi": 59.6251245044,
+      "amount_1d_yi": 1.61894493,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+      "primary_amt_yi": 1.62,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 2,
+      "quant_buy_yi": 0.199,
+      "quant_net_yi": 0.199,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "华鑫证券有限责任公司上海徐汇区云锦路证券营业部",
+          "buy_yi": 0.19928818,
+          "sell_yi": 0.0,
+          "net_yi": 0.19928818
+        },
+        {
+          "dept": "华鑫证券有限责任公司深圳分公司",
+          "buy_yi": 0.16075787,
+          "sell_yi": 0.0,
+          "net_yi": 0.16075787
+        },
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.12158065,
+          "sell_yi": 0.0,
+          "net_yi": 0.12158065
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.09922848,
+          "sell_yi": 0.0,
+          "net_yi": 0.09922848
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.07759109,
+          "sell_yi": 0.0,
+          "net_yi": 0.07759109
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.07168767,
+          "net_yi": -0.07168767
+        },
+        {
+          "dept": "广发证券股份有限公司广州天河北路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.05417088,
+          "net_yi": -0.05417088
+        },
+        {
+          "dept": "浙商证券股份有限公司深圳后海大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.03549,
+          "net_yi": -0.03549
+        },
+        {
+          "dept": "东方证券股份有限公司广州琶洲大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0315045,
+          "net_yi": -0.0315045
+        },
+        {
+          "dept": "国金证券股份有限公司乌鲁木齐南湖路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0312312,
+          "net_yi": -0.0312312
+        }
+      ]
+    },
+    {
+      "code": "605366",
+      "name": "宏柏新材",
+      "close": 7.69,
+      "change_pct": 10.0143,
+      "turnover_pct": 1.5095,
+      "float_cap_yi": 59.43045013,
+      "amount_1d_yi": 0.0,
+      "amount_3d_yi": 2.91172761,
+      "explanations": [
+        "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券"
+      ],
+      "has_1d": false,
+      "has_3d": true,
+      "primary_board": "3日榜",
+      "primary_explanation": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+      "primary_amt_yi": 2.91,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.0,
+      "inst_sell_yi": 0.05,
+      "inst_net_yi": -0.05,
+      "inst_net_ratio_pct": -1.7,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 4,
+      "quant_buy_yi": 0.287,
+      "quant_net_yi": 0.123,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "西南证券股份有限公司温州汤家桥路证券营业部",
+          "buy_yi": 0.2685748677,
+          "sell_yi": 0.0,
+          "net_yi": 0.2685748677
+        },
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.1814761,
+          "sell_yi": 0.0,
+          "net_yi": 0.1814761
+        },
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.14309343,
+          "sell_yi": 0.0,
+          "net_yi": 0.14309343
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.1059723333,
+          "sell_yi": 0.0,
+          "net_yi": 0.1059723333
+        },
+        {
+          "dept": "国泰海通证券股份有限公司长宁区江苏路证券营业部",
+          "buy_yi": 0.10362507,
+          "sell_yi": 0.0,
+          "net_yi": 0.10362507
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "沪股通专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.2832229312,
+          "net_yi": -0.2832229312
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.11291983720000001,
+          "net_yi": -0.11291983720000001
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.068721733,
+          "net_yi": -0.068721733
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.05136853,
+          "net_yi": -0.05136853
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.04958392,
+          "net_yi": -0.04958392
+        }
+      ]
+    },
+    {
+      "code": "688203",
+      "name": "海正生材",
+      "close": 20.74,
+      "change_pct": 20.0231,
+      "turnover_pct": 11.2019,
+      "float_cap_yi": 42.0354313032,
+      "amount_1d_yi": 11.830852,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+        "有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券",
+      "primary_amt_yi": 11.83,
+      "inst_seat_count": 2,
+      "inst_buy_yi": 1.152,
+      "inst_sell_yi": 0.0,
+      "inst_net_yi": 1.152,
+      "inst_net_ratio_pct": 9.74,
+      "inst_buy_ratio_pct": 9.74,
+      "inst_retention_pct": 100.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 6,
+      "quant_buy_yi": 0.855,
+      "quant_net_yi": -0.564,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "🟡机构重点关注(净买>=7500万&占比>=8%)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.6652656833,
+          "sell_yi": 0.0,
+          "net_yi": 0.6652656833
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.4865280916,
+          "sell_yi": 0.0,
+          "net_yi": 0.4865280916
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.4803008642,
+          "sell_yi": 0.0,
+          "net_yi": 0.4803008642
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.4466540242,
+          "sell_yi": 0.0,
+          "net_yi": 0.4466540242
+        },
+        {
+          "dept": "中信证券股份有限公司上海分公司",
+          "buy_yi": 0.40833355270000005,
+          "sell_yi": 0.0,
+          "net_yi": 0.40833355270000005
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.4305222213,
+          "net_yi": -0.4305222213
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.3844273864,
+          "net_yi": -0.3844273864
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.3385800462,
+          "net_yi": -0.3385800462
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.3076501579,
+          "net_yi": -0.3076501579
+        },
+        {
+          "dept": "中信证券股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.2657092122,
+          "net_yi": -0.2657092122
+        }
+      ]
+    },
+    {
+      "code": "688651",
+      "name": "盛邦安全",
+      "close": 27.26,
+      "change_pct": 19.9824,
+      "turnover_pct": 29.7305,
+      "float_cap_yi": 12.8171207026,
+      "amount_1d_yi": 3.725582,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+      "primary_amt_yi": 3.73,
+      "inst_seat_count": 2,
+      "inst_buy_yi": 0.0,
+      "inst_sell_yi": 0.301,
+      "inst_net_yi": -0.301,
+      "inst_net_ratio_pct": -8.09,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 2,
+      "quant_buy_yi": 0.377,
+      "quant_net_yi": 0.377,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.2290307644,
+          "sell_yi": 0.0,
+          "net_yi": 0.2290307644
+        },
+        {
+          "dept": "平安证券股份有限公司浙江分公司",
+          "buy_yi": 0.1579873254,
+          "sell_yi": 0.0,
+          "net_yi": 0.1579873254
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.1477734277,
+          "sell_yi": 0.0,
+          "net_yi": 0.1477734277
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.1179749068,
+          "sell_yi": 0.0,
+          "net_yi": 0.1179749068
+        },
+        {
+          "dept": "国泰海通证券股份有限公司宁波解放北路证券营业部",
+          "buy_yi": 0.1160970181,
+          "sell_yi": 0.0,
+          "net_yi": 0.1160970181
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.19101196809999998,
+          "net_yi": -0.19101196809999998
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1103227654,
+          "net_yi": -0.1103227654
+        },
+        {
+          "dept": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.07432181339999999,
+          "net_yi": -0.07432181339999999
+        },
+        {
+          "dept": "广发证券股份有限公司广州黄埔大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.061470522199999995,
+          "net_yi": -0.061470522199999995
+        },
+        {
+          "dept": "广发证券股份有限公司成都新光路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.05452,
+          "net_yi": -0.05452
+        }
+      ]
+    },
+    {
+      "code": "688785",
+      "name": "恒运昌",
+      "close": 297.17,
+      "change_pct": 15.8874,
+      "turnover_pct": 15.5627,
+      "float_cap_yi": 40.2500361216,
+      "amount_1d_yi": 6.081166,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+      "primary_amt_yi": 6.08,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.468,
+      "inst_sell_yi": 0.0,
+      "inst_net_yi": 0.468,
+      "inst_net_ratio_pct": 7.7,
+      "inst_buy_ratio_pct": 7.7,
+      "inst_retention_pct": 100.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 4,
+      "quant_buy_yi": 0.197,
+      "quant_net_yi": -0.399,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.4680940575,
+          "sell_yi": 0.0,
+          "net_yi": 0.4680940575
+        },
+        {
+          "dept": "东北证券股份有限公司佛山分公司",
+          "buy_yi": 0.3448781704,
+          "sell_yi": 0.0,
+          "net_yi": 0.3448781704
+        },
+        {
+          "dept": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_yi": 0.30864316,
+          "sell_yi": 0.0,
+          "net_yi": 0.30864316
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.2003243713,
+          "sell_yi": 0.0,
+          "net_yi": 0.2003243713
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.1971117771,
+          "sell_yi": 0.0,
+          "net_yi": 0.1971117771
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.24912469920000002,
+          "net_yi": -0.24912469920000002
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1936259899,
+          "net_yi": -0.1936259899
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1703291284,
+          "net_yi": -0.1703291284
+        },
+        {
+          "dept": "长江证券股份有限公司上海文诚路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.17009838440000002,
+          "net_yi": -0.17009838440000002
+        },
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.1531494348,
+          "net_yi": -0.1531494348
+        }
+      ]
+    },
+    {
+      "code": "688797",
+      "name": "臻宝科技",
+      "close": 212.16,
+      "change_pct": 20.0,
+      "turnover_pct": 29.3983,
+      "float_cap_yi": 61.9352280768,
+      "amount_1d_yi": 17.48031,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+      "primary_amt_yi": 17.48,
+      "inst_seat_count": 0,
+      "inst_buy_yi": 0,
+      "inst_sell_yi": 0,
+      "inst_net_yi": 0,
+      "inst_net_ratio_pct": 0.0,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 7,
+      "quant_buy_yi": 1.521,
+      "quant_net_yi": -0.388,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [
+        "⚠️量化席位扎堆(防一日游割肉)"
+      ],
+      "top_buy_seats": [
+        {
+          "dept": "中国银河证券股份有限公司桂林中山中路证券营业部",
+          "buy_yi": 0.538402377,
+          "sell_yi": 0.0,
+          "net_yi": 0.538402377
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.5370212725,
+          "sell_yi": 0.0,
+          "net_yi": 0.5370212725
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.5171538772,
+          "sell_yi": 0.0,
+          "net_yi": 0.5171538772
+        },
+        {
+          "dept": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_yi": 0.4757346988,
+          "sell_yi": 0.0,
+          "net_yi": 0.4757346988
+        },
+        {
+          "dept": "华泰证券股份有限公司总部",
+          "buy_yi": 0.4673162671,
+          "sell_yi": 0.0,
+          "net_yi": 0.4673162671
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "国泰海通证券股份有限公司上海静安区新闸路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.5495745254,
+          "net_yi": -0.5495745254
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.5441106627000001,
+          "net_yi": -0.5441106627000001
+        },
+        {
+          "dept": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.48047101329999997,
+          "net_yi": -0.48047101329999997
+        },
+        {
+          "dept": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.454635551,
+          "net_yi": -0.454635551
+        },
+        {
+          "dept": "国泰海通证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.4302687242,
+          "net_yi": -0.4302687242
+        }
+      ]
+    },
+    {
+      "code": "688845",
+      "name": "傲拓科技",
+      "close": 50.65,
+      "change_pct": 0.6758,
+      "turnover_pct": 30.9234,
+      "float_cap_yi": 14.3770911375,
+      "amount_1d_yi": 4.445863,
+      "amount_3d_yi": 0.0,
+      "explanations": [
+        "有价格涨跌幅限制的日换手率达到30%的前五只证券"
+      ],
+      "has_1d": true,
+      "has_3d": false,
+      "primary_board": "单日榜",
+      "primary_explanation": "有价格涨跌幅限制的日换手率达到30%的前五只证券",
+      "primary_amt_yi": 4.45,
+      "inst_seat_count": 1,
+      "inst_buy_yi": 0.0,
+      "inst_sell_yi": 0.063,
+      "inst_net_yi": -0.063,
+      "inst_net_ratio_pct": -1.43,
+      "inst_buy_ratio_pct": 0.0,
+      "inst_retention_pct": 0.0,
+      "liuyi_hits": [],
+      "quant_seat_count": 1,
+      "quant_buy_yi": 0.076,
+      "quant_net_yi": 0.076,
+      "placard_5pct_flag": false,
+      "placard_note": "",
+      "z04_tags": [],
+      "top_buy_seats": [
+        {
+          "dept": "申万宏源证券有限公司靖江人民中路证券营业部",
+          "buy_yi": 0.1000982277,
+          "sell_yi": 0.0,
+          "net_yi": 0.1000982277
+        },
+        {
+          "dept": "中国国际金融股份有限公司上海分公司",
+          "buy_yi": 0.0763684713,
+          "sell_yi": 0.0,
+          "net_yi": 0.0763684713
+        },
+        {
+          "dept": "国泰海通证券股份有限公司南京太平南路证券营业部",
+          "buy_yi": 0.058250786299999996,
+          "sell_yi": 0.0,
+          "net_yi": 0.058250786299999996
+        },
+        {
+          "dept": "平安证券股份有限公司深圳深南东路罗湖商务中心证券营业部",
+          "buy_yi": 0.0502460956,
+          "sell_yi": 0.0,
+          "net_yi": 0.0502460956
+        },
+        {
+          "dept": "中信建投证券股份有限公司宁德蕉城南路证券营业部",
+          "buy_yi": 0.049562643200000006,
+          "sell_yi": 0.0,
+          "net_yi": 0.049562643200000006
+        }
+      ],
+      "top_sell_seats": [
+        {
+          "dept": "广发证券股份有限公司总部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.2015632663,
+          "net_yi": -0.2015632663
+        },
+        {
+          "dept": "机构专用",
+          "buy_yi": 0.0,
+          "sell_yi": 0.063439982,
+          "net_yi": -0.063439982
+        },
+        {
+          "dept": "华福证券股份有限公司永安永乐路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0578268302,
+          "net_yi": -0.0578268302
+        },
+        {
+          "dept": "中信建投证券股份有限公司宁德蕉城南路证券营业部",
+          "buy_yi": 0.0,
+          "sell_yi": 0.050944703200000004,
+          "net_yi": -0.050944703200000004
+        },
+        {
+          "dept": "财通证券股份有限公司宁波分公司",
+          "buy_yi": 0.0,
+          "sell_yi": 0.0498474058,
+          "net_yi": -0.0498474058
+        }
+      ]
+    }
+  ]
+}
