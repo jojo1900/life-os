@@ -1,18 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  AlertCircle,
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
-  Cpu,
+  Clock,
   EyeOff,
   Flame,
+  KeyRound,
   Newspaper,
   RefreshCw,
   RotateCcw,
   Rss,
   TrendingUp,
+  X,
 } from "lucide-react";
-import type { DigestItem, DigestPayload } from "@shared/types";
+import type { DigestItem, DigestPayload, DigestProvider } from "@shared/types";
 import { api } from "../api";
 
 interface Props {
@@ -24,15 +27,25 @@ export function DigestView({ refreshTick }: Props) {
   const [data, setData] = useState<DigestPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [shieldBypassed, setShieldBypassed] = useState(false);
   const [viewFilter, setViewFilter] = useState<"unread" | "processed">("unread");
   const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
+
+  // DeepSeek Key Config Drawer/Popover
+  const [dsModalOpen, setDsModalOpen] = useState(false);
+  const [dsKeyInput, setDsKeyInput] = useState("");
+  const [dsModelInput, setDsModelInput] = useState("deepseek-chat");
+  const [dsBaseUrlInput, setDsBaseUrlInput] = useState("https://api.deepseek.com/v1");
+  const [savingDs, setSavingDs] = useState(false);
 
   const load = useCallback(async (date?: string) => {
     setLoading(true);
     try {
       const res = await api.getDigest(date || undefined);
       setData(res);
+      setDsModelInput(res.deepseekConfig.model || "deepseek-chat");
+      setDsBaseUrlInput(res.deepseekConfig.baseUrl || "https://api.deepseek.com/v1");
       if (!date) setSelectedDate(res.date);
     } finally {
       setLoading(false);
@@ -67,14 +80,61 @@ export function DigestView({ refreshTick }: Props) {
     });
   }, [data, viewFilter, categoryFilter]);
 
-  async function handleGenerate() {
-    if (generating) return;
-    setGenerating(true);
+  async function handleSwitchProvider(provider: DigestProvider) {
+    setActionError(null);
+    const next = await api.setDigestProvider(provider, selectedDate || data?.date);
+    setData(next);
+    if (provider === "deepseek" && !next.deepseekConfig.hasKey) {
+      setDsModalOpen(true);
+    }
+  }
+
+  async function handleSaveDeepSeek(e: React.FormEvent) {
+    e.preventDefault();
+    setSavingDs(true);
+    setActionError(null);
     try {
-      const next = await api.generateDigest(selectedDate || undefined);
+      const next = await api.saveDeepSeekConfig({
+        apiKey: dsKeyInput.trim() ? dsKeyInput.trim() : undefined,
+        model: dsModelInput.trim() || "deepseek-chat",
+        baseUrl: dsBaseUrlInput.trim() || "https://api.deepseek.com/v1",
+        date: selectedDate || data?.date,
+      });
+      setData(next);
+      setDsKeyInput("");
+      setDsModalOpen(false);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "保存失败");
+    } finally {
+      setSavingDs(false);
+    }
+  }
+
+  async function handleGenerate() {
+    if (generating || !data) return;
+    if (data.selectedProvider === "deepseek" && !data.deepseekConfig.hasKey) {
+      setDsModalOpen(true);
+      setActionError("当前选中 DeepSeek，请先填入 DEEPSEEK_API_KEY 或切换至 Codex / AGY");
+      return;
+    }
+
+    setGenerating(true);
+    setActionError(null);
+    try {
+      const next = await api.generateDigest(
+        selectedDate || undefined,
+        data.selectedProvider
+      );
       setData(next);
       setSelectedDate(next.date);
       setViewFilter("unread");
+    } catch (err) {
+      try {
+        const parsed = JSON.parse(err instanceof Error ? err.message : "");
+        setActionError(parsed.error || "生成失败");
+      } catch {
+        setActionError(err instanceof Error ? err.message : "生成简报失败");
+      }
     } finally {
       setGenerating(false);
     }
@@ -93,7 +153,6 @@ export function DigestView({ refreshTick }: Props) {
   }
   if (!data) return null;
 
-  // Focus Shield Protection during ROI:S blocks
   if (data.isFocusProtected && !shieldBypassed) {
     return (
       <div className="mx-auto mt-16 max-w-lg rounded-2xl border border-amber-500/35 bg-amber-500/8 p-8 text-center">
@@ -122,25 +181,62 @@ export function DigestView({ refreshTick }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl space-y-5">
-      {/* Header */}
+      {/* Header & Provider Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-base font-semibold">信号简报（Signal Digest）</h1>
             <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-amber-600 dark:text-amber-300">
               严控 ≤ {data.maxItems} 条/期
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-zinc-200/80 px-2.5 py-0.5 text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-              <Cpu className="h-3 w-3" />
-              {data.llmConfigured ? `大模型已接入 (${data.llmModel})` : "离线规则引擎"}
-            </span>
           </div>
           <p className="mt-0.5 text-xs text-zinc-500">
-            定时定量替代刷社媒 · 每条仅做一次决策：忽略 / 转投资收集箱 / 转学习 Inbox
+            覆盖 X 热帖 · GitHub 飙星 · YouTube 深度频道 · 24h 实时财经与题材催化
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* 3-Engine Segmented Switcher: Codex | AGY | DeepSeek */}
+          <div className="inline-flex items-center rounded-lg border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+            {data.providers.map((p) => {
+              const active = data.selectedProvider === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => void handleSwitchProvider(p.id)}
+                  title={p.reason || `${p.label} (${p.modelHint}) 已就绪`}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                    active
+                      ? "bg-zinc-900 text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100"
+                      : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      p.ready ? "bg-emerald-500" : "bg-zinc-400 dark:bg-zinc-600"
+                    }`}
+                  />
+                  <span>{p.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setDsModalOpen((v) => !v)}
+            title="配置 DeepSeek API Key (写入本地 dashboard/.env)"
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+              data.deepseekConfig.hasKey
+                ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+            }`}
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span>{data.deepseekConfig.hasKey ? "DS Key 已配" : "配 DS Key"}</span>
+          </button>
+
           <select
             value={selectedDate || data.date}
             onChange={(e) => setSelectedDate(e.target.value)}
@@ -160,18 +256,104 @@ export function DigestView({ refreshTick }: Props) {
             className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-amber-400 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${generating ? "animate-spin" : ""}`} />
-            {generating ? "正在抓取与去噪..." : "拉取生成本期简报"}
+            {generating
+              ? `正用 ${data.selectedProvider.toUpperCase()} 去噪...`
+              : `用 ${data.selectedProvider.toUpperCase()} 拉取生成`}
           </button>
         </div>
       </div>
+
+      {/* DeepSeek Key Configuration Panel */}
+      {dsModalOpen && (
+        <form
+          onSubmit={handleSaveDeepSeek}
+          className="rounded-xl border border-amber-500/35 bg-white p-4 space-y-3 dark:bg-zinc-900"
+        >
+          <div className="flex items-center justify-between">
+            <div className="text-xs font-semibold">
+              配置 DeepSeek API（仅保存在本地 <code className="font-mono">dashboard/.env</code>，已被{" "}
+              <code className="font-mono">.gitignore</code> 忽略）
+            </div>
+            <button
+              type="button"
+              onClick={() => setDsModalOpen(false)}
+              className="rounded p-1 text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div>
+              <label className="mb-1 block text-[11px] text-zinc-500">
+                DEEPSEEK_API_KEY{" "}
+                {data.deepseekConfig.hasKey && `（当前：${data.deepseekConfig.maskedKey}）`}
+              </label>
+              <input
+                type="password"
+                value={dsKeyInput}
+                onChange={(e) => setDsKeyInput(e.target.value)}
+                placeholder={
+                  data.deepseekConfig.hasKey ? "留空则保留现有 Key" : "sk-..."
+                }
+                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-mono text-xs focus:border-amber-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-[11px] text-zinc-500">DEEPSEEK_MODEL</label>
+              <input
+                type="text"
+                value={dsModelInput}
+                onChange={(e) => setDsModelInput(e.target.value)}
+                placeholder="deepseek-chat 或 deepseek-reasoner"
+                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-mono text-xs focus:border-amber-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-[11px] text-zinc-500">DEEPSEEK_BASE_URL</label>
+              <input
+                type="text"
+                value={dsBaseUrlInput}
+                onChange={(e) => setDsBaseUrlInput(e.target.value)}
+                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-mono text-xs focus:border-amber-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setDsModalOpen(false)}
+              className="rounded-lg px-3 py-1.5 text-xs text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            >
+              取消
+            </button>
+            <button
+              type="submit"
+              disabled={savingDs}
+              className="rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-amber-400"
+            >
+              {savingDs ? "保存中..." : "保存到本地 .env"}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* Error Alert */}
+      {actionError && (
+        <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-600 dark:text-rose-300">
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{actionError}</span>
+        </div>
+      )}
 
       {/* Last Run Meta Banner */}
       {data.lastRun && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-500 dark:border-zinc-800/90 dark:bg-zinc-900/60">
           <span>{data.lastRun.notes}</span>
-          <span className="font-mono text-[11px]">
-            已落盘：{data.lastRun.markdownPath}
-          </span>
+          <span className="font-mono text-[11px]">已落盘：{data.lastRun.markdownPath}</span>
         </div>
       )}
 
@@ -179,7 +361,6 @@ export function DigestView({ refreshTick }: Props) {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left 8 Cols: Digest Cards */}
         <div className="space-y-4 lg:col-span-8">
-          {/* Filter Strip */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex rounded-lg border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
               <button
@@ -217,7 +398,7 @@ export function DigestView({ refreshTick }: Props) {
                       : "bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400"
                   }`}
                 >
-                  全部主题
+                  全部板块
                 </button>
                 {categories.map((cat) => (
                   <button
@@ -242,7 +423,7 @@ export function DigestView({ refreshTick }: Props) {
               <Newspaper className="mx-auto h-8 w-8 text-amber-500" />
               <div className="mt-3 text-sm font-semibold">{data.date} 尚未生成信号简报</div>
               <p className="mt-1 text-xs text-zinc-500">
-                点击右上角「拉取生成本期简报」，系统将聚合本地隔夜催化/研报与外部精选 RSS。
+                选择 Codex / AGY / DeepSeek 后点击右上角「拉取生成」。
               </p>
             </div>
           ) : visibleItems.length === 0 && viewFilter === "unread" ? (
@@ -268,6 +449,12 @@ export function DigestView({ refreshTick }: Props) {
                         {item.category}
                       </span>
                       <span className="text-[11px] text-zinc-500">{item.sourceName}</span>
+                      {item.publishedAt && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400">
+                          <Clock className="h-3 w-3" />
+                          {item.publishedAt}
+                        </span>
+                      )}
                     </div>
 
                     {item.url &&
@@ -308,7 +495,6 @@ export function DigestView({ refreshTick }: Props) {
                     </div>
                   </div>
 
-                  {/* 3 Clean Triage Actions */}
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 pt-3 dark:border-zinc-800">
                     {item.status === "unread" ? (
                       <>
@@ -364,20 +550,20 @@ export function DigestView({ refreshTick }: Props) {
           )}
         </div>
 
-        {/* Right 4 Cols: Configured Sources & Automation Guide */}
+        {/* Right 4 Cols: 20 High-Signal Sources & CLI Guide */}
         <div className="space-y-4 lg:col-span-4">
           <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800/90 dark:bg-zinc-900/60">
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Rss className="h-4 w-4 text-amber-500" />
-                <h2 className="text-sm font-semibold">信源清单</h2>
+                <h2 className="text-sm font-semibold">高时效信源矩阵 ({data.sources.length})</h2>
               </div>
-              <span className="font-mono text-[11px] text-zinc-500">
+              <span className="font-mono text-[10px] text-zinc-500">
                 config/digest-sources.yaml
               </span>
             </div>
 
-            <div className="space-y-2">
+            <div className="max-h-[460px] space-y-2 overflow-y-auto pr-1">
               {data.sources.map((src) => (
                 <div
                   key={src.id}
@@ -387,16 +573,23 @@ export function DigestView({ refreshTick }: Props) {
                     <span className="font-medium truncate">{src.name}</span>
                     <span
                       className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] ${
-                        src.kind === "local"
-                          ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"
-                          : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+                        src.kind === "live_finance"
+                          ? "bg-rose-500/15 text-rose-600 dark:text-rose-300"
+                          : src.kind === "local"
+                            ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"
+                            : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
                       }`}
                     >
-                      {src.kind.toUpperCase()}
+                      {src.kind === "live_finance"
+                        ? "LIVE 24H"
+                        : src.kind === "local"
+                          ? "LOCAL ≤48H"
+                          : "RSS"}
                     </span>
                   </div>
-                  <div className="mt-1 truncate font-mono text-[10px] text-zinc-500">
-                    {src.target}
+                  <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-zinc-500">
+                    <span>{src.category}</span>
+                    <span className="max-w-[170px] truncate font-mono">{src.target}</span>
                   </div>
                 </div>
               ))}
@@ -404,16 +597,12 @@ export function DigestView({ refreshTick }: Props) {
           </section>
 
           <section className="rounded-xl border border-zinc-200 bg-white p-4 text-xs space-y-2 dark:border-zinc-800/90 dark:bg-zinc-900/60">
-            <div className="font-semibold">每日定时代理（macOS launchd / CLI）</div>
-            <p className="leading-relaxed text-zinc-500">
-              可通过命令行独立生成今日简报，或挂载进系统定时任务每天早 08:00 自动跑：
-            </p>
-            <pre className="overflow-x-auto rounded-lg bg-zinc-950 p-2.5 font-mono text-[11px] text-zinc-200">
-              cd dashboard && npm run digest
+            <div className="font-semibold">命令行按引擎触发 / 定时运行</div>
+            <pre className="overflow-x-auto rounded-lg bg-zinc-950 p-2.5 font-mono text-[11px] text-zinc-200 leading-relaxed">
+              {`npm --prefix dashboard run digest -- --provider agy
+npm --prefix dashboard run digest -- --provider codex
+npm --prefix dashboard run digest -- --provider deepseek`}
             </pre>
-            <p className="text-[11px] text-zinc-500">
-              定时配置模板：<code className="font-mono">dashboard/config/com.lifeos.digest.plist.example</code>
-            </p>
           </section>
         </div>
       </div>

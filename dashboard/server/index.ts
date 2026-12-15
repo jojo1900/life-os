@@ -16,6 +16,8 @@ import {
   actOnDigestItem,
   buildDigestPayload,
   generateDailyDigest,
+  saveDeepSeekConfig,
+  setSelectedDigestProvider,
 } from "./digest.js";
 import {
   appendStreamEntry,
@@ -378,11 +380,43 @@ app.get("/api/digest", (c) => {
   return c.json(buildDigestPayload(date));
 });
 
+app.post("/api/digest/provider", async (c) => {
+  const body = (await c.req.json()) as {
+    provider: "codex" | "agy" | "deepseek";
+    date?: string;
+  };
+  setSelectedDigestProvider(body.provider);
+  broadcast("digest_updated", body.date);
+  return c.json(buildDigestPayload(body.date));
+});
+
+app.post("/api/digest/deepseek-config", async (c) => {
+  const body = (await c.req.json()) as {
+    apiKey?: string;
+    baseUrl?: string;
+    model?: string;
+    date?: string;
+  };
+  saveDeepSeekConfig(body);
+  broadcast("digest_updated", body.date);
+  return c.json(buildDigestPayload(body.date));
+});
+
 app.post("/api/digest/generate", async (c) => {
-  const body = (await c.req.json().catch(() => ({}))) as { date?: string };
-  const payload = await generateDailyDigest(body.date);
-  broadcast("digest_updated", payload.date);
-  return c.json(payload);
+  const body = (await c.req.json().catch(() => ({}))) as {
+    date?: string;
+    provider?: "codex" | "agy" | "deepseek";
+  };
+  try {
+    const payload = await generateDailyDigest(body.date, body.provider);
+    broadcast("digest_updated", payload.date);
+    return c.json(payload);
+  } catch (err) {
+    return c.json(
+      { error: err instanceof Error ? err.message : "生成简报失败" },
+      400
+    );
+  }
 });
 
 app.post("/api/digest/action", async (c) => {

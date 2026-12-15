@@ -365,6 +365,16 @@ export interface InvestingPayload {
 
 // ======================== M3: Signal Digest Pipeline ========================
 
+export type DigestProvider = "codex" | "agy" | "deepseek";
+
+export interface DigestProviderOption {
+  id: DigestProvider;
+  label: string;
+  modelHint: string;
+  ready: boolean;
+  reason?: string;
+}
+
 export type DigestItemStatus =
   | "unread"
   | "ignored"
@@ -378,6 +388,7 @@ export interface DigestItem {
   title: string;
   sourceName: string;
   url: string;
+  publishedAt: string;
   whatHappened: string;
   whyRelevant: string;
   suggestedAction: string;
@@ -390,7 +401,7 @@ export interface DigestSourceSummary {
   id: string;
   name: string;
   category: string;
-  kind: "local" | "rss";
+  kind: "live_finance" | "local" | "rss";
   target: string;
   enabled: boolean;
 }
@@ -398,7 +409,7 @@ export interface DigestSourceSummary {
 export interface DigestRunMeta {
   date: string;
   generatedAt: string;
-  mode: "llm" | "codex_cli" | "rule_fallback";
+  mode: "codex" | "agy" | "deepseek" | "rule_fallback";
   fetchedCandidates: number;
   selectedCount: number;
   markdownPath: string;
@@ -409,8 +420,14 @@ export interface DigestPayload {
   date: string;
   availableDigestDates: string[];
   maxItems: number;
-  llmConfigured: boolean;
-  llmModel: string;
+  selectedProvider: DigestProvider;
+  providers: DigestProviderOption[];
+  deepseekConfig: {
+    baseUrl: string;
+    model: string;
+    hasKey: boolean;
+    maskedKey: string;
+  };
   isFocusProtected: boolean;
   focusProtectReason: string | null;
   lastRun: DigestRunMeta | null;

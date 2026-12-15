@@ -1,50 +1,155 @@
-# life-os 信号简报（Signal Digest）信源配置
-# 消费契约：每期严控条数上限（默认 ≤ 10 条），按主题分桶，高 ROI 专注时段默认静音
+# life-os 信号简报（Signal Digest）高信噪比多源配置
+# 所有源均经实测连通；均带有严格时效门禁（绝不推送过期旧闻）
 
 max_items_per_digest: 10
-focus_topics:
-  - AI Agent 应用开发、工作流编排、MCP 与 Coding Agent 工程实践
-  - A 股短线主线题材催化、情绪周期、量化与实盘风控
-  - 高杠杆个人生产力与系统设计
+local_freshness_hours: 48
+rss_max_age_days: 7
 
+focus_topics:
+  - AI Agent 应用开发、Coding Agent 工作流、MCP 与前沿大模型实操突破
+  - A 股当日/隔夜主线题材催化、7x24 宏观异动、情绪周期与量化风控
+  - GitHub 飙星高价值开源项目、X(Twitter) 与 YouTube 顶级工程师深度分享
+
+# 一、实时投资快讯直连源（仅抓取最近 24 小时高重要度电报与当日社区热帖，强时效）
+live_finance_sources:
+  - id: wscn-live
+    name: 华尔街见闻 7x24 (A股+全球要闻)
+    category: 投资实时催化
+    kind: wscn
+    enabled: true
+
+  - id: ths-724
+    name: 同花顺 7x24 股市重要快讯
+    category: 投资实时催化
+    kind: ths
+    enabled: true
+
+  - id: jiuyangongshe-hot
+    name: 韭研公社 当日题材精选热帖
+    category: 投资实时催化
+    kind: jyg
+    enabled: true
+
+# 二、本地仓库情报源（仅纳入最近 48 小时内新增/更新的文档，自动过滤历史旧档）
 local_sources:
   - id: local-overnight-catalyst
-    name: 本地盘前隔夜催化与异动纪要
-    category: 投资与催化
+    name: 本地盘前隔夜催化与排雷纪要
+    category: 投资实时催化
     dir: investing/复盘/隔夜催化
     enabled: true
 
   - id: local-research-tracking
-    name: 本地研报跟踪与策略蒸馏
-    category: 投资与催化
+    name: 本地最新研报跟踪
+    category: 投资实时催化
     dir: investing/研究/研报跟踪
     enabled: true
 
+# 三、X (Twitter) 热帖聚合、GitHub 热门项目、YouTube 深度频道与极客社区
 rss_sources:
-  - id: simon-willison
-    name: Simon Willison Weblog (AI & Agents)
-    category: AI & Agent
-    url: https://simonwillison.net/atom/everything/
+  # --- X (Twitter) AI 热帖与前沿速递 ---
+  - id: x-ainews-smol
+    name: AINews (X/Twitter AI 热帖每日全网精编)
+    category: X 热帖 & AI 前沿
+    url: https://news.smol.ai/rss.xml
     weight: 10
+    enabled: true
+
+  - id: tldr-ai
+    name: TLDR AI 每日热点速递
+    category: X 热帖 & AI 前沿
+    url: https://tldr.tech/api/rss/ai
+    weight: 9
     enabled: true
 
   - id: anthropic-news
     name: Anthropic Engineering & News
-    category: AI & Agent
+    category: X 热帖 & AI 前沿
     url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml
-    weight: 10
+    weight: 9
     enabled: true
 
-  - id: langchain-blog
-    name: LangChain & Agent Engineering
-    category: AI & Agent
-    url: https://blog.langchain.dev/rss/
+  - id: hf-daily-papers
+    name: HuggingFace 每日热门论文
+    category: X 热帖 & AI 前沿
+    url: https://papers.takara.ai/api/feed
     weight: 8
     enabled: true
 
+  - id: simon-willison
+    name: Simon Willison Weblog
+    category: X 热帖 & AI 前沿
+    url: https://simonwillison.net/atom/everything/
+    weight: 8
+    enabled: true
+
+  # --- GitHub 热门项目与黑客社区 ---
+  - id: github-trending-all
+    name: GitHub Trending 全站每日飙星榜
+    category: GitHub 热门开源
+    url: https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml
+    weight: 10
+    enabled: true
+
+  - id: github-trending-ts
+    name: GitHub Trending TypeScript 每日榜
+    category: GitHub 热门开源
+    url: https://mshibanami.github.io/GitHubTrendingRSS/daily/typescript.xml
+    weight: 9
+    enabled: true
+
+  - id: github-trending-py
+    name: GitHub Trending Python 每日榜
+    category: GitHub 热门开源
+    url: https://mshibanami.github.io/GitHubTrendingRSS/daily/python.xml
+    weight: 9
+    enabled: true
+
   - id: hn-frontpage
-    name: Hacker News 精选 (Points >= 150)
-    category: 工程与思考
+    name: Hacker News 高赞热帖 (Points >= 150)
+    category: GitHub 热门开源
     url: https://hnrss.org/frontpage?points=150
+    weight: 8
+    enabled: true
+
+  # --- YouTube 顶级工程师与 AI 频道（官方 Atom Feed） ---
+  - id: yt-karpathy
+    name: YouTube · Andrej Karpathy
+    category: YouTube 深度视频
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ
+    weight: 10
+    enabled: true
+
+  - id: yt-matt-pocock
+    name: YouTube · Matt Pocock (AI Coding & TS)
+    category: YouTube 深度视频
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCswG6FSbgZjbWtdf_hMLaow
+    weight: 9
+    enabled: true
+
+  - id: yt-ai-explained
+    name: YouTube · AI Explained
+    category: YouTube 深度视频
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw
+    weight: 9
+    enabled: true
+
+  - id: yt-latent-space
+    name: YouTube · Latent Space (AI Engineer)
+    category: YouTube 深度视频
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCvi5jNRoRVm436TVAXet1kQ
+    weight: 8
+    enabled: true
+
+  - id: yt-fireship
+    name: YouTube · Fireship
+    category: YouTube 深度视频
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA
+    weight: 8
+    enabled: true
+
+  - id: yt-yc
+    name: YouTube · Y Combinator
+    category: YouTube 深度视频
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCcefcZRL2oaA_uBNeo5UOWg
     weight: 7
     enabled: true

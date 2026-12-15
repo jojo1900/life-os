@@ -89,7 +89,19 @@ db.exec(`
     markdown_path TEXT NOT NULL,
     notes TEXT NOT NULL DEFAULT ''
   );
+
+  CREATE TABLE IF NOT EXISTS app_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
 `);
+
+// Smooth migration for published_at column on digest_items
+const digestCols = db.prepare("PRAGMA table_info(digest_items)").all() as { name: string }[];
+if (!digestCols.some((c) => c.name === "published_at")) {
+  db.exec("ALTER TABLE digest_items ADD COLUMN published_at TEXT NOT NULL DEFAULT ''");
+}
 
 function emptyMeals(): Record<MealPreset["id"], boolean> {
   return {
@@ -457,7 +469,7 @@ export function listDigestDates(): string[] {
 export function getDigestItemsByDate(date: string): DigestItem[] {
   const rows = db
     .prepare(
-      `SELECT uid, date, category, title, source_name, url, what_happened, why_relevant,
+      `SELECT uid, date, category, title, source_name, url, published_at, what_happened, why_relevant,
               suggested_action, status, routed_path, created_at
        FROM digest_items WHERE date = ? ORDER BY created_at ASC`
     )
@@ -468,6 +480,7 @@ export function getDigestItemsByDate(date: string): DigestItem[] {
     title: string;
     source_name: string;
     url: string;
+    published_at: string;
     what_happened: string;
     why_relevant: string;
     suggested_action: string;
@@ -483,6 +496,7 @@ export function getDigestItemsByDate(date: string): DigestItem[] {
     title: r.title,
     sourceName: r.source_name,
     url: r.url,
+    publishedAt: r.published_at || "",
     whatHappened: r.what_happened,
     whyRelevant: r.why_relevant,
     suggestedAction: r.suggested_action,
@@ -511,11 +525,12 @@ export function replaceUnreadDigestForDate(
 
   const insertStmt = db.prepare(
     `INSERT INTO digest_items
-      (uid, date, category, title, source_name, url, what_happened, why_relevant, suggested_action, status, routed_path, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'unread', NULL, ?)
+      (uid, date, category, title, source_name, url, published_at, what_happened, why_relevant, suggested_action, status, routed_path, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unread', NULL, ?)
      ON CONFLICT(uid) DO UPDATE SET
        category = excluded.category,
        title = excluded.title,
+       published_at = excluded.published_at,
        what_happened = excluded.what_happened,
        why_relevant = excluded.why_relevant,
        suggested_action = excluded.suggested_action`
@@ -536,6 +551,7 @@ export function replaceUnreadDigestForDate(
       item.title,
       item.sourceName,
       item.url,
+      item.publishedAt || "",
       item.whatHappened,
       item.whyRelevant,
       item.suggestedAction,
@@ -573,7 +589,7 @@ export function getDigestRunMeta(date: string): DigestRunMeta | null {
     | {
         date: string;
         generated_at: string;
-        mode: "llm" | "codex_cli" | "rule_fallback";
+        mode: string;
         fetched_candidates: number;
         selected_count: number;
         markdown_path: string;
@@ -581,15 +597,38 @@ export function getDigestRunMeta(date: string): DigestRunMeta | null {
       }
     | undefined;
   if (!row) return null;
+  const normMode: DigestRunMeta["mode"] =
+    row.mode === "agy"
+      ? "agy"
+      : row.mode === "deepseek" || row.mode === "llm"
+        ? "deepseek"
+        : row.mode === "codex" || row.mode === "codex_cli"
+          ? "codex"
+          : "rule_fallback";
   return {
     date: row.date,
     generatedAt: row.generated_at,
-    mode: row.mode,
+    mode: normMode,
     fetchedCandidates: row.fetched_candidates,
     selectedCount: row.selected_count,
     markdownPath: row.markdown_path,
     notes: row.notes,
   };
+}
+
+export function getAppSetting(key: string, defaultVal = ""): string {
+  const row = db
+    .prepare("SELECT value FROM app_settings WHERE key = ?")
+    .get(key) as { value: string } | undefined;
+  return row ? row.value : defaultVal;
+}
+
+export function setAppSetting(key: string, value: string): void {
+  db.prepare(
+    `INSERT INTO app_settings (key, value, updated_at)
+     VALUES (?, ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+  ).run(key, value, new Date().toISOString());
 }
 
 export function updateDigestItemStatus(

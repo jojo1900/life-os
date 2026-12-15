@@ -1,5 +1,6 @@
 import type {
   DigestPayload,
+  DigestProvider,
   InvestingPayload,
   MealPreset,
   ReviewPayload,
@@ -149,8 +150,21 @@ export const api = {
     return res.json() as Promise<DigestPayload>;
   },
 
-  generateDigest(date?: string) {
-    return jsonPost<DigestPayload>("/api/digest/generate", { date });
+  setDigestProvider(provider: DigestProvider, date?: string) {
+    return jsonPost<DigestPayload>("/api/digest/provider", { provider, date });
+  },
+
+  saveDeepSeekConfig(payload: {
+    apiKey?: string;
+    baseUrl?: string;
+    model?: string;
+    date?: string;
+  }) {
+    return jsonPost<DigestPayload>("/api/digest/deepseek-config", payload);
+  },
+
+  generateDigest(date?: string, provider?: DigestProvider) {
+    return jsonPost<DigestPayload>("/api/digest/generate", { date, provider });
   },
 
   actOnDigest(
