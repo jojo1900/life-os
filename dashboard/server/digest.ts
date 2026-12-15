@@ -1,9 +1,12 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { spawn } from "node:child_process";
 import { DASHBOARD_ROOT, DAILY_LIFE_DIR, REPO_ROOT } from "./paths.js";
 import { getNowTimeStr, getTodayDateStr, parseDailyLog } from "./markdown.js";
 import {
+  db,
   getActiveFocusSession,
   getDigestItemsByDate,
   getDigestRunMeta,
@@ -55,6 +58,27 @@ interface RawCandidate {
   url: string;
   summary: string;
   weight: number;
+}
+
+interface SynthesizedItem {
+  uid: string;
+  category: string;
+  title: string;
+  whatHappened: string;
+  whyRelevant: string;
+  suggestedAction: string;
+}
+
+function findCodexBinary(): string | null {
+  const candidates = [
+    path.join(os.homedir(), ".local", "bin", "codex"),
+    "/opt/homebrew/bin/codex",
+    "/usr/local/bin/codex",
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
 }
 
 function loadEnvVars(): Record<string, string> {
@@ -168,45 +192,75 @@ function makeUid(key: string): string {
   return crypto.createHash("sha1").update(key).digest("hex").slice(0, 16);
 }
 
-function stripHtml(html: string): string {
-  return html
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&#39;/gi, "'")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&hellip;/gi, "...")
+    .replace(/&amp;/gi, "&");
 }
 
-function extractXmlTag(block: string, tag: string): string {
-  const re = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i");
+/**
+ * Properly clean XML/Atom/RSS text:
+ * 1. Unwrap CDATA
+ * 2. Decode XML entities FIRST (so `&lt;p&gt;` becomes `<p>`)
+ * 3. Strip all `<script>`, `<style>`, and `<...>` HTML tags (including trailing partial tags)
+ * 4. Decode any second-layer HTML entities and normalize whitespace
+ */
+export function cleanXmlText(raw: string, titleToDedupe?: string): string {
+  let s = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
+  s = decodeHtmlEntities(s);
+  s = s.replace(/<script[\s\S]*?<\/script>/gi, " ");
+  s = s.replace(/<style[\s\S]*?<\/style>/gi, " ");
+  s = s.replace(/<[^>]+>/g, " ");
+  // Remove any dangling partial tag at end
+  s = s.replace(/<[^>]*$/g, " ");
+  s = decodeHtmlEntities(s);
+  s = s.replace(/<[^>]+>/g, " ");
+  s = s.replace(/\s+/g, " ").trim();
+
+  if (titleToDedupe && s.toLowerCase().startsWith(titleToDedupe.toLowerCase())) {
+    s = s.slice(titleToDedupe.length).replace(/^[\s:：\-—|]+/, "").trim();
+  }
+  return s;
+}
+
+function extractXmlTag(block: string, tag: string, titleToDedupe?: string): string {
+  const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, "i");
   const m = block.match(re);
-  return m ? stripHtml(m[1]) : "";
+  return m ? cleanXmlText(m[1], titleToDedupe) : "";
 }
 
 async function fetchRssCandidates(src: RssSourceCfg): Promise<RawCandidate[]> {
   if (!src.enabled || !src.url) return [];
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
+    const timer = setTimeout(() => controller.abort(), 6000);
     const res = await fetch(src.url, {
       signal: controller.signal,
-      headers: { "User-Agent": "life-os-cockpit/0.1" },
+      headers: { "User-Agent": "life-os-cockpit/0.2" },
     });
     clearTimeout(timer);
     if (!res.ok) return [];
     const xml = await res.text();
 
     const items: RawCandidate[] = [];
-    // RSS <item>
+    // RSS 2.0 <item> (cap 4 per source so no single blog dominates)
     const rssBlocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? [];
-    for (const blk of rssBlocks.slice(0, 6)) {
+    for (const blk of rssBlocks.slice(0, 4)) {
       const title = extractXmlTag(blk, "title");
       const link = extractXmlTag(blk, "link") || extractXmlTag(blk, "guid");
-      const desc = extractXmlTag(blk, "description") || extractXmlTag(blk, "content:encoded");
+      const desc =
+        extractXmlTag(blk, "content:encoded", title) ||
+        extractXmlTag(blk, "description", title);
       if (!title) continue;
       items.push({
         uid: makeUid(link || `${src.id}:${title}`),
@@ -214,7 +268,7 @@ async function fetchRssCandidates(src: RssSourceCfg): Promise<RawCandidate[]> {
         title,
         sourceName: src.name,
         url: link,
-        summary: desc.slice(0, 320),
+        summary: desc.slice(0, 520),
         weight: src.weight,
       });
     }
@@ -222,11 +276,13 @@ async function fetchRssCandidates(src: RssSourceCfg): Promise<RawCandidate[]> {
     // Atom <entry>
     if (items.length === 0) {
       const atomBlocks = xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) ?? [];
-      for (const blk of atomBlocks.slice(0, 6)) {
+      for (const blk of atomBlocks.slice(0, 4)) {
         const title = extractXmlTag(blk, "title");
         const hrefMatch = blk.match(/<link[^>]*href=["']([^"']+)["']/i);
-        const link = hrefMatch ? hrefMatch[1] : extractXmlTag(blk, "id");
-        const summary = extractXmlTag(blk, "summary") || extractXmlTag(blk, "content");
+        const link = hrefMatch ? decodeHtmlEntities(hrefMatch[1]) : extractXmlTag(blk, "id");
+        const content = extractXmlTag(blk, "content", title);
+        const summary = extractXmlTag(blk, "summary", title);
+        const bestText = content.length > summary.length ? content : summary;
         if (!title) continue;
         items.push({
           uid: makeUid(link || `${src.id}:${title}`),
@@ -234,7 +290,7 @@ async function fetchRssCandidates(src: RssSourceCfg): Promise<RawCandidate[]> {
           title,
           sourceName: src.name,
           url: link,
-          summary: summary.slice(0, 320),
+          summary: bestText.slice(0, 520),
           weight: src.weight,
         });
       }
@@ -244,6 +300,28 @@ async function fetchRssCandidates(src: RssSourceCfg): Promise<RawCandidate[]> {
   } catch {
     return [];
   }
+}
+
+function formatMarkdownSectionForSummary(lines: string[]): string {
+  const out: string[] = [];
+  for (const raw of lines) {
+    const t = raw.trim();
+    if (!t || /^\|[\s:-]+\|/.test(t)) continue;
+    if (t.startsWith("|") && t.endsWith("|")) {
+      const cells = t
+        .slice(1, -1)
+        .split("|")
+        .map((c) => c.replace(/\*\*/g, "").replace(/`/g, "").trim())
+        .filter(Boolean);
+      // Skip table header rows
+      if (cells[0] === "品种" || cells[0] === "级别" || cells[0] === "序号") continue;
+      out.push(cells.join(" · "));
+    } else {
+      out.push(t.replace(/^[-*>]\s*/, "").replace(/\*\*/g, "").replace(/`/g, ""));
+    }
+    if (out.join("；").length > 500) break;
+  }
+  return out.join("；").slice(0, 520);
 }
 
 function collectLocalCandidates(src: LocalSourceCfg): RawCandidate[] {
@@ -269,120 +347,152 @@ function collectLocalCandidates(src: LocalSourceCfg): RawCandidate[] {
   mdFiles.sort((a, b) => b.mtime - a.mtime);
 
   const candidates: RawCandidate[] = [];
-  for (const file of mdFiles.slice(0, 3)) {
+  for (const file of mdFiles.slice(0, 2)) {
     const raw = fs.readFileSync(file.abs, "utf-8");
     const lines = raw.split(/\r?\n/);
     const docTitle =
       lines.find((l) => l.trim().startsWith("# "))?.replace(/^#\s*/, "").trim() ||
       path.basename(file.rel, ".md");
 
-    // Split by ## headings so large overnight catalyst docs yield high-signal slices
     let secHeading = "";
     let secLines: string[] = [];
-    const sections: { heading: string; text: string }[] = [];
+    const sections: { heading: string; lines: string[] }[] = [];
 
     for (const l of lines) {
       if (l.trim().startsWith("## ")) {
         if (secHeading && secLines.length > 0) {
-          sections.push({ heading: secHeading, text: secLines.join(" ").trim() });
+          sections.push({ heading: secHeading, lines: secLines });
         }
         secHeading = l.trim().replace(/^##\s*/, "");
         secLines = [];
       } else if (secHeading) {
-        const clean = l.replace(/\|/g, " ").replace(/\*\*/g, "").trim();
-        if (clean && !clean.startsWith(":---")) secLines.push(clean);
+        secLines.push(l);
       }
     }
     if (secHeading && secLines.length > 0) {
-      sections.push({ heading: secHeading, text: secLines.join(" ").trim() });
+      sections.push({ heading: secHeading, lines: secLines });
     }
 
     if (sections.length > 0) {
-      for (const sec of sections.slice(0, 3)) {
+      for (const sec of sections.slice(0, 2)) {
+        const summary = formatMarkdownSectionForSummary(sec.lines);
+        if (!summary) continue;
         candidates.push({
           uid: makeUid(`${file.rel}#${sec.heading}`),
           category: src.category,
-          title: `${docTitle.slice(0, 22)} · ${sec.heading}`,
+          title: `${docTitle.slice(0, 18)} · ${sec.heading}`,
           sourceName: src.name,
           url: file.rel,
-          summary: sec.text.slice(0, 340),
+          summary,
           weight: 9,
         });
       }
     } else {
-      const body = lines
-        .filter((l) => l.trim() && !l.trim().startsWith("#"))
-        .join(" ")
-        .replace(/\*\*/g, "")
-        .slice(0, 340);
-      candidates.push({
-        uid: makeUid(file.rel),
-        category: src.category,
-        title: docTitle,
-        sourceName: src.name,
-        url: file.rel,
-        summary: body,
-        weight: 8,
-      });
+      const summary = formatMarkdownSectionForSummary(
+        lines.filter((l) => !l.trim().startsWith("#"))
+      );
+      if (summary) {
+        candidates.push({
+          uid: makeUid(file.rel),
+          category: src.category,
+          title: docTitle,
+          sourceName: src.name,
+          url: file.rel,
+          summary,
+          weight: 8,
+        });
+      }
     }
   }
 
   return candidates;
 }
 
-async function synthesizeWithLlm(
+function buildSynthesisPrompt(
   candidates: RawCandidate[],
   maxItems: number,
-  focusTopics: string[],
-  env: Record<string, string>
-): Promise<
-  | {
-      uid: string;
-      category: string;
-      title: string;
-      whatHappened: string;
-      whyRelevant: string;
-      suggestedAction: string;
-    }[]
-  | null
-> {
-  if (!env.LLM_API_KEY || candidates.length === 0) return null;
+  focusTopics: string[]
+): string {
+  return `你是个人操作系统 life-os 的高信噪比情报分析师。请从下方候选信息池中，严格筛选并深度提炼出最具价值的最多 ${maxItems} 条情报。
 
-  const baseUrl = env.LLM_BASE_URL.replace(/\/+$/, "");
-  const prompt = `你是 life-os 的个人信号去噪代理。请从以下候选信息中挑选高信噪比、最具行动价值的最多 ${maxItems} 条情报。
-用户的核心关注方向：
+【用户核心关注领域】
 ${focusTopics.map((t, i) => `${i + 1}. ${t}`).join("\n")}
 
-严格输出 JSON 对象，格式为：
+【严格筛选与总结纪律】
+1. 宁缺毋滥与去水文：直接剔除与上述三大方向无关的琐碎日常水文（例如某开源小工具的圣诞日历琐碎小更新、社交登录插件、纯公关套话等）。
+2. 跨领域均衡：如果候选池同时包含「AI & Agent」、「投资与催化」、「工程与思考」，必须均衡覆盖，禁止单一博客霸榜。
+3. 全部输出地道简体中文（保留关键技术或模型专有名词如 GPT-6.3 Astra、MCP、DeepSeek 等）：
+   - title：翻译或重写为一眼看懂重点的精炼中文标题（不超过 32 字）。
+   - whatHappened：具体陈述发生了什么核心事实、关键技术机制或关键行情/公告数据（45~100 字，严禁复读标题，严禁包含任何 HTML 标签）。
+   - whyRelevant：针对该条具体内容，一针见血指出它与用户的哪个项目/交易风控/工程能力有什么真实关联（严禁写“涉及前沿范式可反哺提效”这类万金油套话！每条必须不同且具体）。
+   - suggestedAction：给出具体可执行的下一步建议（例如：“早盘竞价重点核查相关异动股封单与排雷”、“值得转入学习 Inbox，抽 20 分钟微单元实测其工作流设计”、“了解结论即可，可直接点已读忽略”）。
+
+请仅输出合法的 JSON 对象（不要包含 Markdown 代码块围栏 \`\`\`json），格式如下：
 {
   "items": [
     {
-      "uid": "原候选 uid",
-      "category": "分类标签",
+      "uid": "必须精确匹配原候选的 uid",
+      "category": "AI & Agent | 投资与催化 | 工程与思考",
       "title": "精炼中文标题",
-      "whatHappened": "一句话客观事实（发生了什么）",
-      "whyRelevant": "一句话关联（为什么与我的投资/Agent开发/效率体系相关）",
-      "suggestedAction": "明确建议（仅读即可 / 建议转入投资收集箱核查 / 建议转入学习Inbox实操）"
+      "whatHappened": "...",
+      "whyRelevant": "...",
+      "suggestedAction": "..."
     }
   ]
 }
 
-候选池：
+【候选信息池】
 ${JSON.stringify(
   candidates.map((c) => ({
     uid: c.uid,
     category: c.category,
-    title: c.title,
     source: c.sourceName,
+    title: c.title,
     summary: c.summary,
   })),
   null,
   2
 )}`;
+}
+
+function parseSynthesizedJson(rawText: string, maxItems: number): SynthesizedItem[] | null {
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+
+  // Extract outermost {...}
+  const firstBrace = cleaned.indexOf("{");
+  const lastBrace = cleaned.lastIndexOf("}");
+  if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) return null;
+
+  try {
+    const parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1)) as {
+      items?: SynthesizedItem[];
+    };
+    if (!Array.isArray(parsed.items) || parsed.items.length === 0) return null;
+    return parsed.items
+      .filter((it) => it && it.uid && it.title && it.whatHappened)
+      .slice(0, maxItems);
+  } catch {
+    return null;
+  }
+}
+
+async function synthesizeWithHttpLlm(
+  candidates: RawCandidate[],
+  maxItems: number,
+  focusTopics: string[],
+  env: Record<string, string>
+): Promise<SynthesizedItem[] | null> {
+  if (!env.LLM_API_KEY || candidates.length === 0) return null;
+  const baseUrl = env.LLM_BASE_URL.replace(/\/+$/, "");
+  const prompt = buildSynthesisPrompt(candidates, maxItems, focusTopics);
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 25000);
+    const timer = setTimeout(() => controller.abort(), 35000);
     const res = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       signal: controller.signal,
@@ -403,53 +513,115 @@ ${JSON.stringify(
       choices?: { message?: { content?: string } }[];
     };
     const content = json.choices?.[0]?.message?.content;
-    if (!content) return null;
-    const parsed = JSON.parse(content) as {
-      items?: {
-        uid: string;
-        category: string;
-        title: string;
-        whatHappened: string;
-        whyRelevant: string;
-        suggestedAction: string;
-      }[];
-    };
-    if (!Array.isArray(parsed.items) || parsed.items.length === 0) return null;
-    return parsed.items.slice(0, maxItems);
+    return content ? parseSynthesizedJson(content, maxItems) : null;
   } catch {
     return null;
   }
 }
 
-function buildRuleFallbackItems(
+async function synthesizeWithCodexCli(
+  candidates: RawCandidate[],
+  maxItems: number,
+  focusTopics: string[]
+): Promise<SynthesizedItem[] | null> {
+  const codexBin = findCodexBinary();
+  if (!codexBin || candidates.length === 0) return null;
+
+  const prompt = buildSynthesisPrompt(candidates, maxItems, focusTopics);
+  const outFile = path.join(os.tmpdir(), `lifeos-digest-${Date.now()}.json`);
+
+  return new Promise((resolve) => {
+    const child = spawn(
+      codexBin,
+      [
+        "exec",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--output-last-message",
+        outFile,
+        "-",
+      ],
+      {
+        cwd: os.tmpdir(),
+        stdio: ["pipe", "pipe", "pipe"],
+      }
+    );
+
+    let stdout = "";
+    const timer = setTimeout(() => {
+      child.kill("SIGTERM");
+      resolve(null);
+    }, 75000);
+
+    child.stdout.on("data", (chunk: Buffer) => {
+      stdout += chunk.toString("utf-8");
+    });
+
+    child.on("error", () => {
+      clearTimeout(timer);
+      resolve(null);
+    });
+
+    child.on("close", () => {
+      clearTimeout(timer);
+      let raw = "";
+      if (fs.existsSync(outFile)) {
+        raw = fs.readFileSync(outFile, "utf-8");
+        fs.unlinkSync(outFile);
+      } else {
+        raw = stdout;
+      }
+      resolve(parseSynthesizedJson(raw, maxItems));
+    });
+
+    child.stdin.write(prompt);
+    child.stdin.end();
+  });
+}
+
+/**
+ * Balanced round-robin fallback across categories when offline and no LLM/CLI is reachable.
+ */
+function buildBalancedRuleFallback(
   candidates: RawCandidate[],
   maxItems: number
-): {
-  uid: string;
-  category: string;
-  title: string;
-  whatHappened: string;
-  whyRelevant: string;
-  suggestedAction: string;
-}[] {
-  const sorted = [...candidates].sort((a, b) => b.weight - a.weight);
-  return sorted.slice(0, maxItems).map((c) => {
-    const isInv = c.category.includes("投资") || c.url.startsWith("investing/");
-    const isAi = c.category.includes("AI") || /agent|llm|mcp|claude|gpt/i.test(c.title + c.summary);
+): SynthesizedItem[] {
+  const buckets = new Map<string, RawCandidate[]>();
+  for (const c of candidates) {
+    const arr = buckets.get(c.category) ?? [];
+    arr.push(c);
+    buckets.set(c.category, arr);
+  }
 
+  const picked: RawCandidate[] = [];
+  const keys = Array.from(buckets.keys());
+  let idx = 0;
+  while (picked.length < maxItems && keys.length > 0) {
+    let addedAny = false;
+    for (const k of keys) {
+      const list = buckets.get(k)!;
+      if (idx < list.length && picked.length < maxItems) {
+        picked.push(list[idx]);
+        addedAny = true;
+      }
+    }
+    if (!addedAny) break;
+    idx += 1;
+  }
+
+  return picked.map((c) => {
+    const cleanFact = (c.summary || c.title).slice(0, 180);
     return {
       uid: c.uid,
       category: c.category,
       title: c.title,
-      whatHappened: c.summary ? c.summary.slice(0, 160) : c.title,
-      whyRelevant: isInv
-        ? "直接关联盘前风控排雷、外围映射与主线题材持续性判断。"
-        : isAi
-          ? "涉及 Agent 工程架构与前沿自动化范式，可反哺工作流提效。"
-          : "高热度技术/系统思考信号，有助于拓宽工程认知边界。",
-      suggestedAction: isInv
-        ? "盘前核对持仓与备选股池，高价值线索可一键转入「投资收集箱」。"
-        : "若值得动手复现，一键转入「学习 Inbox」留待碎片微单元消化；否则阅后即焚。",
+      whatHappened: cleanFact,
+      whyRelevant: `来自「${c.sourceName}」的最新原始信号（当前处于离线兜底模式，建议连接 LLM 获取深度关联解读）。`,
+      suggestedAction:
+        c.category.includes("投资")
+          ? "对照当日盘前预案核查，必要时转入投资收集箱。"
+          : "快速扫读摘要，高价值线索转入学习 Inbox，其余直接忽略。",
     };
   });
 }
@@ -457,18 +629,23 @@ function buildRuleFallbackItems(
 function writeDigestMarkdown(
   date: string,
   items: Omit<DigestItem, "status" | "routedPath" | "createdAt">[],
-  mode: "llm" | "rule_fallback"
+  mode: DigestRunMeta["mode"]
 ): string {
   fs.mkdirSync(DIGEST_MD_DIR, { recursive: true });
   const relPath = path.join("daily-life", "digest", `${date}.md`);
   const absPath = path.join(REPO_ROOT, relPath);
 
+  const modeLabel =
+    mode === "llm"
+      ? "OpenAI-Compatible LLM 深度去噪"
+      : mode === "codex_cli"
+        ? "Codex 大模型深度去噪"
+        : "离线均衡规则回退";
+
   const lines: string[] = [
     `# ${date} 信号简报（Signal Digest）`,
     "",
-    `> 生成时间：${date} ${getNowTimeStr()} ｜ 模式：${
-      mode === "llm" ? "LLM 深度去噪" : "本地高信噪比规则引擎"
-    } ｜ 条目上限：${items.length} 条`,
+    `> 生成时间：${date} ${getNowTimeStr()} ｜ 模式：${modeLabel} ｜ 精选条目：${items.length} 条`,
     "",
   ];
 
@@ -508,6 +685,7 @@ export async function generateDailyDigest(targetDate?: string): Promise<DigestPa
   const localLists = cfg.localSources.map((s) => collectLocalCandidates(s));
   const rssLists = await Promise.all(cfg.rssSources.map((s) => fetchRssCandidates(s)));
 
+  // Interleave sources so candidate pool is well-balanced across categories
   const allRaw = [...localLists.flat(), ...rssLists.flat()];
   const dedupMap = new Map<string, RawCandidate>();
   for (const c of allRaw) {
@@ -516,15 +694,19 @@ export async function generateDailyDigest(targetDate?: string): Promise<DigestPa
   }
   const candidates = Array.from(dedupMap.values());
 
-  // 2. LLM denoise or graceful rule fallback
-  const llmSelected = await synthesizeWithLlm(
-    candidates,
-    cfg.maxItems,
-    cfg.focusTopics,
-    env
-  );
-  const mode: "llm" | "rule_fallback" = llmSelected ? "llm" : "rule_fallback";
-  const picked = llmSelected ?? buildRuleFallbackItems(candidates, cfg.maxItems);
+  // 2. Three-tier synthesis: .env HTTP LLM -> Local Codex CLI LLM -> Balanced Rule Fallback
+  let mode: DigestRunMeta["mode"] = "rule_fallback";
+  let picked = await synthesizeWithHttpLlm(candidates, cfg.maxItems, cfg.focusTopics, env);
+  if (picked) {
+    mode = "llm";
+  } else {
+    picked = await synthesizeWithCodexCli(candidates, cfg.maxItems, cfg.focusTopics);
+    if (picked) {
+      mode = "codex_cli";
+    } else {
+      picked = buildBalancedRuleFallback(candidates, cfg.maxItems);
+    }
+  }
 
   const byUid = new Map(candidates.map((c) => [c.uid, c]));
   const finalItems: Omit<DigestItem, "status" | "routedPath" | "createdAt">[] = picked.map(
@@ -534,12 +716,12 @@ export async function generateDailyDigest(targetDate?: string): Promise<DigestPa
         uid: p.uid,
         date,
         category: p.category || orig?.category || "综合信号",
-        title: p.title,
+        title: cleanXmlText(p.title),
         sourceName: orig?.sourceName || "Signal Source",
         url: orig?.url || "",
-        whatHappened: p.whatHappened,
-        whyRelevant: p.whyRelevant,
-        suggestedAction: p.suggestedAction,
+        whatHappened: cleanXmlText(p.whatHappened),
+        whyRelevant: cleanXmlText(p.whyRelevant),
+        suggestedAction: cleanXmlText(p.suggestedAction),
       };
     }
   );
@@ -549,10 +731,10 @@ export async function generateDailyDigest(targetDate?: string): Promise<DigestPa
   const localCount = localLists.flat().length;
   const notes =
     mode === "llm"
-      ? `LLM (${env.LLM_MODEL}) 已从 ${candidates.length} 条候选（本地 ${localCount} + RSS ${rssCount}）提炼 ${finalItems.length} 条`
-      : env.LLM_API_KEY
-        ? `LLM 接口暂不可达，已自动降级为规则引擎（本地 ${localCount} + RSS ${rssCount}）`
-        : `未配置 LLM_API_KEY，使用本地规则引擎提炼（本地 ${localCount} + RSS ${rssCount}）`;
+      ? `LLM (${env.LLM_MODEL}) 已从 ${candidates.length} 条候选（本地 ${localCount} + RSS ${rssCount}）深度去噪精选 ${finalItems.length} 条`
+      : mode === "codex_cli"
+        ? `Codex 大模型已从 ${candidates.length} 条候选（本地 ${localCount} + RSS ${rssCount}）深度去噪翻译并精选 ${finalItems.length} 条`
+        : `离线回退模式：已从 ${candidates.length} 条候选（本地 ${localCount} + RSS ${rssCount}）均衡抽取 ${finalItems.length} 条`;
 
   const runMeta: DigestRunMeta = {
     date,
@@ -612,7 +794,6 @@ export function actOnDigestItem(
     return updateDigestItemStatus(uid, "unread", null);
   }
 
-  // Locate item
   const dates = listDigestDates();
   let target: DigestItem | undefined;
   for (const d of dates) {
@@ -632,7 +813,6 @@ export function actOnDigestItem(
     return updateDigestItemStatus(uid, "routed_investing", collectorRel);
   }
 
-  // route_learning -> learning/inbox/YYYY-MM-DD-<uid>.md
   const inboxDir = path.join(REPO_ROOT, "learning", "inbox");
   fs.mkdirSync(inboxDir, { recursive: true });
   const fileName = `${target.date}-digest-${target.uid.slice(0, 6)}.md`;
@@ -660,6 +840,7 @@ export function actOnDigestItem(
 export function buildDigestPayload(date?: string): DigestPayload {
   const cfg = parseDigestConfig();
   const env = loadEnvVars();
+  const codexBin = findCodexBinary();
   const today = getTodayDateStr();
   const allDates = listDigestDates();
   const activeDate = date || allDates[0] || today;
@@ -684,12 +865,15 @@ export function buildDigestPayload(date?: string): DigestPayload {
     })),
   ];
 
+  // Unused import guard for db if needed later
+  void db;
+
   return {
     date: activeDate,
     availableDigestDates: allDates.includes(today) ? allDates : [today, ...allDates],
     maxItems: cfg.maxItems,
-    llmConfigured: Boolean(env.LLM_API_KEY),
-    llmModel: env.LLM_MODEL,
+    llmConfigured: Boolean(env.LLM_API_KEY || codexBin),
+    llmModel: env.LLM_API_KEY ? env.LLM_MODEL : codexBin ? "Codex CLI" : "离线规则",
     isFocusProtected: focus.protected,
     focusProtectReason: focus.reason,
     lastRun: getDigestRunMeta(activeDate),

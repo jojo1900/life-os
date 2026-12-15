@@ -573,7 +573,7 @@ export function getDigestRunMeta(date: string): DigestRunMeta | null {
     | {
         date: string;
         generated_at: string;
-        mode: "llm" | "rule_fallback";
+        mode: "llm" | "codex_cli" | "rule_fallback";
         fetched_candidates: number;
         selected_count: number;
         markdown_path: string;

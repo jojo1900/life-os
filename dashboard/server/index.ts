@@ -98,9 +98,13 @@ for (const d of listAvailableDates().slice(0, 60)) {
   syncIndexForDate(d);
 }
 
-// Watch daily-life/daily and investing/复盘 for external edits (Agent Skills, IDE, Python scripts)
+// Watch daily-life/daily, daily-life/digest and investing/复盘 for external edits (Agent Skills, IDE, CLI, Python scripts)
 const watcher = chokidar.watch(
-  [DAILY_LOGS_DIR, path.join(REPO_ROOT, "investing", "复盘")],
+  [
+    DAILY_LOGS_DIR,
+    path.join(REPO_ROOT, "daily-life", "digest"),
+    path.join(REPO_ROOT, "investing", "复盘"),
+  ],
   {
     ignoreInitial: true,
     awaitWriteFinish: { stabilityThreshold: 200, pollInterval: 50 },

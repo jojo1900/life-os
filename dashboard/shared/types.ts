@@ -398,7 +398,7 @@ export interface DigestSourceSummary {
 export interface DigestRunMeta {
   date: string;
   generatedAt: string;
-  mode: "llm" | "rule_fallback";
+  mode: "llm" | "codex_cli" | "rule_fallback";
   fetchedCandidates: number;
   selectedCount: number;
   markdownPath: string;

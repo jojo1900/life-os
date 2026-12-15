@@ -132,7 +132,7 @@ export function DigestView({ refreshTick }: Props) {
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-zinc-200/80 px-2.5 py-0.5 text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
               <Cpu className="h-3 w-3" />
-              {data.llmConfigured ? `LLM (${data.llmModel})` : "本地规则提炼（配 .env 启用 LLM）"}
+              {data.llmConfigured ? `大模型已接入 (${data.llmModel})` : "离线规则引擎"}
             </span>
           </div>
           <p className="mt-0.5 text-xs text-zinc-500">
