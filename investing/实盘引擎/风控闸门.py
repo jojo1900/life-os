@@ -20,7 +20,16 @@ class RiskLimits:
     max_holdings: int
     daily_loss_limit_pct: float = 3.0  # 当日亏损达到总资产该比例后停止开新仓（个人参数）
     bans: List[str] = field(default_factory=list)  # 命中的全局熔断禁令
-    index_category: str = "B"
+    index_category: str = "B"  # 指数本身定性
+    final_category: Optional[str] = None  # 最终风险裁决（取严；未传则回退 index_category）
+    allow_new_open: bool = True  # 最终风险裁决是否允许开新仓
+    non_st_limit_down: Optional[int] = None  # 当日非 ST 跌停数（未知不等于零）
+    limit_down_threshold: int = 15  # 个人硬熔断阈值（可配置）
+    fuse_latched: bool = False  # 当日是否已触发持久熔断锁（盘中回落不自动解除）
+    fuse_reason: Optional[str] = None
+    risk_input_valid: bool = True  # 关键风控输入是否有效（日期/完整性/时效）
+    risk_input_reason: Optional[str] = None
+    require_limit_down_check: bool = False  # 实盘/影子扫描强制开启：缺失跌停数一律禁新开
 
 
 @dataclass
@@ -48,8 +57,25 @@ def check_buy(order: OrderDraft, acct: AccountView, lim: RiskLimits, day_low: Op
         msgs.append(f"拒单：{why}")
         return GateResult(False, order, 0, 0.0, msgs)
 
-    if lim.index_category == "D":
-        return reject("指数定性 D（破位双杀），停手")
+    if not lim.risk_input_valid:
+        return reject(f"关键风控输入无效（{lim.risk_input_reason or '缺失/错日/过期，未知不等于零'}），禁止新开")
+    if lim.require_limit_down_check and lim.non_st_limit_down is None:
+        return reject("关键风控输入缺失：未核验当日非 ST 跌停数（未知不等于零），禁止新开")
+    if lim.fuse_latched:
+        return reject(lim.fuse_reason or "当日已触发非 ST 跌停硬熔断锁（盘中回落不自动解除），禁止新开")
+    if lim.non_st_limit_down is not None:
+        if isinstance(lim.non_st_limit_down, bool) or lim.non_st_limit_down < 0:
+            return reject(f"非 ST 跌停数非法：{lim.non_st_limit_down}")
+        if lim.non_st_limit_down >= lim.limit_down_threshold:
+            return reject(
+                f"非 ST 跌停数 {lim.non_st_limit_down} ≥ 硬熔断阈值 {lim.limit_down_threshold}（个人参数），当日禁止新开"
+            )
+
+    eff_cat = lim.final_category or lim.index_category
+    if lim.index_category == "D" or eff_cat == "D":
+        return reject("最终风险裁决/指数定性 D（破位双杀或熔断），停手")
+    if not lim.allow_new_open:
+        return reject("最终风险裁决禁止开新仓")
     if lim.bans:
         return reject("命中熔断禁令：" + "、".join(lim.bans))
     if acct.equity <= 0:

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 每日收盘复盘结构化行情自动拉取脚本（对齐 `复盘/` 目录既有 JSON 契约）：
-1. 东方财富涨停池 `getTopicZTPool.json` 与炸板池 `getTopicZBPool.json` -> `复盘/涨停股池/<YYYY-MM-DD>/`
+1. 东方财富涨停池 `getTopicZTPool.json`、炸板池 `getTopicZBPool.json` 与跌停池 `getTopicDTPool.json` -> `复盘/涨停股池/<YYYY-MM-DD>/`
 2. 新浪沪深 A 股涨幅 > 5% 四价快照 `行情原始数据.json` -> `复盘/涨幅筛选/<YYYY-MM-DD>/`
 """
 
 import argparse
+import datetime as dt
 import json
 import time
 import urllib.parse
@@ -34,19 +35,40 @@ def pull_eastmoney_pools(repo_root: Path, date_hyphen: str) -> None:
     out_dir = repo_root / "复盘" / "涨停股池" / date_hyphen
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    for endpoint, fname in [("getTopicZTPool", "getTopicZTPool.json"), ("getTopicZBPool", "getTopicZBPool.json")]:
+    for endpoint, fname, sort_by in [
+        ("getTopicZTPool", "getTopicZTPool.json", "fbt:asc"),
+        ("getTopicZBPool", "getTopicZBPool.json", "fbt:asc"),
+        ("getTopicDTPool", "getTopicDTPool.json", "fund:desc"),
+    ]:
         params = urllib.parse.urlencode(
             {
                 "ut": "7eea3edcaed734bea9cbfc24409ed989",
                 "dpt": "wz.ztzt",
                 "Pageindex": 0,
                 "pagesize": 300,
-                "sort": "fbt:asc",
+                "sort": sort_by,
                 "date": qdate,
             }
         )
         url = f"https://push2ex.eastmoney.com/{endpoint}?{params}"
-        data = fetch_json(url)
+        try:
+            data = fetch_json(url)
+            if endpoint == "getTopicDTPool":
+                info = data.get("data") if isinstance(data, dict) else None
+                if (not isinstance(info, dict) or data.get("rc") not in (None, 0)
+                        or str(info.get("qdate")) != qdate or not isinstance(info.get("pool"), list)
+                        or str(info.get("tc")) != str(len(info["pool"]))):
+                    raise ValueError("跌停池日期或完整性校验失败")
+                now = dt.datetime.now()
+                if date_hyphen > now.date().isoformat():
+                    raise ValueError("交易日尚未到达")
+                # 历史及收盘后补采只能作为收盘数据，不允许回填到较早的盘中节点。
+                data["snapshot_time"] = min(now.strftime("%H%M"), "1500") if date_hyphen == now.date().isoformat() else "1500"
+        except (OSError, ValueError) as exc:
+            if endpoint != "getTopicDTPool":
+                raise
+            print(f"[警告] 跌停池不可用，保留已有文件，继续其他复盘采集。{exc}")
+            continue
         pool = (data.get("data") or {}).get("pool") or []
         target = out_dir / fname
         target.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -8,11 +8,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 # 指数系数 K（个人参数）
 INDEX_COEFFICIENT: Dict[str, float] = {"A": 1.5, "B": 1.0, "C": 0.5, "D": 0.0}
 POSITION_CEILING_PCT = 80.0
+DEFAULT_LIMIT_DOWN_FUSE = 15  # 个人硬熔断参数：非 ST 跌停数 ≥ 15 强制 D / 0% / 当日禁新开
+DEFAULT_BAND_GAP_RATIO = 0.25  # 相邻不同关键位间距收窄系数（每侧最多占间距 25%，保留中部 50%）
 
 # 基础分 S → 基础仓位 P0（%），按下限匹配
 BASE_POSITION_TABLE = [(5.0, 50.0), (4.0, 30.0), (3.0, 20.0), (2.0, 10.0)]
@@ -33,6 +35,82 @@ class KeyLines:
 
 
 @dataclass
+class KeyLineBand:
+    """去重并按相邻间距收窄后的单条关键位判定带。"""
+
+    names: List[str]
+    level: float
+    left_band_pts: float
+    right_band_pts: float
+
+    @property
+    def label(self) -> str:
+        return "/".join(self.names)
+
+    @property
+    def low(self) -> float:
+        return self.level - self.left_band_pts
+
+    @property
+    def high(self) -> float:
+        return self.level + self.right_band_pts
+
+    def contains(self, price: float) -> bool:
+        if price < self.level:
+            return (self.level - price) <= self.left_band_pts + 1e-9
+        return (price - self.level) <= self.right_band_pts + 1e-9
+
+    def active_band_pts(self, price: float) -> float:
+        return self.left_band_pts if price < self.level else self.right_band_pts
+
+
+def compute_key_line_bands(
+    lines: KeyLines,
+    near_pct: float = 0.30,
+    band_gap_ratio: float = DEFAULT_BAND_GAP_RATIO,
+) -> List[KeyLineBand]:
+    """按固定百分比为上界、相邻不同关键位间距收窄判定带，保留区间中部并去重重复值。"""
+    if near_pct < 0:
+        raise ValueError(f"near_pct 不能为负：{near_pct}")
+    if not (0.0 < band_gap_ratio < 0.5):
+        raise ValueError(f"band_gap_ratio 应在 (0, 0.5) 之间，收到 {band_gap_ratio}")
+
+    grouped: Dict[float, List[str]] = {}
+    for name, val in lines.named().items():
+        lvl = round(float(val), 6)
+        grouped.setdefault(lvl, []).append(name)
+
+    sorted_levels = sorted(grouped.keys())
+    bands: List[KeyLineBand] = []
+    for i, lvl in enumerate(sorted_levels):
+        max_band = abs(lvl) * (near_pct / 100.0)
+        left_band = min(max_band, (lvl - sorted_levels[i - 1]) * band_gap_ratio) if i > 0 else max_band
+        right_band = min(max_band, (sorted_levels[i + 1] - lvl) * band_gap_ratio) if i + 1 < len(sorted_levels) else max_band
+        bands.append(
+            KeyLineBand(
+                names=grouped[lvl],
+                level=lvl,
+                left_band_pts=round(left_band, 4),
+                right_band_pts=round(right_band, 4),
+            )
+        )
+    return bands
+
+
+def find_near_key_line(
+    price: float,
+    lines: KeyLines,
+    near_pct: float = 0.30,
+    band_gap_ratio: float = DEFAULT_BAND_GAP_RATIO,
+) -> Optional[KeyLineBand]:
+    """返回命中的收窄关键位判定带；因相邻带互不重叠，最多命中一条。"""
+    for band in compute_key_line_bands(lines, near_pct=near_pct, band_gap_ratio=band_gap_ratio):
+        if band.contains(price):
+            return band
+    return None
+
+
+@dataclass
 class IndexInputs:
     price: float  # 上证当前点位
     prev_close: float  # 上证昨收
@@ -43,7 +121,8 @@ class IndexInputs:
     theme_resonance: Optional[bool] = None  # 主流题材是否带着指数走（人工判断）
     weight_propping: bool = False  # 是否权重硬托（人工确认或自动提示）
     attack_turnover_yi: float = 12000.0  # A 类所需最低预测量能（个人参数）
-    near_pct: float = 0.30  # 距关键位多少 % 以内算“贴近”
+    near_pct: float = 0.30  # 距关键位最大百分比上界
+    band_gap_ratio: float = DEFAULT_BAND_GAP_RATIO  # 相邻关键位收窄系数
     trend_override: Optional[str] = None  # "多头势"/"空头势"，不填则按昨收与平衡线比较
 
 
@@ -53,6 +132,10 @@ class IndexVerdict:
     coefficient: float
     trend: str
     reasons: List[str] = field(default_factory=list)
+    hit_line: Optional[str] = None
+    hit_level: Optional[float] = None
+    hit_band_pts: Optional[float] = None
+    basis: str = ""
 
 
 def _pct(a: float, b: float) -> float:
@@ -68,7 +151,7 @@ def judge_trend(inp: IndexInputs) -> str:
 
 
 def classify_index(inp: IndexInputs) -> IndexVerdict:
-    """把当日指数定性为 A/B/C/D。顺序：先判破位(D)，再判关键位(C)，再判共振(A)，其余为 B。"""
+    """把当日指数本身定性为 A/B/C/D。顺序：硬风险(D) → 关键位待确认(C) → 趋势及共振判定(A/B)。"""
     trend = judge_trend(inp)
     reasons: List[str] = [f"盘势：{trend}"]
     lines = inp.lines
@@ -79,33 +162,65 @@ def classify_index(inp: IndexInputs) -> IndexVerdict:
         and inp.predicted_turnover_yi >= inp.yesterday_turnover_yi
     )
 
-    def verdict(cat: str, why: str) -> IndexVerdict:
+    def verdict(
+        cat: str,
+        why: str,
+        hit_line: Optional[str] = None,
+        hit_level: Optional[float] = None,
+        hit_band_pts: Optional[float] = None,
+    ) -> IndexVerdict:
         reasons.append(why)
-        return IndexVerdict(cat, INDEX_COEFFICIENT[cat], trend, reasons)
+        return IndexVerdict(
+            category=cat,
+            coefficient=INDEX_COEFFICIENT[cat],
+            trend=trend,
+            reasons=reasons,
+            hit_line=hit_line,
+            hit_level=hit_level,
+            hit_band_pts=hit_band_pts,
+            basis=why,
+        )
 
-    # D：放量跌破强支撑（杀盘）
+    # 1. 硬风险（指数破位 / 共振双杀）
     if lines.强支撑 is not None and inp.price < lines.强支撑 and heavy_volume:
-        return verdict("D", f"放量跌破强支撑 {lines.强支撑:.0f}（杀盘）")
-    # D：空头势下跌段 + 情绪 ≤ 1（共振双杀）
+        return verdict("D", f"放量跌破强支撑 {lines.强支撑:g}（杀盘）", hit_line="强支撑", hit_level=lines.强支撑)
     if trend == "空头势" and lines.下轨 is not None and inp.price < lines.下轨 and inp.emotion_score <= 1:
-        return verdict("D", f"空头势跌破下轨 {lines.下轨:.0f} 且情绪 {inp.emotion_score:g} 分（共振双杀）")
+        return verdict(
+            "D",
+            f"空头势跌破下轨 {lines.下轨:g} 且情绪 {inp.emotion_score:g} 分（共振双杀）",
+            hit_line="下轨",
+            hit_level=lines.下轨,
+        )
 
-    # C：贴近关键位
-    for name, level in lines.named().items():
-        if abs(_pct(inp.price, level)) <= inp.near_pct:
-            return verdict("C", f"贴近{name} {level:.0f}（距离 {_pct(inp.price, level):+.2f}%），方向待确认")
-    # C：空头势高开（下行期高开多低走，按压力盘预防）
+    # 2. 关键位待确认（按相邻关键位收窄后的非重叠判定带）
+    hit = find_near_key_line(inp.price, lines, near_pct=inp.near_pct, band_gap_ratio=inp.band_gap_ratio)
+    if hit is not None:
+        dist_pts = inp.price - hit.level
+        dist_pct = _pct(inp.price, hit.level)
+        eff_band = hit.active_band_pts(inp.price)
+        return verdict(
+            "C",
+            f"贴近{hit.label} {hit.level:g}（距离 {dist_pts:+.2f} 点 / {dist_pct:+.2f}%，收窄判定带 ±{eff_band:.2f} 点），方向待确认",
+            hit_line=hit.label,
+            hit_level=hit.level,
+            hit_band_pts=eff_band,
+        )
     if trend == "空头势" and pct >= 0.5:
         return verdict("C", f"空头势高开/冲高 {pct:+.2f}%，按压力盘预防")
 
+    # 3. 趋势及共振判定
     above_upper = lines.上轨 is not None and inp.price > lines.上轨
     volume_ok = inp.predicted_turnover_yi is not None and inp.predicted_turnover_yi >= inp.attack_turnover_yi
 
-    # A：多头势 + 站上上轨 + 量能达标 + 题材共振（且非权重托盘）
     if trend == "多头势" and above_upper and volume_ok and inp.theme_resonance:
         if inp.weight_propping:
-            return verdict("B", "满足共振条件但为权重托盘，A 降为 B")
-        return verdict("A", f"站上上轨 {lines.上轨:.0f} + 预测量能 {inp.predicted_turnover_yi:.0f} 亿 + 主流题材共振")
+            return verdict("B", "满足共振条件但为权重托盘，A 降为 B", hit_line="上轨", hit_level=lines.上轨)
+        return verdict(
+            "A",
+            f"站上上轨 {lines.上轨:g} + 预测量能 {inp.predicted_turnover_yi:.0f} 亿 + 主流题材共振",
+            hit_line="上轨",
+            hit_level=lines.上轨,
+        )
 
     if above_upper:
         missing = []
@@ -115,13 +230,108 @@ def classify_index(inp: IndexInputs) -> IndexVerdict:
             missing.append("量能未达攻击盘")
         if not inp.theme_resonance:
             missing.append("未确认题材共振")
-        return verdict("B", "站上上轨但" + "、".join(missing) + "，按多方整理")
+        return verdict("B", "站上上轨但" + "、".join(missing) + "，按多方整理", hit_line="上轨", hit_level=lines.上轨)
     if lines.下轨 is not None and inp.price < lines.下轨:
-        return verdict("B", f"运行于下轨 {lines.下轨:.0f} 之下（空方整理），未破强支撑")
+        return verdict("B", f"运行于下轨 {lines.下轨:g} 之下（空方整理），未放量破强支撑", hit_line="下轨", hit_level=lines.下轨)
     if trend == "空头势":
         tag = "指数弱 + 情绪强的结构行情，只做题材短线" if inp.emotion_score >= 2 else "空头势区间震荡，题材短线也需谨慎"
         return verdict("B", tag)
     return verdict("B", "两线之间区间震荡，轻指数")
+
+
+@dataclass
+class RiskDecision:
+    """区分「指数本身判定」与「最终风险裁决」的统一输出。"""
+
+    index_category: str
+    index_coefficient: float
+    final_category: str
+    final_coefficient: float
+    allow_new_open: bool
+    total_cap_pct: float
+    single_cap_pct: float
+    max_holdings: int
+    fuse_triggered_now: bool
+    fuse_latched: bool
+    fuse_active: bool
+    risk_input_valid: bool
+    hard_blocks: List[str] = field(default_factory=list)
+    reasons: List[str] = field(default_factory=list)
+
+
+def adjudicate_risk(
+    index_verdict: IndexVerdict,
+    base_plan: "PositionPlan",
+    non_st_limit_down: Optional[int],
+    *,
+    limit_down_status: str = "ok",
+    limit_down_reason: Optional[str] = None,
+    limit_down_threshold: int = DEFAULT_LIMIT_DOWN_FUSE,
+    fuse_latched: bool = False,
+    fuse_latch_reason: Optional[str] = None,
+    bans: Optional[List[str]] = None,
+) -> RiskDecision:
+    """最终风险裁决（取严）：硬熔断/已锁熔断/风控输入异常/个人禁令任一命中即最终 D、上限 0、当日禁新开。"""
+    hard_blocks: List[str] = []
+    reasons: List[str] = []
+    fuse_triggered_now = False
+    risk_input_valid = (
+        limit_down_status == "ok"
+        and non_st_limit_down is not None
+        and not isinstance(non_st_limit_down, bool)
+        and int(non_st_limit_down) >= 0
+    )
+
+    if index_verdict.category == "D":
+        hard_blocks.append(f"指数本身定性 D：{index_verdict.basis or '破位双杀'}")
+    if fuse_latched:
+        hard_blocks.append(fuse_latch_reason or "当日已触发跌停硬熔断锁（盘中回落不自动解除）")
+    if not risk_input_valid:
+        why = limit_down_reason or f"状态={limit_down_status}，缺少有效非 ST 跌停数（未知不等于零）"
+        hard_blocks.append(f"关键风控输入无效：{why}")
+    elif int(non_st_limit_down) >= int(limit_down_threshold):
+        fuse_triggered_now = True
+        hard_blocks.append(f"非 ST 跌停数 {int(non_st_limit_down)} ≥ 硬熔断阈值 {int(limit_down_threshold)}（个人参数）")
+    if bans:
+        hard_blocks.append("命中个人熔断禁令：" + "、".join(bans))
+
+    fuse_active = fuse_latched or fuse_triggered_now
+    if hard_blocks:
+        reasons.extend(hard_blocks)
+        return RiskDecision(
+            index_category=index_verdict.category,
+            index_coefficient=index_verdict.coefficient,
+            final_category="D",
+            final_coefficient=0.0,
+            allow_new_open=False,
+            total_cap_pct=0.0,
+            single_cap_pct=0.0,
+            max_holdings=0,
+            fuse_triggered_now=fuse_triggered_now,
+            fuse_latched=fuse_latched,
+            fuse_active=fuse_active,
+            risk_input_valid=risk_input_valid,
+            hard_blocks=hard_blocks,
+            reasons=reasons,
+        )
+
+    reasons.append(f"未触发硬熔断（非 ST 跌停数 {int(non_st_limit_down)} < {int(limit_down_threshold)}），沿用指数判定 {index_verdict.category}")
+    return RiskDecision(
+        index_category=index_verdict.category,
+        index_coefficient=index_verdict.coefficient,
+        final_category=index_verdict.category,
+        final_coefficient=index_verdict.coefficient,
+        allow_new_open=base_plan.total_cap_pct > 0,
+        total_cap_pct=base_plan.total_cap_pct,
+        single_cap_pct=base_plan.single_cap_pct,
+        max_holdings=base_plan.max_holdings,
+        fuse_triggered_now=False,
+        fuse_latched=False,
+        fuse_active=False,
+        risk_input_valid=True,
+        hard_blocks=[],
+        reasons=reasons,
+    )
 
 
 def base_position_pct(base_score: float) -> float:
