@@ -39,3 +39,9 @@
 
 - **本地小步提交**：每次独立规划、记录或整理完成后执行一次语义化本地 `commit`（前缀示例：`plan(daily):`、`log(daily):`、`review(daily):`、`triage:`、`chore(investing):`）。
 - **节点统一推送**：在晚间复盘、批量跨领域分流或重要规划完成后执行 `git push`。
+
+## 课程学习入口
+
+- 用 [`$learn-init`](.agents/skills/learn-init/SKILL.md) 导入教材或校准路径，用 [`$learn`](.agents/skills/learn/SKILL.md) 继续单个知识点。
+- 用 [`$practice`](.agents/skills/practice/SKILL.md) 独立练习、[`$exam`](.agents/skills/exam/SKILL.md) 闭卷测评、[`$review`](.agents/skills/review/SKILL.md) 复习到期内容。学习流程遵循[课程与会话约定](.agents/skills/learn/session.md)。
+- 起步课程有 [Agent 应用开发](learning/agent-development/README.md) 和 [量化交易研究](investing/研究/量化交易/README.md)。在仓库根目录运行 `python3 .agents/skills/learn/scripts/due.py --all` 查看全部已归档能力的复习日期。

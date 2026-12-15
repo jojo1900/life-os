@@ -1,0 +1,4 @@
+interface:
+  display_name: "间隔复习"
+  short_description: "查询课程到期队列并安排闭卷重测，仅用于学习复习，不处理代码审查或晚间复盘"
+  default_prompt: "$review 查今天到期的学习内容，从最早到期的一项开始。"

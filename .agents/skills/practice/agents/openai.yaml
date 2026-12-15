@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立练习"
+  short_description: "针对课程能力设计可验收的实践练习，由学习者独立完成实现"
+  default_prompt: "$practice 给我一道当前课程的实践题，先只给要求和验收条件。"

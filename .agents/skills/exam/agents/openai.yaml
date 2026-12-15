@@ -1,0 +1,4 @@
+interface:
+  display_name: "学习测评"
+  short_description: "对指定课程做闭卷能力测评，通过独立作答和陌生迁移判定等级"
+  default_prompt: "$exam 围绕当前章节做闭卷测评，一次一题。"
