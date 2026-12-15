@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  安装方法（每日早 08:00 自动拉取并生成当日信号简报）：
+  1. cp dashboard/config/com.lifeos.digest.plist.example ~/Library/LaunchAgents/com.lifeos.digest.plist
+  2. launchctl load ~/Library/LaunchAgents/com.lifeos.digest.plist
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.lifeos.digest</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/yadong/learn/life-os/dashboard</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>/Users/yadong/.nvm/versions/node/v24.15.0/bin/npm</string>
+      <string>run</string>
+      <string>digest</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+      <key>Hour</key>
+      <integer>8</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/yadong/learn/life-os/dashboard/data/digest-cron.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/yadong/learn/life-os/dashboard/data/digest-cron.err.log</string>
+  </dict>
+</plist>

@@ -1,0 +1,50 @@
+# life-os 信号简报（Signal Digest）信源配置
+# 消费契约：每期严控条数上限（默认 ≤ 10 条），按主题分桶，高 ROI 专注时段默认静音
+
+max_items_per_digest: 10
+focus_topics:
+  - AI Agent 应用开发、工作流编排、MCP 与 Coding Agent 工程实践
+  - A 股短线主线题材催化、情绪周期、量化与实盘风控
+  - 高杠杆个人生产力与系统设计
+
+local_sources:
+  - id: local-overnight-catalyst
+    name: 本地盘前隔夜催化与异动纪要
+    category: 投资与催化
+    dir: investing/复盘/隔夜催化
+    enabled: true
+
+  - id: local-research-tracking
+    name: 本地研报跟踪与策略蒸馏
+    category: 投资与催化
+    dir: investing/研究/研报跟踪
+    enabled: true
+
+rss_sources:
+  - id: simon-willison
+    name: Simon Willison Weblog (AI & Agents)
+    category: AI & Agent
+    url: https://simonwillison.net/atom/everything/
+    weight: 10
+    enabled: true
+
+  - id: anthropic-news
+    name: Anthropic Engineering & News
+    category: AI & Agent
+    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml
+    weight: 10
+    enabled: true
+
+  - id: langchain-blog
+    name: LangChain & Agent Engineering
+    category: AI & Agent
+    url: https://blog.langchain.dev/rss/
+    weight: 8
+    enabled: true
+
+  - id: hn-frontpage
+    name: Hacker News 精选 (Points >= 150)
+    category: 工程与思考
+    url: https://hnrss.org/frontpage?points=150
+    weight: 7
+    enabled: true

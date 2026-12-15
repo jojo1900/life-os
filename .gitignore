@@ -18,3 +18,9 @@ tmp/
 *.zip
 *.tar.gz
 *.dmg
+
+# dashboard 本地工程产物与 SQLite 运行态数据
+dashboard/node_modules/
+dashboard/dist/
+dashboard/data/
+dashboard/.env
