@@ -1,4 +1,4 @@
 interface:
   display_name: "互动学习"
-  short_description: "沿已有课程从第一性原理推导一个知识点，支持跨会话续学"
+  short_description: "按课程进度先补齐本节资料，再从第一性原理互动教学，支持续学"
   default_prompt: "$learn 继续上次的课程，一次只问我一个问题。"

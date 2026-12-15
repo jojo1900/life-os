@@ -1,4 +1,4 @@
 interface:
   display_name: "建立课程"
-  short_description: "导入自带教材与学习路径，按目标能力建立或校准课程地图"
-  default_prompt: "$learn-init 用我的教材和学习路径校准课程，先检查缺失资料。"
+  short_description: "按目标建立课程，导入已有教材、补齐缺口或从零搜索并核验学习资料"
+  default_prompt: "$learn-init 按学习目标建课，优先用已有资料，缺的请帮我找。"
