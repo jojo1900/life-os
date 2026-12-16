@@ -34,6 +34,7 @@
 - 记录核心时间块、追加间隙流水、导入手机备忘录 → [`.agents/skills/log-block/SKILL.md`](.agents/skills/log-block/SKILL.md)
 - 晚间复盘、汇总 ROI 与评分、归因并推送远端 → [`.agents/skills/evening-review/SKILL.md`](.agents/skills/evening-review/SKILL.md)
 - 批量提炼分流、拉取手机 GitHub Issue → [`.agents/skills/triage-distill/SKILL.md`](.agents/skills/triage-distill/SKILL.md)
+- 检索历史日志、投资笔记与各领域知识片段（定位标题路径与起止行号） → `./dashboard/node_modules/.bin/tsx dashboard/scripts/search.ts "<关键词>"`（支持 `--domain <目录>`、`--full`、`--stats`）
 
 ## Git 持久化约定
 

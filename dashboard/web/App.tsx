@@ -181,19 +181,19 @@ export function App() {
     badge?: string | number;
     milestone?: string;
   }[] = [
-    { key: "today", label: "Today", icon: Flame },
-    { key: "review", label: "Review", icon: BarChart3 },
+    { key: "today", label: "今日", icon: Flame },
+    { key: "review", label: "复盘", icon: BarChart3 },
     {
       key: "triage",
-      label: "Triage",
+      label: "待整理",
       icon: Inbox,
       badge: data?.pendingTriageCount || undefined,
     },
-    { key: "investing", label: "Investing", icon: TrendingUp },
-    { key: "digest", label: "Digest", icon: Newspaper },
+    { key: "investing", label: "投资", icon: TrendingUp },
+    { key: "digest", label: "简报", icon: Newspaper },
     {
       key: "learning",
-      label: "Learning",
+      label: "学习",
       icon: BookOpen,
       badge: data?.learningBadgeCount || undefined,
     },
@@ -209,7 +209,7 @@ export function App() {
           </div>
           <div>
             <div className="text-sm font-semibold tracking-tight">life-os</div>
-            <div className="text-[11px] text-zinc-500">Cockpit + Agent</div>
+            <div className="text-[11px] text-zinc-500">个人工作台</div>
           </div>
         </div>
 
@@ -256,13 +256,13 @@ export function App() {
               <Radio
                 className={`h-3 w-3 ${sseConnected ? "text-emerald-500" : "text-zinc-500"}`}
               />
-              {sseConnected ? "仓库实时同步中" : "同步重连中..."}
+              {sseConnected ? "文件实时同步" : "正在重连..."}
             </span>
             <button
               type="button"
               onClick={() => setDark((d) => !d)}
               className="rounded-md p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-              title="切换深/浅主题"
+              title="切换深色 / 浅色模式"
             >
               {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -273,7 +273,7 @@ export function App() {
             className="flex w-full items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[11px] text-zinc-500 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
           >
             <span className="flex items-center gap-1.5">
-              <Command className="h-3 w-3" /> 极速捕获
+              <Command className="h-3 w-3" /> 搜索 / 随手记
             </span>
             <kbd className="font-mono text-[10px]">⌘K</kbd>
           </button>
@@ -293,7 +293,7 @@ export function App() {
                 className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-sm font-semibold text-zinc-900 focus:border-amber-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
               >
                 {data && !data.availableDates.includes(data.today.date) && (
-                  <option value={data.today.date}>{data.today.date} (今日·未建档)</option>
+                  <option value={data.today.date}>{data.today.date}（今日·未新建）</option>
                 )}
                 {data?.availableDates.map((d) => (
                   <option key={d} value={d}>
@@ -317,7 +317,7 @@ export function App() {
                   ["planned", "晨间规划"],
                   ["blocksScored", "时间块评分"],
                   ["reviewed", "晚间复盘"],
-                  ["gitClean", "Git 干净"],
+                  ["gitClean", "Git 已提交"],
                 ] as const
               ).map(([key, label]) => {
                 const ok = data.today.ritualStatus[key];
@@ -387,7 +387,7 @@ export function App() {
               onBadgeChanged={() => void loadToday(selectedDate || undefined)}
             />
           ) : loading ? (
-            <div className="py-20 text-center text-sm text-zinc-500">正在解析仓库数据...</div>
+            <div className="py-20 text-center text-sm text-zinc-500">正在读取本地记录...</div>
           ) : error || !data ? (
             <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-500">
               {error || "无法加载数据"}
@@ -402,13 +402,13 @@ export function App() {
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
                       <div>
                         <div className="text-xs font-semibold text-rose-600 dark:text-rose-300">
-                          S 级高 ROI 连续跳票预警（防挤占红灯）
+                          重点任务（ROI:S）连续搁置提醒
                         </div>
                         <div className="mt-1 space-y-0.5 text-xs text-rose-700/90 dark:text-rose-200/80">
                           {data.sTierAlerts.map((alert, i) => (
                             <div key={i}>
-                              • 「{alert.title}」已连续 {alert.streak} 日挂零（最近：
-                              {alert.missedDates.join(", ")}）—— 建议立刻切 15 分钟最小起步块打穿
+                              • 「{alert.title}」已连续 {alert.streak} 天未推进（最近：
+                              {alert.missedDates.join(", ")}）—— 先花 15 分钟开个头
                             </div>
                           ))}
                         </div>
@@ -421,7 +421,7 @@ export function App() {
                         const next = await api.startFocusSession({
                           date: data.today.date,
                           blockIndex: -1,
-                          blockTitle: `[15m起步块] ${top.title}`,
+                          blockTitle: `[15分钟起步] ${top.title}`,
                           roi: "S",
                         });
                         setData(next);
@@ -430,7 +430,7 @@ export function App() {
                       className="inline-flex items-center gap-1.5 rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-400"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
-                      立即启动 15m 起步块
+                      先做 15 分钟
                     </button>
                   </div>
                 </div>
@@ -442,7 +442,7 @@ export function App() {
                   <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                   <div className="text-xs">
                     <span className="font-semibold text-amber-600 dark:text-amber-300">
-                      承接 {data.yesterdayTop1.date} 明日最重要 1 件事：
+                      昨日定下的今日头等大事（{data.yesterdayTop1.date}）：
                     </span>
                     <span className="text-zinc-800 dark:text-zinc-200">
                       {data.yesterdayTop1.text}
@@ -456,11 +456,11 @@ export function App() {
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-zinc-300 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900/50">
                   <div>
                     <div className="text-sm font-semibold">
-                      {data.today.date} 日志尚未创建
+                      今天还没有建日志（{data.today.date}）
                     </div>
                     <div className="mt-1 text-xs text-zinc-500">
-                      将依据模板自动生成 <code className="font-mono">{data.today.filePath}</code>
-                      ，并自动把昨日 Top 1 写入今日重点第一项。
+                      将按模板新建 <code className="font-mono">{data.today.filePath}</code>
+                      ，并自动带上昨天定下的头等大事。
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -470,7 +470,7 @@ export function App() {
                         onClick={() => setSelectedDate(data.availableDates[0])}
                         className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                       >
-                        查看最近日志 ({data.availableDates[0]})
+                        查看最近一天 ({data.availableDates[0]})
                       </button>
                     )}
                     <button
@@ -482,7 +482,7 @@ export function App() {
                       className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-amber-400"
                     >
                       <FilePlus2 className="h-4 w-4" />
-                      初始化今日日志
+                      新建今日日志
                     </button>
                   </div>
                 </div>
@@ -503,8 +503,8 @@ export function App() {
                     </div>
                     {data.today.focusItems.length === 0 ? (
                       <div className="text-xs text-zinc-500">
-                        暂无重点条目，可在 IDE 中运行 <code className="font-mono">daily-plan</code>{" "}
-                        规划今日 1~3 项重点。
+                        还没有填写今日重点。可在编辑器里运行{" "}
+                        <code className="font-mono">daily-plan</code> 定下今天最重要的 1~3 件事。
                       </div>
                     ) : (
                       <div className="space-y-1.5">
@@ -543,13 +543,13 @@ export function App() {
                     <div className="flex items-center justify-between px-1">
                       <h2 className="text-sm font-semibold">今日核心时间块</h2>
                       <span className="text-xs text-zinc-500">
-                        点击“进入专注”开启沉浸计时与打断暂存
+                        点击「开始专注」打开全屏计时，中途杂事可随时暂存
                       </span>
                     </div>
 
                     {data.today.blocks.length === 0 ? (
                       <div className="rounded-xl border border-zinc-200 bg-white p-5 text-xs text-zinc-500 dark:border-zinc-800/90 dark:bg-zinc-900/60">
-                        今日尚未安排核心时间块。
+                        今天还没有安排核心时间块。
                       </div>
                     ) : (
                       data.today.blocks.map((block) => {
@@ -612,7 +612,7 @@ export function App() {
                                 className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-50 hover:bg-amber-500 hover:text-zinc-950 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-amber-500 dark:hover:text-zinc-950"
                               >
                                 <Play className="h-3 w-3 fill-current" />
-                                进入专注
+                                开始专注
                               </button>
                             </div>
 
@@ -660,7 +660,7 @@ export function App() {
                             {isEditing && (
                               <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3 space-y-2.5 dark:border-zinc-700 dark:bg-zinc-950">
                                 <div className="flex items-center justify-between text-xs">
-                                  <span className="font-medium">快速回写评分与实际</span>
+                                  <span className="font-medium">填写评分与实际进展</span>
                                   <span className="font-mono font-semibold text-amber-500">
                                     {editScore} / 10
                                   </span>
@@ -677,7 +677,7 @@ export function App() {
                                   type="text"
                                   value={editActual}
                                   onChange={(e) => setEditActual(e.target.value)}
-                                  placeholder="填写实际推进结果或偏差原因..."
+                                  placeholder="记一下实际做到了哪一步，或没按计划完成的原因..."
                                   className="w-full rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs focus:border-amber-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900"
                                 />
                                 <div className="flex justify-end gap-2">
@@ -693,7 +693,7 @@ export function App() {
                                     onClick={() => void saveBlockEditor(block)}
                                     className="rounded bg-amber-500 px-3 py-1 text-xs font-semibold text-zinc-950 hover:bg-amber-400"
                                   >
-                                    保存到 Markdown
+                                    保存到日志
                                   </button>
                                 </div>
                               </div>
@@ -711,7 +711,7 @@ export function App() {
                     data.today.review.tomorrowTop1) && (
                     <section className="rounded-xl border border-zinc-200 bg-white p-4 space-y-2 text-xs dark:border-zinc-800/90 dark:bg-zinc-900/60">
                       <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                        晚间复盘摘要
+                        晚间复盘
                       </h2>
                       {data.today.review.output && (
                         <p className="text-zinc-600 dark:text-zinc-400">
@@ -769,7 +769,7 @@ export function App() {
                     <div className="mb-3 flex items-center justify-between">
                       <h3 className="text-sm font-semibold">间隙时间流</h3>
                       <span className="font-mono text-[11px] text-zinc-500">
-                        待分流 {data.today.stream.filter((s) => s.status === "pending").length}
+                        待整理 {data.today.stream.filter((s) => s.status === "pending").length}
                       </span>
                     </div>
 
@@ -790,7 +790,7 @@ export function App() {
                           type="text"
                           value={streamInput}
                           onChange={(e) => setStreamInput(e.target.value)}
-                          placeholder="随手记一条，回车写入..."
+                          placeholder="随手记一条想法或杂事，按回车保存..."
                           className="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-900 placeholder-zinc-400 focus:border-amber-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
                         />
                       </div>
@@ -799,7 +799,7 @@ export function App() {
                     <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
                       {data.today.stream.length === 0 ? (
                         <div className="py-4 text-center text-xs text-zinc-500">
-                          暂无间隙流水，按 ⌘K 或在上方快速追加
+                          还没有随手记，按 ⌘K 或在上方输入框直接添加
                         </div>
                       ) : (
                         data.today.stream.map((entry) => (
@@ -864,7 +864,7 @@ export function App() {
         </div>
       </main>
 
-      {/* Global Cmd+K Capture Palette */}
+      {/* Global Cmd+K Search & Capture Palette */}
       <CommandPalette
         open={cmdOpen}
         onClose={() => setCmdOpen(false)}
@@ -873,6 +873,8 @@ export function App() {
           const next = await api.appendStream(data.today.date, tag, content);
           setData(next);
         }}
+        onNavigateDate={(date) => setSelectedDate(date)}
+        onNavigateTab={(tab) => setNav(tab)}
       />
 
       {/* Active Focus Mode Fullscreen Overlay */}

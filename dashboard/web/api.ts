@@ -2,6 +2,9 @@ import type {
   DigestPayload,
   DigestProvider,
   InvestingPayload,
+  KnowledgeDomain,
+  KnowledgeIndexStats,
+  KnowledgeSearchPayload,
   LearningPayload,
   MealPreset,
   ReviewPayload,
@@ -191,5 +194,25 @@ export const api = {
       "/api/learning/inbox/schedule-spike",
       { fileName, removeAfter }
     );
+  },
+
+  async searchKnowledge(params: {
+    q: string;
+    domain?: KnowledgeDomain;
+    limit?: number;
+  }): Promise<KnowledgeSearchPayload> {
+    const usp = new URLSearchParams();
+    usp.set("q", params.q);
+    if (params.domain) usp.set("domain", params.domain);
+    if (params.limit) usp.set("limit", String(params.limit));
+    const res = await fetch(`${API_BASE}/api/search?${usp.toString()}`);
+    if (!res.ok) throw new Error(`Search failed: ${res.status}`);
+    return res.json() as Promise<KnowledgeSearchPayload>;
+  },
+
+  async getKnowledgeStats(): Promise<KnowledgeIndexStats> {
+    const res = await fetch(`${API_BASE}/api/search/stats`);
+    if (!res.ok) throw new Error(`Failed to load index stats: ${res.status}`);
+    return res.json() as Promise<KnowledgeIndexStats>;
   },
 };

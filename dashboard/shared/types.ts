@@ -76,26 +76,26 @@ export interface MealPreset {
 export const MEAL_PRESETS: MealPreset[] = [
   {
     id: "breakfast",
-    label: "早餐底盘",
-    description: "3 鸡蛋(2-3蛋黄) + 250ml 奶/酸奶",
+    label: "早餐",
+    description: "3 个鸡蛋（2-3 个蛋黄）+ 250ml 牛奶或酸奶",
     protein: 27,
   },
   {
     id: "lunch",
-    label: "午餐底盘",
-    description: "2 小鸡腿 + 主食 + 蔬菜",
+    label: "午餐",
+    description: "2 个小鸡腿 + 主食 + 蔬菜",
     protein: 41,
   },
   {
     id: "snack",
-    label: "下午茶",
+    label: "下午加餐",
     description: "水果 + 1 袋山姆即食鸡胸肉",
     protein: 24,
   },
   {
     id: "dinner",
-    label: "晚餐收口",
-    description: "健身餐 或 普通餐 + 1 勺蛋白粉",
+    label: "晚餐",
+    description: "健身餐，或家常菜 + 1 勺蛋白粉",
     protein: 30,
   },
 ];
@@ -108,10 +108,10 @@ export const WORKOUT_PRESETS: {
   category: "main" | "micro";
   hint: string;
 }[] = [
-  { id: "back", label: "背部日（拉）", category: "main", hint: "高位下拉 / 划船 / 面拉" },
-  { id: "chest", label: "胸部日（推）", category: "main", hint: "卧推 / 推胸 / 飞鸟" },
-  { id: "legs", label: "腿部日（下肢）", category: "main", hint: "深蹲 / 倒蹬 / 罗马尼亚硬拉" },
-  { id: "arms_abs", label: "手臂 + 腹肌微训", category: "micro", hint: "公司健身房 16-18min 超级组" },
+  { id: "back", label: "练背（拉）", category: "main", hint: "高位下拉 / 划船 / 面拉" },
+  { id: "chest", label: "练胸（推）", category: "main", hint: "卧推 / 推胸 / 飞鸟" },
+  { id: "legs", label: "练腿（下肢）", category: "main", hint: "深蹲 / 倒蹬 / 罗马尼亚硬拉" },
+  { id: "arms_abs", label: "手臂 + 腹肌", category: "micro", hint: "公司健身房 16-18 分钟快练" },
 ];
 
 export const STREAM_TAGS = [
@@ -505,4 +505,47 @@ export interface LearningPayload {
   dueQueue: DueReviewItem[];
   upcomingQueue: DueReviewItem[];
   inboxCards: LearningInboxCard[];
+}
+
+// ======================== Knowledge Base FTS5 Search ========================
+
+export type KnowledgeDomain =
+  | "all"
+  | "investing"
+  | "daily-life"
+  | "learning"
+  | "reading"
+  | "work"
+  | "fitness"
+  | "life"
+  | "docs"
+  | "root";
+
+export interface KnowledgeSearchHit {
+  chunkId: number;
+  relPath: string;
+  domain: Exclude<KnowledgeDomain, "all">;
+  docTitle: string;
+  headingPath: string;
+  startLine: number;
+  endLine: number;
+  snippet: string;
+  content: string;
+  score: number;
+}
+
+export interface KnowledgeIndexStats {
+  totalFiles: number;
+  totalChunks: number;
+  byDomain: { domain: string; files: number; chunks: number }[];
+  lastSyncedAt: string | null;
+}
+
+export interface KnowledgeSearchPayload {
+  query: string;
+  domain: KnowledgeDomain;
+  tookMs: number;
+  totalHits: number;
+  hits: KnowledgeSearchHit[];
+  stats: KnowledgeIndexStats;
 }

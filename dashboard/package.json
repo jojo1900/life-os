@@ -9,7 +9,8 @@
     "dev:web": "vite",
     "build": "tsc --noEmit && vite build",
     "start": "tsx server/index.ts",
-    "digest": "tsx scripts/run-digest.ts"
+    "digest": "tsx scripts/run-digest.ts",
+    "kb": "tsx scripts/search.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.14.1",

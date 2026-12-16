@@ -54,11 +54,19 @@ import {
 import {
   MEAL_PRESETS,
   WORKOUT_PRESETS,
+  type KnowledgeDomain,
   type MealPreset,
   type RoiLevel,
   type TodayDashboardPayload,
   type WorkoutType,
 } from "../shared/types.js";
+import {
+  getKnowledgeIndexStats,
+  getWatchedKnowledgeDirs,
+  searchKnowledgeBase,
+  syncKnowledgeIndex,
+  syncSingleMarkdownPath,
+} from "./search.js";
 
 const app = new Hono();
 app.use("/api/*", cors());
@@ -105,26 +113,28 @@ function syncIndexForDate(date: string) {
 for (const d of listAvailableDates().slice(0, 60)) {
   syncIndexForDate(d);
 }
-
-// Watch daily-life, investing, and learning for external edits (Agent Skills, IDE, CLI, Python scripts)
-const watcher = chokidar.watch(
-  [
-    DAILY_LOGS_DIR,
-    path.join(REPO_ROOT, "daily-life", "digest"),
-    path.join(REPO_ROOT, "investing", "复盘"),
-    path.join(REPO_ROOT, "investing", "研究"),
-    path.join(REPO_ROOT, "learning"),
-  ],
-  {
-    ignoreInitial: true,
-    awaitWriteFinish: { stabilityThreshold: 200, pollInterval: 50 },
-  }
+const initialKbSync = syncKnowledgeIndex();
+console.log(
+  `[life-os-kb] synced ${initialKbSync.scanned} files (${initialKbSync.updated} updated, ${initialKbSync.removed} removed) in ${initialKbSync.tookMs}ms`
 );
+
+// Watch all knowledge domains for external edits (Agent Skills, IDE, CLI, Python scripts)
+const watcher = chokidar.watch(getWatchedKnowledgeDirs(), {
+  ignoreInitial: true,
+  awaitWriteFinish: { stabilityThreshold: 200, pollInterval: 50 },
+});
 
 watcher.on("all", (_event, changedPath) => {
   const match = changedPath.match(/(\d{4}-\d{2}-\d{2})\.md$/);
   if (match) {
     syncIndexForDate(match[1]);
+  }
+  if (changedPath.endsWith(".md")) {
+    try {
+      syncSingleMarkdownPath(changedPath);
+    } catch (err) {
+      console.error("[life-os-kb] incremental sync failed:", err);
+    }
   }
   broadcast("fs_change", changedPath.replace(REPO_ROOT + "/", ""));
 });
@@ -462,6 +472,29 @@ app.post("/api/learning/inbox/schedule-spike", async (c) => {
   broadcast("learning_updated");
   broadcast("log_updated", result.date);
   return c.json({ ...result, learning: buildLearningPayload() });
+});
+
+// ---- Knowledge Base Full-Text Search (FTS5) ----
+
+app.get("/api/search/stats", (c) => {
+  return c.json(getKnowledgeIndexStats());
+});
+
+app.get("/api/search", (c) => {
+  const query = c.req.query("q") || "";
+  const domain = (c.req.query("domain") || "all") as KnowledgeDomain;
+  const limitRaw = Number(c.req.query("limit") || 15);
+  const limit = Number.isNaN(limitRaw) ? 15 : limitRaw;
+  return c.json(searchKnowledgeBase({ query, domain, limit }));
+});
+
+app.post("/api/search/reindex", async (c) => {
+  const body = (await c.req.json().catch(() => ({}))) as { force?: boolean };
+  const syncResult = syncKnowledgeIndex({ forceRebuild: Boolean(body.force) });
+  return c.json({
+    ...syncResult,
+    stats: getKnowledgeIndexStats(),
+  });
 });
 
 const PORT = Number(process.env.PORT || 3456);
