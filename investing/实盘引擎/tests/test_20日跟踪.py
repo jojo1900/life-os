@@ -109,6 +109,22 @@ class TestTracking(unittest.TestCase):
             self.assertNotIn("3", missing["全池配对"])
             self.assertIn("3", missing["同池配对"])
 
+    def test_expanded_pool_picks_do_not_have_to_be_old_members(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            day = auto.DAYS[0]
+            sample(root, auto.SEED, auto.SEED)
+            plan = auto.prepare(root, day, auto.SEED, seal=False)
+            quotes = tape(plan)
+            result = auto.rank(plan, quotes, "0945")
+            plan["旧版"] = [r["代码"] for r in result["排名"][1:]]
+            comparison = auto.paired(plan, result, quotes, ({}, {}))
+            self.assertEqual(comparison["共同比较数"], 5)
+            self.assertIn("3", comparison["全池配对"])
+            self.assertNotEqual(comparison["名单"]["新版"][:3], comparison["名单"]["旧版"][:3])
+            result["排名"] = result["排名"][:1] + result["排名"][2:]
+            self.assertNotIn("3", auto.paired(plan, result, quotes, ({}, {}))["全池配对"])
+
     def test_overnight_cutoff(self):
         with tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp) / "补充.json"

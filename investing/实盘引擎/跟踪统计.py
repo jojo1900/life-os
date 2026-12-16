@@ -45,7 +45,7 @@ def paired(plan, result, tape, labels):
     for size in (1, 3, 5):
         # 两套各自选出的前 K 名必须都有现场节点价和收盘价，缺一只也不按后排递补。
         picks = set(old[:size] + ranked[:size])
-        if min(len(old), len(ranked)) >= size and picks <= common:
+        if min(len(old), len(ranked)) >= size and picks <= seen.keys() and picks <= obs.keys():
             d["全池配对"][str(size)] = {
                 method: {"节点后涨幅": mean(obs[c]["节点后涨幅"] for c in d["名单"][method][:size])}
                 for method in METHODS[:2]
