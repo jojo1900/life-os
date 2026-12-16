@@ -17,11 +17,9 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "实盘引擎"))
-from 主程序 import default_paths
 from 选股行情 import fetch_sina_quotes
-from 选股建池 import symbol
-from 选股流程 import get_plan, save_rank
-from 选股重排 import auction
+from 选股建池 import load_plan, symbol
+from 选股跟踪 import BASE
 
 
 def _norm_sym(raw_s: str) -> str:
@@ -39,21 +37,14 @@ def main() -> int:
         default="",
         help="Optional runtime holdings (not stored in repo), format: code:cost:weight, e.g. 000158:22.36:20%%",
     )
-    parser.add_argument("--date", default=dt.date.today().isoformat())
-    parser.add_argument("--数据目录")
-    parser.add_argument("--预案", type=Path)
-    parser.add_argument("--前交易日")
+    parser.add_argument("--数据目录", type=Path, default=BASE)
     args = parser.parse_args()
-    if args.date != dt.date.today().isoformat():
-        parser.error("实时扫描只支持当日，历史回放请用主程序.py 选股 重排 --行情")
-    rt = default_paths(args.数据目录)
     try:
-        plan = get_plan(rt, args.date, cfg_path=args.预案, prev=args.前交易日)
-    except (OSError, ValueError, KeyError) as exc:
-        if not (args.extra or args.holdings) or args.预案:
-            parser.error(str(exc))
-        print(f"无可用当日预案，仅显示自选，不写排名。{exc}")
-        plan = {"交易日":args.date,"候选":[]}
+        plan = load_plan(args.数据目录, dt.date.today().isoformat())
+    except FileNotFoundError:
+        if not (args.extra or args.holdings):
+            parser.error("当日 V1 名单尚未封存，可用 --extra 单独查看行情")
+        plan = {"候选":[]}
 
     idx_syms = ["sh000001", "sz399001", "sz399006"]
     portfolio_costs: Dict[str, Tuple[float, str]] = {}
@@ -70,7 +61,7 @@ def main() -> int:
 
     watch_map: Dict[str, str] = dict(pinned_watch)
     for item in plan["候选"]:
-        watch_map.setdefault(symbol(item["代码"]), f'{item["池"]} {item["题材"]} {item["角色"]}')
+        watch_map.setdefault(symbol(item["代码"]), f'V1 第{item["顺位"]}位')
     if args.extra:
         for raw_s in args.extra.split(","):
             s = _norm_sym(raw_s)
@@ -79,17 +70,6 @@ def main() -> int:
 
     all_syms = idx_syms + list(watch_map.keys())
     quotes = fetch_sina_quotes(all_syms)
-
-    if plan["候选"]:
-        # 个人持仓和 --extra 仅用于屏幕展示，绝不进研究数据。
-        tape = auction(plan,quotes)
-        if tape["行情"]:
-            try:
-                save_rank(rt,plan,tape,"0925")
-            except (ValueError,OSError) as exc:
-                print(f"未新增竞价排名。{exc}")
-        else:
-            print("缺当日 09:25 竞价快照。仅显示当前行情，不回填竞价排名。")
 
     # 1. Index & Two-Market Volume
     sh = quotes.get("sh000001")

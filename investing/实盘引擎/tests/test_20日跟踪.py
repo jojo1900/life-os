@@ -4,7 +4,6 @@
 import contextlib
 import datetime as dt
 import io
-import os
 import sys
 import tempfile
 import unittest
@@ -14,16 +13,14 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import 选股跟踪 as auto
 from 跟踪调度 import spec
-from 跟踪统计 import compare
 from 选股建池 import read
-from 主程序 import default_paths
 
 
 def instant(day, hm):
     return dt.datetime.strptime(day + hm, "%Y-%m-%d%H%M").replace(tzinfo=auto.ZONE)
 
 
-def sample(base, day, today):
+def sample(base, day):
     pool = base / "复盘" / "涨停股池" / day
     candidates = [
         dict(
@@ -67,7 +64,7 @@ def tape(plan):
             )
         rows.append(["1500", 9.8 + i / 5, 4600, rows[-1][-1] + 100 * (9.8 + i / 5)])
         data[r["代码"]] = {"昨收": 10, "分钟": rows}
-    return {"交易日": plan["交易日"], "行情": data}
+    return {"交易日": plan["交易日"], "行情": data, "错误": {}}
 
 
 class TestTracking(unittest.TestCase):
@@ -83,125 +80,84 @@ class TestTracking(unittest.TestCase):
         self.assertEqual(auto.task_at(instant(day, "1530")), "收盘")
         self.assertEqual(auto.task_at(instant(auto.SEED, "1510")), "收盘")
 
-    def test_fixed_comparison(self):
-        pair = {"同池新序": {"节点后涨幅": 2}, "同池旧序": {"节点后涨幅": -1}}
-        samples = [{"同池配对": {"3": pair}}, {"同池配对": {}}]
-        self.assertEqual(compare(samples, 3)["平均差百分点"], 3)
-        self.assertEqual(compare(samples, 3)["有效天数"], 1)
-        self.assertEqual(compare(samples, 5)["有效天数"], 0)
-
-    def test_frozen_price_and_no_replacement(self):
+    def test_v1_height_sort_and_short_list(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            day = auto.DAYS[0]
-            sample(root, auto.SEED, auto.SEED)
-            plan = auto.prepare(root, day, auto.SEED, seal=False)
-            quotes = tape(plan)
-            result = auto.rank(plan, quotes, "0945")
-            code = plan["旧版"][0]
-            before = auto.paired(plan, result, quotes, ({}, {}))
-            self.assertIn("3", before["全池配对"])
-            quotes["行情"][code]["分钟"][15][1] = 8
-            after = auto.paired(plan, result, quotes, ({}, {}))
-            self.assertEqual(before["逐股"], after["逐股"])
-            del quotes["行情"][code]
-            missing = auto.paired(plan, result, quotes, ({}, {}))
-            self.assertNotIn("3", missing["全池配对"])
-            self.assertIn("3", missing["同池配对"])
+            sample(root, auto.SEED)
+            f = auto.source_pool(root, auto.SEED)
+            data = read(f)
+            a, b, c, high = data["data"]["pool"][:4]
+            high.update(c="300123", lbc=5)
+            a.update(lbc=3, hs=1)
+            b.update(lbc=3, hs=5)
+            c.update(lbc=3, hs=35)
+            data["data"].update(tc=4, pool=[a, b, c, high])
+            auto.store(f, data)
+            p = auto.build(auto.DAYS[0], auto.SEED, f)
+            self.assertEqual(p["目标板数"], 3)
+            self.assertEqual([x["代码"] for x in p["候选"]], ["600002", "600003", "600001"])
+            with self.assertRaises(ValueError):
+                auto.build(auto.DAYS[1], auto.DAYS[0], f)
 
-    def test_expanded_pool_picks_do_not_have_to_be_old_members(self):
+    def test_no_late_plan_or_cross_version(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            day = auto.DAYS[0]
-            sample(root, auto.SEED, auto.SEED)
-            plan = auto.prepare(root, day, auto.SEED, seal=False)
-            quotes = tape(plan)
-            result = auto.rank(plan, quotes, "0945")
-            plan["旧版"] = [r["代码"] for r in result["排名"][1:]]
-            comparison = auto.paired(plan, result, quotes, ({}, {}))
-            self.assertEqual(comparison["共同比较数"], 5)
-            self.assertIn("3", comparison["全池配对"])
-            self.assertNotEqual(comparison["名单"]["新版"][:3], comparison["名单"]["旧版"][:3])
-            result["排名"] = result["排名"][:1] + result["排名"][2:]
-            self.assertNotIn("3", auto.paired(plan, result, quotes, ({}, {}))["全池配对"])
-
-    def test_overnight_cutoff(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            file = Path(tmp) / "补充.json"
-            day = auto.DAYS[0]
-            auto.store(
-                file,
-                {
-                    "交易日": day,
-                    "补充": [
-                        {
-                            "代码": "600002",
-                            "题材": "示例",
-                            "风险": True,
-                            "来源": "https://example.org",
-                            "依据": "示例",
-                        }
-                    ],
-                },
-            )
-            sample(Path(tmp), auto.SEED, auto.SEED)
-            cfg = {"前交易日": auto.SEED}
-            for t in ("0828", "0830"):
-                stamp = instant(day, t).timestamp()
-                os.utime(file, (stamp, stamp))
-                args = (file, day, cfg, Path(tmp) / "复盘", None)
-                if t == "0828":
-                    plan = auto.prepare_with_additions(*args)
-                    self.assertEqual(next(r for r in plan["候选"] if r["代码"] == "600002")["标记"], "仅观察")
-                else:
-                    with self.assertRaises(ValueError):
-                        auto.prepare_with_additions(*args)
-
-    def test_twenty_days(self):
-        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(
-            io.StringIO()
-        ), contextlib.ExitStack() as stack:
             base = Path(tmp)
-            clock = instant(auto.SEED, "1510")
+            d = auto.DAYS[0]
+            sample(base, auto.SEED)
+            sample(base, d)
+            auto.store(base / "选股研究" / d / "候选.json", {"候选": [{"代码": "600099"}]})
+            with patch.object(auto, "now", return_value=instant(d, "0945")):
+                with self.assertRaises(FileNotFoundError):
+                    auto.run_node(base, d, "0945")
+                with self.assertRaises(ValueError):
+                    auto.prepare(base, d, auto.SEED, seal=True)
+            with contextlib.redirect_stdout(io.StringIO()):
+                auto.handle(base, instant(d, "1510"))
+            self.assertFalse((base / "V1" / d / "候选.json").exists())
+            self.assertFalse(read(base / "进度.json")["逐日"][0]["已封存"])
 
-            def l1(symbols):
-                q = ["0"] * 32
-                q[1:3] = ["10", "10"]
-                q[8:10] = ["100", "1000"]
-                q[30:] = [clock.date().isoformat(), "09:25:03"]
-                return {s: q for s in symbols}
+    def test_quote_cutoff(self):
+        d = auto.DAYS[0]
+        data = tape({"交易日": d, "候选": [{"代码": "600001"}]})
+        data["行情"]["600001"]["分钟低"] = {"0935": 9, "0936": 8}
+        rec = auto.trim(data, d, "0935")["行情"]["600001"]
+        self.assertEqual(rec["分钟"][-1][0], "0935")
+        self.assertEqual(rec["分钟低"], {"0935": 9})
+        with self.assertRaises(ValueError):
+            auto.trim(data, auto.DAYS[1], "0935")
 
-            for name, fn in [
-                ("daily_inputs", sample),
-                ("collect", tape),
-                ("now", lambda: clock),
-                ("fetch_sina_quotes", l1),
-                ("overnight", lambda *_: None),
-                ("capture_risk", lambda *_: None),
-                ("default_paths", lambda p=None: default_paths(p or base / "独立目录")),
-            ]:
-                stack.enter_context(patch.object(auto, name, fn))
-            stack.enter_context(patch.object(auto.time, "sleep"))
-            auto.handle(base, clock)
-            self.assertEqual(read(base / "进度.json")["交易日"], [])
-            for day in auto.DAYS:
+    def test_schedule(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), patch.object(
+            auto, "now"
+        ) as clock, patch.object(auto, "collect", side_effect=tape), patch.object(
+            auto.time, "sleep"
+        ), patch.object(auto, "fetch_sina_quotes") as fetch:
+            root = Path(tmp)
+            for d in auto.DATES:
+                sample(root, d)
+            for d in auto.DATES:
                 for t in auto.TIMES:
-                    if day == auto.DAYS[0] and t in ("0925", "0945"):
+                    if d == auto.DAYS[0] and t == "0925":
                         continue
-                    clock = instant(day, t)
-                    auto.handle(base, clock)
-            summary = read(base / "进度.json")
-            self.assertEqual(summary["交易日"], auto.DAYS)
-            self.assertEqual(summary["缺口"], {auto.DAYS[0]: ["0925", "0945回补"]})
-            self.assertEqual(summary["同池配对"]["0945"]["3"]["有效天数"], 19)
-            self.assertEqual(summary["全池配对"]["0945"]["3"]["有效天数"], 19)
-            self.assertEqual(summary["同池配对"]["0935"]["3"]["有效天数"], 20)
-            self.assertEqual(summary["统计"]["0925"]["交易日数"], 19)
-            self.assertTrue((base / "20日总结.md").exists())
-            self.assertTrue((base / "结束.json").exists())
-            self.assertFalse((base / "账本.json").exists())
-            self.assertFalse((base / "选股研究" / auto.SEED / "候选.json").exists())
-            self.assertEqual(len(list(base.glob("选股研究/*/候选.json"))), 20)
-            freeze = (base / "进度.json").read_bytes()
-            auto.handle(base, clock)
-            self.assertEqual((base / "进度.json").read_bytes(), freeze)
+                    clock.return_value = instant(d, t)
+                    q = [""] * 32
+                    q[1] = q[2] = "10"
+                    q[8] = "100"
+                    q[9] = "1000"
+                    q[30:32] = [d, "09:25:05"]
+                    fetch.side_effect = lambda codes: {sym: q for sym in codes}
+                    auto.handle(root, clock.return_value)
+            for i, d in enumerate(auto.DAYS):
+                folder = root / "V1" / d
+                plan = read(folder / "候选.json")
+                self.assertEqual(plan, read(folder / "初稿.json"))
+                self.assertEqual([s["代码"] for s in plan["候选"]], [f"60000{j}" for j in range(1, 7)])
+                for n in (*auto.NODES, "1500"):
+                    path = folder / (n + "-行情.json")
+                    if not i and n == "0925":
+                        self.assertFalse(path.exists())
+                        continue
+                    self.assertEqual(read(path)["行情"]["600001"]["分钟"][-1][0], n)
+                self.assertFalse(list(folder.glob("*排名*")))
+            self.assertEqual(len(read(root / "进度.json")["逐日"][0]["缺行情"]["0925"]), 6)
+            self.assertTrue((root / "20日总结.md").exists())
