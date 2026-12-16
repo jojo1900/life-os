@@ -34,6 +34,7 @@ import { CommandPalette } from "./components/CommandPalette";
 import { DigestView } from "./components/DigestView";
 import { FocusModeOverlay } from "./components/FocusModeOverlay";
 import { InvestingView } from "./components/InvestingView";
+import { LearningView } from "./components/LearningView";
 import { ReviewView } from "./components/ReviewView";
 import { TriageView } from "./components/TriageView";
 
@@ -123,6 +124,7 @@ export function App() {
     es.addEventListener("triage_updated", onServerEvent);
     es.addEventListener("investing_updated", onServerEvent);
     es.addEventListener("digest_updated", onServerEvent);
+    es.addEventListener("learning_updated", onServerEvent);
     es.onerror = () => setSseConnected(false);
     return () => es.close();
   }, [selectedDate, loadToday]);
@@ -189,7 +191,12 @@ export function App() {
     },
     { key: "investing", label: "Investing", icon: TrendingUp },
     { key: "digest", label: "Digest", icon: Newspaper },
-    { key: "learning", label: "Learning", icon: BookOpen, milestone: "Slot" },
+    {
+      key: "learning",
+      label: "Learning",
+      icon: BookOpen,
+      badge: data?.learningBadgeCount || undefined,
+    },
   ];
 
   return (
@@ -370,23 +377,15 @@ export function App() {
             <InvestingView refreshTick={refreshTick} />
           ) : nav === "digest" ? (
             <DigestView refreshTick={refreshTick} />
-          ) : nav !== "today" ? (
-            <div className="mx-auto mt-16 max-w-md rounded-xl border border-zinc-200 bg-white p-6 text-center dark:border-zinc-800 dark:bg-zinc-900/60">
-              <Layers className="mx-auto h-8 w-8 text-amber-500" />
-              <h2 className="mt-3 text-base font-semibold capitalize">{nav} 模块已预留插槽</h2>
-              <p className="mt-1.5 text-xs text-zinc-500">
-                {nav === "learning"
-                  ? "等你的学习 Skill 流程定型后，将通过共享 Track Markdown 无缝接入。"
-                  : "当前处于 M2，信号简报（Digest）将在 M3 接入。"}
-              </p>
-              <button
-                type="button"
-                onClick={() => setNav("today")}
-                className="mt-4 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950"
-              >
-                返回 Today 驾驶舱
-              </button>
-            </div>
+          ) : nav === "learning" ? (
+            <LearningView
+              refreshTick={refreshTick}
+              onJumpToToday={(d) => {
+                setSelectedDate(d);
+                setNav("today");
+              }}
+              onBadgeChanged={() => void loadToday(selectedDate || undefined)}
+            />
           ) : loading ? (
             <div className="py-20 text-center text-sm text-zinc-500">正在解析仓库数据...</div>
           ) : error || !data ? (

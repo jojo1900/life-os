@@ -20,6 +20,12 @@ import {
   setSelectedDigestProvider,
 } from "./digest.js";
 import {
+  buildLearningPayload,
+  countLearningAttentionBadge,
+  dismissLearningInboxCard,
+  scheduleInboxCardAs20mSpike,
+} from "./learning.js";
+import {
   appendStreamEntry,
   countPendingTriage,
   detectSTierSlipAlerts,
@@ -100,12 +106,14 @@ for (const d of listAvailableDates().slice(0, 60)) {
   syncIndexForDate(d);
 }
 
-// Watch daily-life/daily, daily-life/digest and investing/复盘 for external edits (Agent Skills, IDE, CLI, Python scripts)
+// Watch daily-life, investing, and learning for external edits (Agent Skills, IDE, CLI, Python scripts)
 const watcher = chokidar.watch(
   [
     DAILY_LOGS_DIR,
     path.join(REPO_ROOT, "daily-life", "digest"),
     path.join(REPO_ROOT, "investing", "复盘"),
+    path.join(REPO_ROOT, "investing", "研究"),
+    path.join(REPO_ROOT, "learning"),
   ],
   {
     ignoreInitial: true,
@@ -134,6 +142,7 @@ function buildTodayPayload(date: string): TodayDashboardPayload {
     weeklyFitness: getWeeklyFitnessSummary(week),
     activeFocusSession: getActiveFocusSession(),
     pendingTriageCount: countPendingTriage(30),
+    learningBadgeCount: countLearningAttentionBadge(),
   };
 }
 
@@ -428,6 +437,31 @@ app.post("/api/digest/action", async (c) => {
   actOnDigestItem(body.uid, body.action);
   broadcast("digest_updated", body.date);
   return c.json(buildDigestPayload(body.date));
+});
+
+// ---- Learning Module (Courses, Due Queue & Inbox) ----
+
+app.get("/api/learning", (c) => {
+  return c.json(buildLearningPayload());
+});
+
+app.post("/api/learning/inbox/dismiss", async (c) => {
+  const body = (await c.req.json()) as { fileName: string };
+  dismissLearningInboxCard(body.fileName);
+  broadcast("learning_updated");
+  return c.json(buildLearningPayload());
+});
+
+app.post("/api/learning/inbox/schedule-spike", async (c) => {
+  const body = (await c.req.json()) as { fileName: string; removeAfter?: boolean };
+  const result = scheduleInboxCardAs20mSpike(
+    body.fileName,
+    body.removeAfter ?? true
+  );
+  syncIndexForDate(result.date);
+  broadcast("learning_updated");
+  broadcast("log_updated", result.date);
+  return c.json({ ...result, learning: buildLearningPayload() });
 });
 
 const PORT = Number(process.env.PORT || 3456);

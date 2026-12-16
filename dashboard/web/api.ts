@@ -2,6 +2,7 @@ import type {
   DigestPayload,
   DigestProvider,
   InvestingPayload,
+  LearningPayload,
   MealPreset,
   ReviewPayload,
   RoiLevel,
@@ -173,5 +174,22 @@ export const api = {
     date?: string
   ) {
     return jsonPost<DigestPayload>("/api/digest/action", { uid, action, date });
+  },
+
+  async getLearning(): Promise<LearningPayload> {
+    const res = await fetch(`${API_BASE}/api/learning`);
+    if (!res.ok) throw new Error(`Failed to load learning: ${res.status}`);
+    return res.json() as Promise<LearningPayload>;
+  },
+
+  dismissLearningInbox(fileName: string) {
+    return jsonPost<LearningPayload>("/api/learning/inbox/dismiss", { fileName });
+  },
+
+  scheduleLearningSpike(fileName: string, removeAfter = true) {
+    return jsonPost<{ date: string; blockTitle: string; learning: LearningPayload }>(
+      "/api/learning/inbox/schedule-spike",
+      { fileName, removeAfter }
+    );
   },
 };

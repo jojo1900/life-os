@@ -176,6 +176,7 @@ export interface TodayDashboardPayload {
   weeklyFitness: WeeklyFitnessSummary;
   activeFocusSession: FocusSession | null;
   pendingTriageCount: number;
+  learningBadgeCount?: number;
 }
 
 // ======================== M2: Review, Triage & Investing ========================
@@ -433,4 +434,75 @@ export interface DigestPayload {
   lastRun: DigestRunMeta | null;
   items: DigestItem[];
   sources: DigestSourceSummary[];
+}
+
+// ======================== Learning Module (Courses, Due Queue & Inbox) ========================
+
+export interface CourseCapabilityNode {
+  id: string;
+  capability: string;
+  prerequisites: string[];
+  prerequisitesRaw: string;
+  materialRaw: string;
+  materialLinks: { label: string; url: string }[];
+  acceptance: string;
+  // Derived from study.jsonl
+  level: number | null;
+  lastResult: "pass" | "retry" | null;
+  lastHint: number | null;
+  lastEvidence: string | null;
+  lastDate: string | null;
+  dueDate: string | null;
+  isDue: boolean;
+  attempts: number;
+  unlocked: boolean;
+}
+
+export interface LearningCourse {
+  slug: string;
+  title: string;
+  dirRelPath: string;
+  readmeRelPath: string;
+  studyJsonlRelPath: string;
+  introNote: string;
+  goal: string;
+  diagnosticQuestion: string;
+  nodes: CourseCapabilityNode[];
+  masteredCount: number;
+  dueCount: number;
+  recommendedNextId: string | null;
+}
+
+export interface DueReviewItem {
+  courseSlug: string;
+  courseTitle: string;
+  courseDir: string;
+  nodeId: string;
+  capability: string;
+  level: number;
+  dueDate: string;
+  isOverdueOrToday: boolean;
+  lastResult: "pass" | "retry";
+  lastEvidence: string;
+}
+
+export interface LearningInboxCard {
+  fileName: string;
+  relPath: string;
+  title: string;
+  capturedDate: string;
+  sourceInfo: string;
+  sourceUrl: string;
+  whatHappened: string;
+  whyRelevant: string;
+  suggestedAction: string;
+  rawPreview: string;
+}
+
+export interface LearningPayload {
+  today: string;
+  courses: LearningCourse[];
+  dueQueue: DueReviewItem[];
+  upcomingQueue: DueReviewItem[];
+  inboxCards: LearningInboxCard[];
 }
