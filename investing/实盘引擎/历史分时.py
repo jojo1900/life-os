@@ -3,24 +3,24 @@
 import sys
 import time
 
-from 历史采集 import BASE, DAYS, RAW, read, write
+from 历史采集 import BASE, DAYS, read, write
 
 
-def members():
+def members(base=BASE):
     for d in DAYS[1:]:
-        plan = read(BASE / "选股研究" / d / "候选.json")
+        plan = read(base / "选股研究" / d / "候选.json")
         for s in plan["候选"]:
             yield d, s["代码"]
 
 
-def download_minutes():
+def download_minutes(base=BASE):
     from tdxpy.constants import hq_hosts
     from tdxpy.hq import TdxHq_API
 
     api = None
     try:
-        for j, (d, c) in enumerate(members()):
-            path = RAW / d / "通达信" / (c + ".json")
+        for j, (d, c) in enumerate(members(base)):
+            path = base / "原始" / d / "通达信" / (c + ".json")
             if path.exists():
                 continue
             market = int(c[0] == "6")
@@ -69,14 +69,14 @@ def download_minutes():
             api.disconnect()
 
 
-def download_five():
+def download_five(base=BASE):
     import baostock as b
 
     if b.login().error_code != "0":
         raise RuntimeError("BaoStock 未连接")
     try:
-        for j, (d, c) in enumerate(members()):
-            path = RAW / d / "五分" / (c + ".json")
+        for j, (d, c) in enumerate(members(base)):
+            path = base / "原始" / d / "五分" / (c + ".json")
             if path.exists():
                 continue
             code = ("sh." if c[0] == "6" else "sz.") + c
@@ -101,15 +101,15 @@ def download_five():
         b.logout()
 
 
-def next_open():
+def next_open(base=BASE):
     """12月16日只保存开盘。后续重建可使用 BaoStock 当日不复权日线的昨收和开盘。"""
     from 选股行情 import fetch_sina_quotes
     from 选股建池 import symbol
 
-    dest = RAW / "次日开盘.json"
+    dest = base / "原始" / "次日开盘.json"
     if dest.exists():
         return
-    codes = [c for d, c in members() if d == DAYS[-1]]
+    codes = [c for d, c in members(base) if d == DAYS[-1]]
     q = fetch_sina_quotes([symbol(c) for c in codes])
     rows = {
         c: {"开盘": float(v[1]), "昨收": float(v[2]), "日期": v[30], "时刻": v[31]}

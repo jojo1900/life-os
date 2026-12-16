@@ -16,9 +16,9 @@ def hhmm(i):
     return f"{minutes//60:02d}{minutes%60:02d}"
 
 
-def convert(d, c, stock, mode):
-    raw = read(RAW / d / "通达信" / (c + ".json"))
-    bars = read(RAW / d / "五分" / (c + ".json"))
+def convert(d, c, stock, mode, raw_root=RAW):
+    raw = read(raw_root / d / "通达信" / (c + ".json"))
+    bars = read(raw_root / d / "五分" / (c + ".json"))
     if (raw["day"], raw["code"]) != (d, c) or len(raw["tape"]) != 240 or len(bars) != 48:
         raise ValueError(f"日期代码或分钟数不符 {d} {c}")
     if not stock:
@@ -59,13 +59,13 @@ def convert(d, c, stock, mode):
     return b, {"昨收": prev, "分钟": ticks}
 
 
-def tape(plan, stocks, mode):
+def tape(plan, stocks, mode, raw_root=RAW):
     d = plan["交易日"]
     bid = {"交易日": d, "行情": {}, "错误": {}}
     tape = {"交易日": d, "行情": {}, "错误": {}}
     for item in plan["候选"]:
         c = item["代码"]
-        b, t = convert(d, c, stocks.get(c), mode)
+        b, t = convert(d, c, stocks.get(c), mode, raw_root)
         if b is None:
             tape["错误"][c] = bid["错误"][c] = "全天无成交"
         else:
@@ -121,12 +121,12 @@ def labels_at_close(stocks, plan, original):
     return sealed, broken
 
 
-def replay(d, stocks, following, mode):
-    folder = BASE / "选股研究" / d
+def replay(d, stocks, following, mode, *, source=BASE, save=True):
+    folder = source / "选股研究" / d
     plan = read(folder / "候选.json")
     if plan["交易日"] != d or plan["前交易日"] != DAYS[DAYS.index(d) - 1]:
         raise ValueError("候选错日")
-    bid, full = tape(plan, stocks, mode)
+    bid, full = tape(plan, stocks, mode, source / "原始")
     vendor = closing_labels(BASE / "复盘", d)
     labels = labels_at_close(stocks, plan, vendor)
     previous = None
@@ -180,7 +180,9 @@ def replay(d, stocks, following, mode):
                     模拟净涨幅=net,
                     **next_data(s, following.get(c)),
                 )
-        if mode == "五分":
+        if plan.get("版本"):
+            cmp["版本"] = result["版本"] = plan["版本"]
+        if save and mode == "五分":
             write(folder / (n + "-排名.json"), result)
             write(folder / (n + "-对照.json"), cmp)
         comparisons[n] = cmp
