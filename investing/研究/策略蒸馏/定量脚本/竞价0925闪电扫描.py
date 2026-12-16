@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-09:25:05 集合竞价闪电扫描与盘前预案动态校准器（基于新浪实时 L1 五档极速接口，<1秒返回）。
+09:25:05 集合竞价闪电扫描与盘前预案动态校准器（基于新浪实时 L1 五档极速接口）。
 
 功能：
 1. 实时读取上证/深成/创业板竞价开盘点位与两市竞价成交额；
@@ -11,55 +11,17 @@
 """
 
 import argparse
-import urllib.request
+import datetime as dt
+import sys
+from pathlib import Path
 from typing import Dict, List, Tuple
 
-
-DEFAULT_WATCHLIST: List[Tuple[str, str]] = [
-    # 多空风标
-    ("sz000158", "多头风标-6板总龙"),
-    ("sz002226", "化工龙1-一字伞"),
-    ("sz002246", "化工龙2-一字伞"),
-    ("sz002242", "空头风标-旧抱团(消费母龙)"),
-    ("sz000034", "空头风标-澄清炸板"),
-    ("sz003007", "空头风标-封单<4kw澄清"),
-    # S1 2进3 能量源换手池
-    ("sz002767", "战法01-2进3封单王"),
-    ("sh603232", "战法01-量子2进3"),
-    ("sz003029", "战法01-量子PK对手"),
-    ("sz002642", "战法01-华为换手2进3"),
-    ("sz002065", "战法01-算力换手2进3"),
-    ("sz000062", "战法01-容量换手2进3"),
-    # S2 & S5 化工 第2天分化池
-    ("sh600378", "战法02-化工龙3首炸观察"),
-    ("sz000525", "S1/战法02-化工3板活口"),
-    ("sz301212", "战法05-化工20cm先手第2天"),
-    ("sz300641", "战法05-化工20cm先手第2天"),
-    # S4 & S6 容量与仙人指路趋势池
-    ("sz002407", "战法04-化工容量首板"),
-    ("sz002131", "战法04-鸿蒙容量首板"),
-    ("sz002086", "战法04-45亿套牢消化监控"),
-    ("sz300346", "战法06-特气上影仙人指路"),
-    ("sz002439", "战法06-网安上影趋势核"),
-    ("sz300570", "战法06-光模块上影趋势核"),
-]
-
-
-def fetch_sina_quotes(symbols: List[str]) -> Dict[str, List[str]]:
-    url = f"https://hq.sinajs.cn/list={','.join(symbols)}"
-    req = urllib.request.Request(url, headers={"Referer": "https://finance.sina.com.cn"})
-    with urllib.request.urlopen(req, timeout=6) as resp:
-        raw = resp.read().decode("gbk", errors="replace")
-    out: Dict[str, List[str]] = {}
-    for line in raw.strip().splitlines():
-        if '="' not in line:
-            continue
-        left, right = line.split('="', 1)
-        sym = left.split("hq_str_")[-1].strip()
-        fields = right.rstrip('";').split(",")
-        if len(fields) >= 32:
-            out[sym] = fields
-    return out
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "实盘引擎"))
+from 主程序 import default_paths
+from 选股行情 import fetch_sina_quotes
+from 选股建池 import symbol
+from 选股流程 import get_plan, save_rank
+from 选股重排 import auction
 
 
 def _norm_sym(raw_s: str) -> str:
@@ -77,7 +39,21 @@ def main() -> int:
         default="",
         help="Optional runtime holdings (not stored in repo), format: code:cost:weight, e.g. 000158:22.36:20%%",
     )
+    parser.add_argument("--date", default=dt.date.today().isoformat())
+    parser.add_argument("--数据目录")
+    parser.add_argument("--预案", type=Path)
+    parser.add_argument("--前交易日")
     args = parser.parse_args()
+    if args.date != dt.date.today().isoformat():
+        parser.error("实时扫描只支持当日，历史回放请用主程序.py 选股 重排 --行情")
+    rt = default_paths(args.数据目录)
+    try:
+        plan = get_plan(rt, args.date, cfg_path=args.预案, prev=args.前交易日)
+    except (OSError, ValueError, KeyError) as exc:
+        if not (args.extra or args.holdings) or args.预案:
+            parser.error(str(exc))
+        print(f"无可用当日预案，仅显示自选，不写排名。{exc}")
+        plan = {"交易日":args.date,"候选":[]}
 
     idx_syms = ["sh000001", "sz399001", "sz399006"]
     portfolio_costs: Dict[str, Tuple[float, str]] = {}
@@ -93,8 +69,8 @@ def main() -> int:
                 pinned_watch.append((sym, f"★持仓({pos_str}/成本{cost_px:.2f})"))
 
     watch_map: Dict[str, str] = dict(pinned_watch)
-    for sym, role in DEFAULT_WATCHLIST:
-        watch_map.setdefault(sym, role)
+    for item in plan["候选"]:
+        watch_map.setdefault(symbol(item["代码"]), f'{item["池"]} {item["题材"]} {item["角色"]}')
     if args.extra:
         for raw_s in args.extra.split(","):
             s = _norm_sym(raw_s)
@@ -103,6 +79,17 @@ def main() -> int:
 
     all_syms = idx_syms + list(watch_map.keys())
     quotes = fetch_sina_quotes(all_syms)
+
+    if plan["候选"]:
+        # 个人持仓和 --extra 仅用于屏幕展示，绝不进研究数据。
+        tape = auction(plan,quotes)
+        if tape["行情"]:
+            try:
+                save_rank(rt,plan,tape,"0925")
+            except (ValueError,OSError) as exc:
+                print(f"未新增竞价排名。{exc}")
+        else:
+            print("缺当日 09:25 竞价快照。仅显示当前行情，不回填竞价排名。")
 
     # 1. Index & Two-Market Volume
     sh = quotes.get("sh000001")

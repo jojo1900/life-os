@@ -6,6 +6,7 @@
   09:25  python3 主程序.py 定性 --节点 0925      竞价初定指数与最终风险裁决（自动校验东财跌停池，支持手工/回放）
   09:35  python3 主程序.py 定性 --节点 0935      开盘 5 分钟动态情绪与熔断核验
   09:45  python3 主程序.py 定性 --节点 0945      前 15 分钟终评；预测量能按经验分布自动估算
+  10:15  python3 主程序.py 定性 --节点 1015      再次核查风险，选股重排独立执行
   盘中    python3 主程序.py 定性                 触关键位或情绪异动重评（跌停熔断一旦触发当日锁定不自动解除）
   14:45  python3 主程序.py 扫描                 扫描前二次核验跌停与熔断锁 → z06 B3 → 风控闸门 → 影子成交
   15:10  python3 主程序.py 收盘                 持仓卖出规则（T+1）、三日池纳新、净值与日报
@@ -25,6 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import 选股流程  # noqa: E402
 from 战法z06 import POOL_KEEP_DAYS, harvest_pool, manage_position, signal_to_order  # noqa: E402
 from 影子账本 import ShadowLedger  # noqa: E402
 from 环境引擎 import (  # noqa: E402
@@ -46,7 +48,6 @@ from 行情源 import (  # noqa: E402
     SZ_COMPOSITE,
     LimitDownSnapshot,
     MarketData,
-    Quote,
     load_limit_down_file,
     manual_limit_down_snapshot,
     merge_today_bar,
@@ -85,6 +86,7 @@ NODE_DEFAULT_HHMM = {
     "0925": "0925",
     "0935": "0935",
     "0945": "0945",
+    "1015": "1015",
 }
 
 
@@ -876,7 +878,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("预案", help="生成当日预案参数模板")
 
     p_env = sub.add_parser("定性", help="指数 A/B/C/D 定性、动态情绪核验与最终风险裁决")
-    p_env.add_argument("--节点", default="盘中", choices=["0925", "0935", "0945", "盘中"])
+    p_env.add_argument("--节点", default="盘中", choices=["0925", "0935", "0945", "1015", "盘中"])
     p_env.add_argument("--预测量能", type=float, help="两市预测全天成交额（亿），不填则按经验分布估算（09:45 前无法估算）")
     p_env.add_argument("--时间", help="HHMM，默认当前时间（用于回放）")
     _add_limit_down_args(p_env)
@@ -904,6 +906,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_theme.add_argument("--账户", help="可选：独立账户与持仓 JSON 路径（仅用于排序后叠加，不影响市场排序）")
     p_theme.add_argument("--输出json", help="可选：将结构化结果写入 JSON 文件")
     p_theme.add_argument("--输出md", help="可选：将 Markdown 报告写入文件")
+    选股流程.register(sub)
     return ap
 
 
@@ -918,6 +921,7 @@ def main(argv: Optional[List[str]] = None, md: Optional[MarketData] = None) -> i
         "扫描": cmd_scan,
         "收盘": cmd_close,
         "题材评分": cmd_theme_score,
+        "选股": 选股流程.run,
     }
     return handlers[args.cmd](args, market_data, paths)
 

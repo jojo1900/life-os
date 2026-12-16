@@ -113,12 +113,8 @@ def cmd_gem_9431(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_relay_ladder(args: argparse.Namespace) -> int:
-    snaps = load_merged_snapshots(
-        zt_json=Path(args.zt_json) if args.zt_json else None,
-        zb_json=Path(args.zb_json) if args.zb_json else None,
-        sina_json=Path(args.sina_json) if args.sina_json else None,
-    )
+def relay_baseline(snaps):
+    """原版梯队与候选排序，同时供次日研究对照使用。"""
     valid_zt = [
         s for s in snaps
         if s.pool_type == "ZT" and not s.is_bj and not s.is_st_or_new and s.float_cap_yi < 1000.0
@@ -140,6 +136,21 @@ def cmd_relay_ladder(args: argparse.Namespace) -> int:
     if max_main_lbc > 0:
         top_leaders = sorted(by_tier[max_main_lbc], key=lambda x: -x.seal_fund_yi)
 
+    target_tier = 3 if h_max >= 9 else 2
+    pool_cands = sorted(
+        by_tier.get(target_tier, []),
+        key=lambda x: (-(1 if 5.0 <= x.turnover_pct <= 35.0 else 0), -x.amount_yi),
+    )
+    return by_tier, max_main_lbc, h_max, top_leaders, target_tier, pool_cands
+
+
+def cmd_relay_ladder(args: argparse.Namespace) -> int:
+    snaps = load_merged_snapshots(
+        zt_json=Path(args.zt_json) if args.zt_json else None,
+        zb_json=Path(args.zb_json) if args.zb_json else None,
+        sina_json=Path(args.sina_json) if args.sina_json else None,
+    )
+    by_tier, max_main_lbc, h_max, top_leaders, target_tier, pool_cands = relay_baseline(snaps)
     print("=== 【01·竞价卡位擒龙】竞价三一与节点卡位擒龙 · 高低相对论梯队扫描报告 ===")
     leader_names = ", ".join(f"{x.name}({x.lbc}板/封{x.seal_fund_yi:.1f}亿)" for x in top_leaders[:3]) or "无"
     print(f"  - 主板最高连板: {max_main_lbc} 板 | 跨板折算最高空间 全场最高连板: {h_max} 板 | 最高活口: {leader_names}")
@@ -181,11 +192,6 @@ def cmd_relay_ladder(args: argparse.Namespace) -> int:
         print(f"| **{tier}板** | {len(group)} 家 | {tot_seal:.1f}亿 | {e_tag} | {reps} |")
 
     # Turnover vs One-word & 3->4 / 2->3 candidates + Two-step escape reminders
-    target_tier = 3 if h_max >= 9 else 2
-    pool_cands = sorted(
-        by_tier.get(target_tier, []),
-        key=lambda x: (-(1 if 5.0 <= x.turnover_pct <= 35.0 else 0), -x.amount_yi),
-    )
     print(f"\n[2] 明日重点节点备选池（{target_tier}进{target_tier+1} 换手活口 & 强势板零溢价两步逃生监控）：")
     for x in pool_cands[:6]:
         mode_hint = (
